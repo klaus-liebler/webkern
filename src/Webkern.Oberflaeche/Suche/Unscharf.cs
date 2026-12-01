@@ -1,0 +1,119 @@
+using System.Globalization;
+using System.Text;
+
+namespace Webkern.Oberflaeche.Suche;
+
+/// <summary>
+/// Fehlertoleranter Vergleich, so wie Menschen tippen (gleiche Regeln wie die Alles-Suchen der Systeme): ohne Rücksicht auf
+/// Groß-/Kleinschreibung, Umlaute (ä = ae = a), ß/ss, Akzente und Bindestriche, mit Präfixen („kal“ → Kalender) und kleinen
+/// Tippfehlern (ein Buchstabe vertauscht, fehlend oder falsch, bei langen Wörtern zwei). Rein und deterministisch.
+/// </summary>
+public static class Unscharf
+{
+    /// <summary>Normalisierte Wörter eines Textes.</summary>
+    public static IReadOnlyList<string> Woerter(string? text) =>
+        Normalisieren(text ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+    /// <summary>Kleinbuchstaben, Umlaute und ß ausgeschrieben, Akzente entfernt, Satzzeichen und Bindestriche als Leerzeichen.</summary>
+    public static string Normalisieren(string text)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        var sb = new StringBuilder(text.Length + 8);
+        foreach (var c in text.ToLowerInvariant())
+        {
+            switch (c)
+            {
+                case 'ä': sb.Append("ae"); break;
+                case 'ö': sb.Append("oe"); break;
+                case 'ü': sb.Append("ue"); break;
+                case 'ß': sb.Append("ss"); break;
+                default:
+                    foreach (var z in c.ToString().Normalize(NormalizationForm.FormD))
+                    {
+                        if (CharUnicodeInfo.GetUnicodeCategory(z) != UnicodeCategory.NonSpacingMark)
+                        {
+                            sb.Append(char.IsLetterOrDigit(z) ? z : ' ');
+                        }
+                    }
+
+                    break;
+            }
+        }
+
+        return sb.ToString();
+    }
+
+    /// <summary>Bewertung eines getippten Worts gegen ein Wort: 0 (kein Treffer) bis 100 (gleich). Beide normalisiert.</summary>
+    public static int Wortbewertung(string s, string w)
+    {
+        ArgumentNullException.ThrowIfNull(s);
+        ArgumentNullException.ThrowIfNull(w);
+        if (s == w)
+        {
+            return 100;
+        }
+
+        if (w.StartsWith(s, StringComparison.Ordinal))
+        {
+            return 80 + Math.Min(15, 15 * s.Length / w.Length);
+        }
+
+        // „Mueller“ getippt als „Muller“, „Raume“ für „Räume“: Umlaut ohne e
+        var ws = Vereinfacht(w);
+        var ss = Vereinfacht(s);
+        if (ss == ws || ws.StartsWith(ss, StringComparison.Ordinal))
+        {
+            return 75;
+        }
+
+        if (s.Length >= 3 && w.Contains(s, StringComparison.Ordinal))
+        {
+            return 60;
+        }
+
+        if (s.Length < 3)
+        {
+            return 0;
+        }
+
+        // Tippfehler: gegen das ganze Wort und gegen den gleich langen Anfang („Kalnder“, „Abwsen“)
+        var erlaubt = s.Length >= 8 ? 2 : 1;
+        var abstand = Math.Min(Abstand(s, w), w.Length > s.Length ? Abstand(s, w[..s.Length]) : int.MaxValue);
+        return abstand <= erlaubt ? 50 - 10 * abstand : 0;
+    }
+
+    private static string Vereinfacht(string w) =>
+        w.Replace("ae", "a", StringComparison.Ordinal).Replace("oe", "o", StringComparison.Ordinal).Replace("ue", "u", StringComparison.Ordinal);
+
+    /// <summary>Damerau-Levenshtein (eingeschränkt): Einfügen, Löschen, Ersetzen, Vertauschen zweier Nachbarn.</summary>
+    public static int Abstand(string a, string b)
+    {
+        ArgumentNullException.ThrowIfNull(a);
+        ArgumentNullException.ThrowIfNull(b);
+        var d = new int[a.Length + 1, b.Length + 1];
+        for (var i = 0; i <= a.Length; i++)
+        {
+            d[i, 0] = i;
+        }
+
+        for (var j = 0; j <= b.Length; j++)
+        {
+            d[0, j] = j;
+        }
+
+        for (var i = 1; i <= a.Length; i++)
+        {
+            for (var j = 1; j <= b.Length; j++)
+            {
+                var kosten = a[i - 1] == b[j - 1] ? 0 : 1;
+                d[i, j] = Math.Min(Math.Min(d[i - 1, j] + 1, d[i, j - 1] + 1), d[i - 1, j - 1] + kosten);
+                if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1])
+                {
+                    d[i, j] = Math.Min(d[i, j], d[i - 2, j - 2] + 1);
+                }
+            }
+        }
+
+        return d[a.Length, b.Length];
+    }
+}

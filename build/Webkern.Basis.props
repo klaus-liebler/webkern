@@ -1,0 +1,16 @@
+<Project>
+  <!-- Gemeinsame Basis aller webkern-Projekte, gleiche Werte wie in ProfOMat, FraktionPerfekt und SchulPerfekt.
+       Die Wurzel-Directory.Build.props bindet sie ein; ein System kann sie bei Bedarf ebenfalls importieren. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <LangVersion>latest</LangVersion>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <NeutralLanguage>de-DE</NeutralLanguage>
+    <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+</Project>

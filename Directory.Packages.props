@@ -1,0 +1,11 @@
+<Project>
+  <!-- Webkern.Oberflaeche selbst braucht keine Pakete (nur das ASP.NET-Core-Framework). Pakete nur für die Tests,
+       gleiche Versionen wie in den Systemen. Neue Pakete nur nach Freigabe durch Klaus. -->
+  <PropertyGroup>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+    <PackageVersion Include="Shouldly" Version="4.3.0" />
+  </ItemGroup>
+</Project>

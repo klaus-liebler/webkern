@@ -1,0 +1,54 @@
+@*
+    Tabelle aller Tastenkürzel für die Hilfe-Seite; Ansichten nur, soweit der angemeldete Benutzer sie öffnen darf.
+    Dieselben Zeilen zeigt webkern.js im Dialog mit „?“.
+*@
+@inject BefehlsSuche Suche
+
+<table class="@Klasse">
+    <thead>
+        <tr><th scope="col">Kürzel</th><th scope="col">Wirkung</th><th scope="col">Bereich</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var z in zeilen)
+        {
+            <tr>
+                <td>
+                    @foreach (var (teil, i) in z.Kuerzel.Split(" oder ").Select((t, i) => (t, i)))
+                    {
+                        @if (i > 0)
+                        {
+                            <text> oder </text>
+                        }
+                        @foreach (var (taste, j) in teil.Split('+').Select((t, j) => (t, j)))
+                        {
+                            @if (j > 0)
+                            {
+                                <text>+</text>
+                            }
+                            <kbd>@taste</kbd>
+                        }
+                    }
+                </td>
+                <td>@z.Beschreibung</td>
+                <td>@z.Bereich</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private IReadOnlyList<Kuerzelzeile> zeilen = [];
+
+    /// <summary>CSS-Klasse der Tabelle (Stil des Systems).</summary>
+    [Parameter]
+    public string? Klasse { get; set; } = "webkern-kuerzeltabelle";
+
+    [CascadingParameter]
+    private Task<AuthenticationState>? Anmeldung { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        var benutzer = Anmeldung is null ? new ClaimsPrincipal() : (await Anmeldung).User;
+        zeilen = Kuerzeluebersicht.Zeilen(Suche.Register, await Suche.ErlaubteAsync(benutzer));
+    }
+}

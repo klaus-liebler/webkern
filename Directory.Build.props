@@ -1,0 +1,5 @@
+<Project>
+  <!-- Als Git-Submodul (extern/webkern) bauen die Projekte mit dieser Datei, nicht mit der des Systems:
+       MSBuild nimmt die erste Directory.Build.props auf dem Weg nach oben. -->
+  <Import Project="build/Webkern.Basis.props" />
+</Project>

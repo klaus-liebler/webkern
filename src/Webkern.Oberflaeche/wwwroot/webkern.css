@@ -1,0 +1,153 @@
+/* webkern: Übersicht der Tastenkürzel (Dialog mit „?“) und Befehls-Suchfeld. Farben über eigene Variablen, die ein System setzen kann. */
+:root {
+    --webkern-hintergrund: #fff;
+    --webkern-text: #1d2433;
+    --webkern-leise: #5b6475;
+    --webkern-rand: #d5dae3;
+    --webkern-markiert: #e8eefb;
+    --webkern-schrift: inherit;
+}
+
+.webkern-dialog {
+    max-width: min(40rem, 92vw);
+    max-height: 85vh;
+    overflow: auto;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--webkern-rand);
+    border-radius: 10px;
+    background: var(--webkern-hintergrund);
+    color: var(--webkern-text);
+    font-family: var(--webkern-schrift);
+    box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
+}
+
+.webkern-dialog::backdrop {
+    background: rgb(0 0 0 / 0.35);
+}
+
+.webkern-dialog h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.2rem;
+}
+
+.webkern-dialog table,
+.webkern-kuerzeltabelle {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.webkern-dialog th,
+.webkern-dialog td,
+.webkern-kuerzeltabelle th,
+.webkern-kuerzeltabelle td {
+    padding: 0.3rem 0.5rem;
+    border-bottom: 1px solid var(--webkern-rand);
+    text-align: left;
+    vertical-align: top;
+}
+
+.webkern-dialog-bereich td {
+    padding-top: 0.75rem;
+    color: var(--webkern-leise);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.webkern-dialog kbd,
+.webkern-kuerzeltabelle kbd,
+.webkern-suche kbd {
+    display: inline-block;
+    min-width: 1.4em;
+    padding: 0 0.35em;
+    border: 1px solid var(--webkern-rand);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: #f6f7f9;
+    font-family: inherit;
+    font-size: 0.85em;
+    text-align: center;
+}
+
+.webkern-dialog-fuss {
+    margin: 0.75rem 0;
+    color: var(--webkern-leise);
+    font-size: 0.85rem;
+}
+
+.webkern-dialog-schliessen {
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--webkern-rand);
+    border-radius: 6px;
+    background: var(--webkern-hintergrund);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.webkern-suche {
+    position: relative;
+    flex: 1 1 18rem;
+    max-width: 28rem;
+}
+
+.webkern-suche input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--webkern-rand);
+    border-radius: 6px;
+    font: inherit;
+}
+
+.webkern-suche-liste {
+    position: absolute;
+    z-index: 1000;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    padding: 0.25rem 0;
+    border: 1px solid var(--webkern-rand);
+    border-radius: 8px;
+    background: var(--webkern-hintergrund);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
+}
+
+.webkern-suche-gruppe {
+    padding: 0.3rem 0.75rem;
+    color: var(--webkern-leise);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.webkern-suche-treffer {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    color: var(--webkern-text);
+    text-decoration: none;
+}
+
+.webkern-suche-treffer small {
+    color: var(--webkern-leise);
+}
+
+.webkern-suche-treffer kbd {
+    margin-left: auto;
+}
+
+.webkern-suche-treffer.markiert,
+.webkern-suche-treffer:hover {
+    background: var(--webkern-markiert);
+}
+
+.webkern-suche-leer,
+.webkern-suche-hinweis {
+    padding: 0.35rem 0.75rem;
+    color: var(--webkern-leise);
+    font-size: 0.8rem;
+}
