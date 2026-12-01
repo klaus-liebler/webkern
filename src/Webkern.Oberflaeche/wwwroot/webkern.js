@@ -1,7 +1,10 @@
 // webkern: Tastaturbefehle (Static Web Asset, CSP-konform: keine Inline-Skripte, kein eval, Texte nur über textContent).
 //
 // Daten liefert die Komponente <WebkernKuerzel /> als JSON im Attribut data-webkern von #webkern-daten (nur erlaubte Befehle).
-//   - Alt+1 … Alt+9, Alt+0 und weitere Befehlskürzel öffnen die festgelegten Ansichten.
+//   - Alt+Nummer: Alt gedrückt halten, Nummer auf der oberen Ziffernreihe tippen (Digit0–9, nicht der Ziffernblock), Alt loslassen –
+//     dann öffnet sich die Ansicht mit dieser festen Nummer. Erst beim Loslassen wird ausgewertet, also ist Alt+1 2 eindeutig Nr. 12.
+//     Während Alt gehalten wird, zeigt eine kleine Anzeige „Ansicht 12: Kalender“ bzw. „Keine Ansicht 12“; Esc bricht ab.
+//   - Weitere Befehlskürzel (z. B. Strg+Umschalt+N) öffnen ihre Ansicht sofort.
 //   - Das Kürzel der Alles-Suche (z. B. Strg+K, /) springt ins Suchfeld.
 //   - „?“ zeigt die Übersicht aller Kürzel.
 // Solange der Fokus in einem Eingabefeld liegt, greift nur das Suchkürzel, und auch das nur mit Strg oder Alt (ein „/“ wird geschrieben).
@@ -13,7 +16,7 @@
     'use strict';
     if (window.webkern) { return; }
 
-    const leer = { suche: null, befehle: [], zeilen: [] };
+    const leer = { suche: null, befehle: [], nummern: [], zeilen: [] };
     let roh = null;
     let daten = leer;
     const aktionen = Object.create(null);
@@ -139,10 +142,70 @@
         if (befehl.aktion) { const fn = aktionen[befehl.aktion]; if (fn) { fn(); } } else if (befehl.ziel !== null && befehl.ziel !== undefined) { navigieren(befehl.ziel); }
     };
 
+    // Alt+Nummer: Ziffern sammeln, solange Alt gehalten wird
+    let ziffern = '';
+    let altVerbraucht = false;   // Alt-Druck hat Ziffern oder Esc gesehen: Loslassen nicht an den Browser weitergeben (Menüleiste)
+    let anzeige = null;
+    let letzteZiffer = 0;
+    let anzeigeZeit = 0;
+    const anzeigen = (text) => {
+        if (!anzeige) {
+            anzeige = document.createElement('div');
+            anzeige.className = 'webkern-nummer';
+            anzeige.setAttribute('role', 'status');
+            anzeige.setAttribute('aria-live', 'polite');
+            document.body.appendChild(anzeige);
+        }
+        clearTimeout(anzeigeZeit);
+        anzeige.textContent = text;
+        anzeige.hidden = false;
+    };
+    const verbergen = (nachMs) => {
+        clearTimeout(anzeigeZeit);
+        if (!anzeige) { return; }
+        if (nachMs) { anzeigeZeit = setTimeout(() => { anzeige.hidden = true; }, nachMs); } else { anzeige.hidden = true; }
+    };
+    const nummerBefehl = (n) => lesen().nummern.find((b) => b.nummer === n);
+    const nummerText = (text) => {
+        const n = parseInt(text, 10);
+        const b = nummerBefehl(n);
+        return b ? `Ansicht ${n}: ${b.titel}` : `Keine Ansicht ${n}`;
+    };
+    const zuruecksetzen = () => { ziffern = ''; verbergen(); };
+    const istAltZiffer = (e) => e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey
+        && !(e.getModifierState && e.getModifierState('AltGraph')) && /^Digit[0-9]$/.test(e.code);
+
+    document.addEventListener('keyup', (e) => {
+        if (e.key !== 'Alt') { return; }
+        if (altVerbraucht) { e.preventDefault(); }
+        altVerbraucht = false;
+        if (!ziffern) { return; }
+        const n = parseInt(ziffern, 10);
+        ziffern = '';
+        const b = nummerBefehl(n);
+        if (b) { verbergen(); ausfuehren(b); } else { anzeigen(`Keine Ansicht ${n}`); verbergen(1500); }
+    });
+    window.addEventListener('blur', () => { altVerbraucht = false; zuruecksetzen(); });
+
     document.addEventListener('keydown', (e) => {
-        if (e.defaultPrevented || e.isComposing || e.repeat) { return; }
+        if (ziffern && e.key === 'Escape') { e.preventDefault(); altVerbraucht = true; zuruecksetzen(); return; }
+        if (e.defaultPrevented || e.isComposing) { return; }
         const d = lesen();
         const tippt = schreibt();
+
+        if (e.key === 'Alt' && !e.repeat) { zuruecksetzen(); return; }   // neuer Alt-Druck: neue Nummer
+        if (istAltZiffer(e) && !tippt && !(dialog && dialog.open) && d.nummern.length > 0) {
+            e.preventDefault();
+            altVerbraucht = true;
+            if (e.repeat) { return; }
+            // Rest einer früheren Eingabe ohne Loslassen (Fokuswechsel, Fernsteuerung) nicht weiterführen
+            if (Date.now() - letzteZiffer > 2000) { ziffern = ''; }
+            letzteZiffer = Date.now();
+            ziffern = (ziffern + e.code.slice(5)).slice(0, 4);
+            anzeigen(nummerText(ziffern));
+            return;
+        }
+        if (e.repeat) { return; }
 
         // Alles-Suche: mit Strg/Alt auch aus einem Eingabefeld heraus
         if (d.suche) {

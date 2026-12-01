@@ -151,3 +151,23 @@
     color: var(--webkern-leise);
     font-size: 0.8rem;
 }
+
+.webkern-nummer {
+    position: fixed;
+    z-index: 2000;
+    left: 50%;
+    bottom: 1.5rem;
+    transform: translateX(-50%);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    background: rgb(29 36 51 / 0.92);
+    color: #fff;
+    font-family: var(--webkern-schrift);
+    font-size: 1rem;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+    pointer-events: none;
+}
+
+.webkern-nummer[hidden] {
+    display: none;
+}

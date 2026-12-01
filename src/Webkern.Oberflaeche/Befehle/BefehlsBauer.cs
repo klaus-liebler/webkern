@@ -37,23 +37,23 @@ public sealed class BefehlsBauer
         return this;
     }
 
-    /// <summary>Eine Ansicht (Seite), z. B. <c>b.Ansicht("Kalender", "kalender", "termine", kuerzel: "Alt+2")</c>.</summary>
+    /// <summary>Eine Ansicht (Seite), z. B. <c>b.Ansicht("Kalender", "kalender", "termine", nummer: 2)</c>.</summary>
     public BefehlsBauer Ansicht(string titel, string ziel, string? stichwoerter = null, string? bereich = null, string? rolle = null,
         string? richtlinie = null, Func<BefehlsKontext, ValueTask<bool>>? pruefung = null, string? kuerzel = null, string? beschreibung = null,
-        bool oeffentlich = false)
-        => Hinzu(Befehlsart.Ansicht, titel, ziel, null, stichwoerter, bereich, rolle, richtlinie, pruefung, kuerzel, beschreibung, oeffentlich);
+        bool oeffentlich = false, int? nummer = null)
+        => Hinzu(Befehlsart.Ansicht, titel, ziel, null, stichwoerter, bereich, rolle, richtlinie, pruefung, kuerzel, beschreibung, oeffentlich, nummer);
 
     /// <summary>Ein Formular, das etwas Neues anlegt oder meldet, z. B. <c>b.Formular("Termin anlegen", "kalender?neu=1")</c>.</summary>
     public BefehlsBauer Formular(string titel, string ziel, string? stichwoerter = null, string? bereich = null, string? rolle = null,
         string? richtlinie = null, Func<BefehlsKontext, ValueTask<bool>>? pruefung = null, string? kuerzel = null, string? beschreibung = null,
-        bool oeffentlich = false)
-        => Hinzu(Befehlsart.Formular, titel, ziel, null, stichwoerter, bereich, rolle, richtlinie, pruefung, kuerzel, beschreibung, oeffentlich);
+        bool oeffentlich = false, int? nummer = null)
+        => Hinzu(Befehlsart.Formular, titel, ziel, null, stichwoerter, bereich, rolle, richtlinie, pruefung, kuerzel, beschreibung, oeffentlich, nummer);
 
     /// <summary>Eine Aktion im Browser (<c>window.webkern.aktion(name, fn)</c>); eingebaut sind <c>webkern:kuerzel</c> und <c>webkern:suche</c>.</summary>
     public BefehlsBauer Aktion(string titel, string aktion, string? stichwoerter = null, string? bereich = null, string? rolle = null,
         string? richtlinie = null, Func<BefehlsKontext, ValueTask<bool>>? pruefung = null, string? kuerzel = null, string? beschreibung = null,
-        bool oeffentlich = false)
-        => Hinzu(Befehlsart.Aktion, titel, null, aktion, stichwoerter, bereich, rolle, richtlinie, pruefung, kuerzel, beschreibung, oeffentlich);
+        bool oeffentlich = false, int? nummer = null)
+        => Hinzu(Befehlsart.Aktion, titel, null, aktion, stichwoerter, bereich, rolle, richtlinie, pruefung, kuerzel, beschreibung, oeffentlich, nummer);
 
     /// <summary>Route ohne Befehl, z. B. Anmeldung oder Fehlerseite; der Grund dokumentiert die Entscheidung.</summary>
     public BefehlsBauer Ausnehmen(string route, string grund)
@@ -85,7 +85,7 @@ public sealed class BefehlsBauer
     }
 
     private BefehlsBauer Hinzu(Befehlsart art, string titel, string? ziel, string? aktion, string? stichwoerter, string? eigenerBereich, string? rolle,
-        string? richtlinie, Func<BefehlsKontext, ValueTask<bool>>? pruefung, string? kuerzel, string? beschreibung, bool oeffentlich)
+        string? richtlinie, Func<BefehlsKontext, ValueTask<bool>>? pruefung, string? kuerzel, string? beschreibung, bool oeffentlich, int? nummer)
     {
         befehle.Add(new Befehl
         {
@@ -101,6 +101,7 @@ public sealed class BefehlsBauer
             Kuerzel = kuerzel is null ? null : Tastenkuerzel.Lesen(kuerzel),
             Beschreibung = beschreibung,
             Oeffentlich = oeffentlich,
+            Nummer = nummer,
         });
         return this;
     }

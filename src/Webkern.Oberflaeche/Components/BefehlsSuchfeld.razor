@@ -29,9 +29,9 @@
                    aria-selected="@(i == markiert ? "true" : "false")" @onmousedown="() => OeffnenAsync(t.Befehl)" @onmousedown:preventDefault @onclick:preventDefault>
                     <span>@t.Befehl.Titel</span>
                     <small>@t.Befehl.Bereich</small>
-                    @if (t.Befehl.Kuerzel is { } k)
+                    @if (t.Befehl.KuerzelText is { } k)
                     {
-                        <kbd>@k</kbd>
+                        <kbd>@k.Replace("+", " ", StringComparison.Ordinal)</kbd>
                     }
                 </a>
             }

@@ -24,6 +24,7 @@
         {
             suche = register.Suchfeld is { } s ? new { selektor = s.Selektor, kuerzel = s.Kuerzel.Select(k => k.ToString()) } : null,
             befehle = erlaubte.Where(b => b.Kuerzel is not null).Select(b => new { titel = b.Titel, ziel = b.Ziel, aktion = b.Aktion, kuerzel = b.Kuerzel!.ToString() }),
+            nummern = erlaubte.Where(b => b.Nummer is not null).Select(b => new { nummer = b.Nummer, titel = b.Titel, ziel = b.Ziel, aktion = b.Aktion }),
             zeilen = Kuerzeluebersicht.Zeilen(register, erlaubte),
         }, Json);
     }

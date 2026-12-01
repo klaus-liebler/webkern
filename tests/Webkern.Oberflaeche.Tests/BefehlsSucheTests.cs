@@ -28,7 +28,7 @@ public sealed class BefehlsSucheTests
 
     private static void Beispiel(BefehlsBauer b) => b
         .Bereich("Übersicht", g => g
-            .Ansicht("Kalender", "kalender", "termine termin", kuerzel: "Alt+1")
+            .Ansicht("Kalender", "kalender", "termine termin", nummer: 1)
             .Ansicht("Räume", "raeume", "raum buchen beamer"))
         .Bereich("Verwaltung", g => g
             .Ansicht("Konten", "konten", "benutzer zugang", rolle: "Verwaltung")

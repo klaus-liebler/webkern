@@ -21,17 +21,17 @@ Befehle: `dotnet build` und `dotnet test` im Wurzelordner.
 ## Befehlssuche
 
 Ein **Befehl** hat Titel, Ziel-URL (Ansicht, Formular) oder Aktion im Browser, Stichwörter/Synonyme, Bereich, benötigtes Recht und
-optional ein Tastenkürzel. Jedes System registriert seine Ansichten beim Start:
+eine feste Nummer für Alt+Nummer (oder ein weiteres Tastenkürzel). Jedes System registriert seine Ansichten beim Start:
 
 ```csharp
 builder.Services.AddBefehle(b => b
     .Suchfeld("#alles-suche", "Strg+K", "/")                // Alles-Suche des Systems und ihre Kürzel
     .Hinweis("F8", "Schnellauswahl am Tresen")               // weiteres Kürzel, nur für die Übersicht
     .Bereich("Übersicht", g => g
-        .Ansicht("Kalender", "kalender", "termine termin", kuerzel: "Alt+2")
+        .Ansicht("Kalender", "kalender", "termine termin", nummer: 2)
         .Formular("Termin anlegen", "kalender?neu=1", "neu eintragen", pruefung: k => DarfTermineAnlegen(k)))
-    .Ansicht("Konten", "konten", rolle: "Verwaltung")
-    .Ansicht("Kasse", "finanzen", richtlinie: "Kasse")
+    .Ansicht("Konten", "konten", rolle: "Verwaltung", nummer: 91)
+    .Ansicht("Kasse", "finanzen", richtlinie: "Kasse", nummer: 61)
     .Aktion("Tastenkürzel anzeigen", "webkern:kuerzel", "hilfe tastatur")
     .Ausnehmen("/anmelden", "Anmeldung ist kein Befehl"));
 ```
@@ -41,10 +41,13 @@ builder.Services.AddBefehle(b => b
   Anmeldung; `oeffentlich: true` zeigt einen Befehl auch ohne Anmeldung. Teure Werte holt `BefehlsKontext.EinmalAsync` nur einmal je Filterlauf.
 - **Suche** (`BefehlsSuche.SuchenAsync`): unscharf, ohne Rücksicht auf Groß-/Kleinschreibung, Umlaute (ä = ae = a), ß/ss, Akzente,
   mit Präfixen und kleinen Tippfehlern. Jedes getippte Wort muss passen; Treffer im Titel zählen voll, in Stichwörtern 0,7, im Bereich 0,5.
-- **Registerprüfung beim Start:** doppelte Kürzel, Befehle ohne Ziel bzw. Aktion und öffentliche Befehle mit Recht sind ein Fehler.
+- **Nummern** sind fest im Register vergeben (nicht aus der Menüreihenfolge errechnet), damit sie stabil bleiben, wenn sich das Menü
+  ändert. Empfehlung: 1–10 für die häufigsten Ansichten, die übrigen in Blöcken je Menügruppe (z. B. 20er, 30er …).
+- **Registerprüfung beim Start:** doppelte Nummern oder Kürzel, Alt+Ziffer als Kürzel (den Nummern vorbehalten), Befehle ohne Ziel
+  bzw. Aktion und öffentliche Befehle mit Recht sind ein Fehler.
 - **Routentest:** `Routenabdeckung.Fehlende(register, typeof(App).Assembly)` liefert jede `@page`-Route ohne Befehl und ohne
   `Ausnehmen(...)`. Routen mit Pflichtparametern (`personen/{id}`) sind Detailansichten und zählen nicht. `VerwaisteAusnahmen` findet
-  Ausnahmen für Routen, die es nicht mehr gibt.
+  Ausnahmen für Routen, die es nicht mehr gibt; `OhneNummer` jede Route ohne Befehl mit Nummer.
 
 ### In die Oberfläche einbinden
 
@@ -66,26 +69,32 @@ Die Alles-Suchen der Systeme blenden die Treffer von `BefehlsSuche.SuchenAsync` 
 
 | Kürzel | Wirkung |
 |---|---|
-| Alt+1 … Alt+9, Alt+0 | die zehn häufigsten Ansichten des Systems (erste zehn Menüpunkte in Menü-Reihenfolge) |
+| Alt+Nummer | Ansicht mit dieser Nummer: **Alt gedrückt halten, Nummer auf der oberen Ziffernreihe tippen, Alt loslassen** |
 | Suchkürzel des Systems (z. B. Strg+K, /) | ins Feld der Alles-Suche springen |
 | ? | Übersicht aller Kürzel (Dialog) |
 
+- **Alt+Nummer:** Ausgewertet wird erst beim Loslassen von Alt; Alt+1 öffnet Nr. 1, Alt gehalten mit 1 und 2 öffnet Nr. 12 – keine
+  Mehrdeutigkeit. Solange Alt gehalten wird, zeigt eine Anzeige unten „Ansicht 12: Kalender“ bzw. „Keine Ansicht 12“; **Esc** bricht
+  ab. Das Loslassen von Alt wird danach nicht an den Browser weitergegeben (keine Menüleiste). Die Nummer steht im Tooltip der
+  Navigation, in `aria-keyshortcuts` (nur einstellige Nummern; eine Tastenfolge kann das Attribut nicht ausdrücken), in den Suchtreffern
+  und in der Übersicht mit „?“.
 - Solange der Fokus in einem Eingabefeld liegt (Text, Textbereich, Auswahl, `contenteditable`), greift **nur das Suchkürzel**, und
   auch nur mit Strg oder Alt (ein „/“ oder „?“ wird geschrieben).
 - Ziffern und Buchstaben werden über die physische Taste (`KeyboardEvent.code`) erkannt, also unabhängig vom Tastaturlayout.
-- Es erscheinen nur Kürzel für Befehle, die der Benutzer ausführen darf; Alt+Ziffer für eine gesperrte Ansicht tut nichts.
+- Es erscheinen nur Nummern und Kürzel für Befehle, die der Benutzer ausführen darf; eine gesperrte Nummer zeigt „Keine Ansicht …“.
 - Eigene Aktionen: `window.webkern.aktion("name", () => …)` in einem Skript des Systems, Befehl mit `.Aktion("Titel", "name")`.
   Eingebaut: `webkern:kuerzel` (Übersicht) und `webkern:suche` (Suchfeld fokussieren).
 
-### Bekannte Konflikte
+### Grenzen und bekannte Konflikte
 
 - **Firefox unter Linux** (und je nach Desktop auch Chrome/Chromium unter Linux): Alt+1 … Alt+9 wechselt den Browser-Tab, bevor die
   Seite die Taste sieht. Dort helfen nur die Alles-Suche (Strg+K) oder das Menü.
-- **AltGr auf deutscher Tastatur** (Windows meldet AltGr als Strg+Alt, Linux als `AltGraph`): webkern löst bei AltGr nie ein Alt-Kürzel
-  aus; AltGr+7 schreibt weiter „{“. Strg+Alt+Ziffer ist darum bewusst nicht belegt.
-- **macOS:** Option (⌥) gilt als Alt; ⌥+Ziffer schreibt in Feldern Sonderzeichen, außerhalb von Feldern greift das Kürzel. ⌘ gilt wie Strg (⌘K).
-- **Windows, Ziffernblock:** Alt+Ziffernblock gibt Zeichencodes ein; belegt sind nur die Ziffern der oberen Reihe.
-- **Screenreader** (NVDA, JAWS) fangen im Lesemodus einzelne Tasten wie „?“ ab; die Alt-Kürzel und die Hilfe-Seite funktionieren weiter.
+- **Ziffernblock bewusst ausgenommen:** Windows nutzt Alt+Ziffernblock für Zeichencodes (Alt+0228 = ä); ausgewertet wird nur die
+  obere Ziffernreihe.
+- **macOS:** Option (⌥) gilt als Alt; ⌥+Ziffer schreibt in Feldern Sonderzeichen, außerhalb von Feldern greift die Nummer. ⌘ gilt wie Strg (⌘K).
+- **AltGr auf deutscher Tastatur** (Windows meldet AltGr als Strg+Alt, Linux als `AltGraph`): löst nie eine Nummer aus; AltGr+7
+  schreibt weiter „{“.
+- **Screenreader** (NVDA, JAWS) fangen im Lesemodus einzelne Tasten wie „?“ ab; Alt+Nummer und die Hilfe-Seite funktionieren weiter.
 
 ## Als Submodul einbinden
 

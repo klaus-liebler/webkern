@@ -45,7 +45,23 @@ public sealed record Befehl
     /// <summary>Auch ohne Anmeldung anbieten (nur, wenn keine Rolle, Richtlinie oder Prüfung angegeben ist).</summary>
     public bool Oeffentlich { get; init; }
 
+    /// <summary>Weiteres Tastenkürzel (z. B. <c>Strg+Umschalt+N</c>); Alt+Ziffern sind den <see cref="Nummer"/>n vorbehalten.</summary>
     public Tastenkuerzel? Kuerzel { get; init; }
+
+    /// <summary>
+    /// Feste Nummer im System (je System eindeutig): Alt gedrückt halten, die Nummer auf der oberen Ziffernreihe tippen, Alt loslassen.
+    /// Fest im Register vergeben, nicht aus der Menüreihenfolge errechnet, damit sie stabil bleibt.
+    /// </summary>
+    public int? Nummer { get; init; }
+
+    /// <summary>Anzeige des Kürzels: <c>Alt+12</c> für die Nummer, sonst das weitere Kürzel, sonst <c>null</c>.</summary>
+    public string? KuerzelText => Nummer is { } n ? $"Alt+{n}" : Kuerzel?.ToString();
+
+    /// <summary>
+    /// Wert für <c>aria-keyshortcuts</c>: <c>Alt+5</c> bei einstelliger Nummer, sonst das weitere Kürzel. Mehrstellige Nummern sind eine
+    /// Tastenfolge, die <c>aria-keyshortcuts</c> nicht ausdrücken kann; sie stehen im Tooltip.
+    /// </summary>
+    public string? Aria => Nummer is { } n ? (n < 10 ? $"Alt+{n}" : Kuerzel?.Aria) : Kuerzel?.Aria;
 
     /// <summary>Pfad des Ziels ohne Abfrage und Anker, ohne Schrägstriche am Rand, in Kleinbuchstaben (für Vergleiche).</summary>
     public string? Pfad => Ziel is null ? null : Pfade.Normalisieren(Ziel);

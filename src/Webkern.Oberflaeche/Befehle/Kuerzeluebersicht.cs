@@ -20,9 +20,14 @@ public static class Kuerzeluebersicht
         }
 
         zeilen.Add(new(Befehlsregister.UebersichtKuerzel.ToString(), "Diese Übersicht der Tastenkürzel (nicht beim Schreiben in einem Feld)", BereichAllgemein));
+        if (register.Befehle.Any(b => b.Nummer is not null))
+        {
+            zeilen.Add(new("Alt+Nummer", "Ansicht mit dieser Nummer: Alt gedrückt halten, Nummer auf der oberen Ziffernreihe tippen, Alt loslassen; Esc bricht ab", BereichAllgemein));
+        }
         zeilen.AddRange(register.Hinweise.Select(h => new Kuerzelzeile(h.Kuerzel, h.Beschreibung, BereichAllgemein)));
-        zeilen.AddRange(erlaubte.Where(b => b.Kuerzel is not null)
-            .Select(b => new Kuerzelzeile(b.Kuerzel!.ToString(), b.Art == Befehlsart.Aktion ? b.Titel : $"{b.Titel} öffnen", b.Bereich)));
+        zeilen.AddRange(erlaubte.Where(b => b.KuerzelText is not null)
+            .OrderBy(b => b.Nummer ?? int.MaxValue)
+            .Select(b => new Kuerzelzeile(b.KuerzelText!, b.Art == Befehlsart.Aktion ? b.Titel : $"{b.Titel} öffnen", b.Bereich)));
         return zeilen;
     }
 }

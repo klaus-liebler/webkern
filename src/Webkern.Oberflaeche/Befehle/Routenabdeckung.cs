@@ -34,6 +34,16 @@ public static class Routenabdeckung
         return Routen(assemblies).Where(r => !abgedeckt.Contains(r)).ToList();
     }
 
+    /// <summary>Routen (ohne Ausnahme), für die kein Befehl mit Nummer existiert – jede Ansicht soll per Alt+Nummer erreichbar sein.</summary>
+    public static IReadOnlyList<string> OhneNummer(Befehlsregister register, params Assembly[] assemblies)
+    {
+        ArgumentNullException.ThrowIfNull(register);
+        var nummeriert = register.Befehle.Where(b => b.Nummer is not null).Select(b => b.Pfad).OfType<string>()
+            .Concat(register.Ausnahmen.Select(a => a.Route))
+            .ToHashSet(StringComparer.Ordinal);
+        return Routen(assemblies).Where(r => !nummeriert.Contains(r)).ToList();
+    }
+
     /// <summary>Ausnahmen, deren Route es nicht (mehr) gibt – damit die Liste nicht veraltet.</summary>
     public static IReadOnlyList<string> VerwaisteAusnahmen(Befehlsregister register, params Assembly[] assemblies)
     {

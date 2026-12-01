@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace Webkern.Oberflaeche.Befehle;
 
 /// <summary>Alle Befehle eines Systems (unveränderlich, als Singleton registriert). Rechte prüft <see cref="Suche.BefehlsSuche"/>.</summary>
@@ -31,21 +33,32 @@ public sealed class Befehlsregister
         return new(bauer);
     }
 
-    /// <summary>Befehl für einen Menüpunkt: genau dieses Ziel, sonst der erste mit gleichem Pfad (bevorzugt einer mit Kürzel).</summary>
+    /// <summary>Befehl mit dieser Nummer oder <c>null</c>.</summary>
+    public Befehl? MitNummer(int nummer) => Befehle.FirstOrDefault(b => b.Nummer == nummer);
+
+    /// <summary>Befehl für einen Menüpunkt: genau dieses Ziel, sonst der erste mit gleichem Pfad (bevorzugt einer mit Nummer oder Kürzel).</summary>
     public Befehl? FuerZiel(string ziel)
     {
         ArgumentNullException.ThrowIfNull(ziel);
         var pfad = Pfade.Normalisieren(ziel);
         return Befehle.FirstOrDefault(b => b.Ziel is not null && string.Equals(b.Ziel.Trim('/'), ziel.Trim('/'), StringComparison.OrdinalIgnoreCase))
-            ?? Befehle.FirstOrDefault(b => b.Pfad == pfad && b.Kuerzel is not null)
+            ?? Befehle.FirstOrDefault(b => b.Pfad == pfad && b.KuerzelText is not null)
             ?? Befehle.FirstOrDefault(b => b.Pfad == pfad);
     }
 
-    /// <summary>Tooltip für einen Menüpunkt, z. B. „Kalender öffnen (Alt+2)“, oder <c>null</c>, wenn das Ziel kein Kürzel hat.</summary>
-    public string? Tooltip(string ziel) => FuerZiel(ziel) is { Kuerzel: { } k } b ? $"{b.Titel} öffnen ({k})" : null;
+    /// <summary>
+    /// Tooltip für einen Menüpunkt, z. B. „Kalender öffnen (Alt+2)“ oder „Wiki öffnen (Alt+41: Alt halten, 4 und 1 tippen)“;
+    /// <c>null</c>, wenn das Ziel kein Kürzel hat.
+    /// </summary>
+    public string? Tooltip(string ziel) => FuerZiel(ziel) switch
+    {
+        { Nummer: >= 10 and var n } b => $"{b.Titel} öffnen (Alt+{n}: Alt halten, {string.Join(" und ", n.ToString(CultureInfo.InvariantCulture).ToCharArray())} tippen)",
+        { KuerzelText: { } k } b => $"{b.Titel} öffnen ({k})",
+        _ => null,
+    };
 
     /// <summary>Wert für <c>aria-keyshortcuts</c> eines Menüpunkts oder <c>null</c>.</summary>
-    public string? Aria(string ziel) => FuerZiel(ziel)?.Kuerzel?.Aria;
+    public string? Aria(string ziel) => FuerZiel(ziel)?.Aria;
 
     private void Pruefen()
     {
@@ -66,6 +79,21 @@ public sealed class Befehlsregister
             {
                 fehler.Add($"„{b.Titel}“ ist öffentlich und hat zugleich ein Recht.");
             }
+
+            if (b.Nummer is < 1)
+            {
+                fehler.Add($"„{b.Titel}“: Nummern beginnen bei 1.");
+            }
+
+            if (b.Kuerzel is { IstAltZiffer: true })
+            {
+                fehler.Add($"„{b.Titel}“: {b.Kuerzel} ist den Nummern vorbehalten (nummer: … statt kuerzel: …).");
+            }
+        }
+
+        foreach (var doppelt in Befehle.Where(b => b.Nummer is not null).GroupBy(b => b.Nummer).Where(g => g.Count() > 1))
+        {
+            fehler.Add($"Nummer {doppelt.Key} ist doppelt vergeben: {string.Join(", ", doppelt.Select(b => $"„{b.Titel}“"))}.");
         }
 
         var belegt = new Dictionary<string, string>(StringComparer.Ordinal) { [UebersichtKuerzel.ToString()] = "Übersicht der Tastenkürzel" };

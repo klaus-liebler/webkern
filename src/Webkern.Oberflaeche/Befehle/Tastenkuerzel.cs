@@ -25,14 +25,6 @@ public sealed record Tastenkuerzel
     /// <summary>Ziffer, Großbuchstabe, Funktionstaste (<c>F1</c>…<c>F12</c>) oder ein einzelnes Zeichen.</summary>
     public string Taste { get; }
 
-    /// <summary>Alt+1 … Alt+9 für Platz 1 bis 9, Alt+0 für Platz 10.</summary>
-    public static Tastenkuerzel AltZiffer(int platz)
-    {
-        ArgumentOutOfRangeException.ThrowIfLessThan(platz, 1);
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(platz, 10);
-        return new(false, true, false, (platz % 10).ToString(CultureInfo.InvariantCulture));
-    }
-
     public static Tastenkuerzel Lesen(string text)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(text);
@@ -83,4 +75,7 @@ public sealed record Tastenkuerzel
 
     /// <summary>Ob das Kürzel eine Zusatztaste hat, die beim Schreiben kein Zeichen erzeugt (Strg oder Alt).</summary>
     public bool MitZusatztaste => Strg || Alt;
+
+    /// <summary>Alt (ohne Strg, Umschalt) mit einer Ziffer: den Nummern der Befehle vorbehalten.</summary>
+    public bool IstAltZiffer => Alt && !Strg && !Umschalt && Taste.Length == 1 && char.IsAsciiDigit(Taste[0]);
 }
