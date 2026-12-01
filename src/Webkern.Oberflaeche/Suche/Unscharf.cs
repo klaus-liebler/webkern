@@ -43,6 +43,34 @@ public static class Unscharf
         return sb.ToString();
     }
 
+    /// <summary>
+    /// Bewertung einer Eingabe gegen einen Text (0 = kein Treffer, 100 = gleich): Jedes getippte Wort muss zu einem Wort des Textes passen,
+    /// gewertet wird der Durchschnitt der besten Wortbewertungen. Für Datentreffer der Alles-Suchen (Namen, Titel, Fragetexte).
+    /// </summary>
+    public static int Bewertung(string? eingabe, string? text)
+    {
+        var suche = Woerter(eingabe);
+        var woerter = Woerter(text);
+        if (suche.Count == 0 || woerter.Count == 0)
+        {
+            return 0;
+        }
+
+        var summe = 0;
+        foreach (var s in suche)
+        {
+            var beste = woerter.Max(w => Wortbewertung(s, w));
+            if (beste == 0)
+            {
+                return 0;
+            }
+
+            summe += beste;
+        }
+
+        return summe / suche.Count;
+    }
+
     /// <summary>Bewertung eines getippten Worts gegen ein Wort: 0 (kein Treffer) bis 100 (gleich). Beide normalisiert.</summary>
     public static int Wortbewertung(string s, string w)
     {

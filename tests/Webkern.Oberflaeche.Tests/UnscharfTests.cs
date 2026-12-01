@@ -35,4 +35,12 @@ public sealed class UnscharfTests
     [InlineData("abc", "ab", 1)]
     [InlineData("kitten", "sitting", 3)]
     public void Abstand(string a, string b, int erwartet) => Unscharf.Abstand(a, b).ShouldBe(erwartet);
+
+    [Theory]
+    [InlineData("haupt stadt", "Welche Hauptstadt hat Frankreich?", true)]
+    [InlineData("frankrech", "Welche Hauptstadt hat Frankreich?", true)]
+    [InlineData("paris rom", "Welche Hauptstadt hat Frankreich?", false)]
+    [InlineData("", "Text", false)]
+    public void Bewertung_jedes_Wort_muss_passen(string eingabe, string text, bool treffer)
+        => (Unscharf.Bewertung(eingabe, text) > 0).ShouldBe(treffer);
 }

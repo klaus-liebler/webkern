@@ -59,8 +59,9 @@
     };
 
     const navigieren = (ziel) => {
-        const url = new URL(ziel, document.baseURI).href;
-        if (window.Blazor && typeof window.Blazor.navigateTo === 'function') { window.Blazor.navigateTo(url); } else { window.location.assign(url); }
+        const url = new URL(ziel, document.baseURI);
+        // Ziele mit Anker (z. B. Hash-Routen einer anderen Oberfläche) lädt der Browser selbst; sonst Blazor-Navigation
+        if (!url.hash && window.Blazor && typeof window.Blazor.navigateTo === 'function') { window.Blazor.navigateTo(url.href); } else { window.location.assign(url.href); }
     };
 
     const sucheFokussieren = () => {
