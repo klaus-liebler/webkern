@@ -190,6 +190,8 @@
     document.addEventListener('keydown', (e) => {
         if (ziffern && e.key === 'Escape') { e.preventDefault(); altVerbraucht = true; zuruecksetzen(); return; }
         if (e.defaultPrevented || e.isComposing) { return; }
+        // Ohne Daten (z. B. Spiel- oder Gastansicht einer Single-Page-App) greift kein Kürzel, auch „?“ nicht
+        if (!document.getElementById('webkern-daten')) { return; }
         const d = lesen();
         const tippt = schreibt();
 

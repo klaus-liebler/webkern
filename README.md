@@ -63,6 +63,10 @@ Layout: `<WebkernKuerzel />` einmal einsetzen (liefert die erlaubten Kürzel als
 `title="@Befehle.Tooltip(ziel)"` und `aria-keyshortcuts="@Befehle.Aria(ziel)"` mit dem injizierten `Befehlsregister`.
 Hilfe-Seite: `<KuerzelUebersicht />`. Systeme ohne eigene Alles-Suche können `<BefehlsSuchfeld />` nutzen (interaktiv).
 
+Oberflächen ohne Blazor (z. B. eine Single-Page-App mit Hash-Routen wie `#/music`): `app.MapWebkernKuerzel("/api/webkern")` liefert
+dieselben Daten als JSON für den angemeldeten Benutzer; die Oberfläche legt sie in `data-webkern` eines Elements mit der Id
+`webkern-daten` und bindet `webkern.js` ein. Ziele dürfen Hash-Adressen sein, dann wechselt nur der Anker.
+
 Die Alles-Suchen der Systeme blenden die Treffer von `BefehlsSuche.SuchenAsync` als eigene Gruppe **„Befehle“** vor den Datentreffern ein.
 
 ## Tastaturbefehle (`wwwroot/webkern.js`)

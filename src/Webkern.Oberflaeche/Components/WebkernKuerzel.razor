@@ -2,14 +2,11 @@
     Daten für webkern.js (Tastaturbefehle, Übersicht mit „?“): einmal ins Layout setzen. Enthält nur Befehle, die der angemeldete
     Benutzer ausführen darf. Kein Inline-Script (CSP): Die Daten stehen als JSON in einem Attribut, webkern.js liest sie beim Tastendruck.
 *@
-@using System.Text.Json
 @inject BefehlsSuche Suche
 
 <span id="webkern-daten" hidden data-webkern="@daten"></span>
 
 @code {
-    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
-
     private string daten = "{}";
 
     [CascadingParameter]
@@ -19,13 +16,6 @@
     {
         var benutzer = Anmeldung is null ? new ClaimsPrincipal() : (await Anmeldung).User;
         var erlaubte = await Suche.ErlaubteAsync(benutzer);
-        var register = Suche.Register;
-        daten = JsonSerializer.Serialize(new
-        {
-            suche = register.Suchfeld is { } s ? new { selektor = s.Selektor, kuerzel = s.Kuerzel.Select(k => k.ToString()) } : null,
-            befehle = erlaubte.Where(b => b.Kuerzel is not null).Select(b => new { titel = b.Titel, ziel = b.Ziel, aktion = b.Aktion, kuerzel = b.Kuerzel!.ToString() }),
-            nummern = erlaubte.Where(b => b.Nummer is not null).Select(b => new { nummer = b.Nummer, titel = b.Titel, ziel = b.Ziel, aktion = b.Aktion }),
-            zeilen = Kuerzeluebersicht.Zeilen(register, erlaubte),
-        }, Json);
+        daten = Kuerzeldaten.AlsJson(Suche.Register, erlaubte);
     }
 }
