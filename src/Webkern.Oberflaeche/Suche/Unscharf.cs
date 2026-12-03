@@ -15,7 +15,10 @@ public static class Unscharf
     public static IReadOnlyList<string> Woerter(string? text) =>
         Normalisieren(text ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
-    /// <summary>Kleinbuchstaben, Umlaute und ß ausgeschrieben, Akzente entfernt, Satzzeichen und Bindestriche als Leerzeichen.</summary>
+    /// <summary>
+    /// Kleinbuchstaben, Umlaute und ß ausgeschrieben, Akzente entfernt, Satzzeichen und Bindestriche als Leerzeichen. Arabisch ohne
+    /// Vokalzeichen und Tatweel, Alif-Formen (أ إ آ) als ا, ى als ي, ة als ه, Ziffern als 0–9; Kyrillisch ohne Akzente (ё = е).
+    /// </summary>
     public static string Normalisieren(string text)
     {
         ArgumentNullException.ThrowIfNull(text);
@@ -28,6 +31,11 @@ public static class Unscharf
                 case 'ö': sb.Append("oe"); break;
                 case 'ü': sb.Append("ue"); break;
                 case 'ß': sb.Append("ss"); break;
+                case 'ـ': break;                                  // Tatweel (arabische Dehnung)
+                case 'ى': sb.Append('ي'); break;                         // Alif maqsura wie Ya
+                case 'ة': sb.Append('ه'); break;                         // Ta marbuta wie Ha
+                case >= '٠' and <= '٩': sb.Append((char)('0' + c - '٠')); break;   // arabisch-indische Ziffern
+                case >= '۰' and <= '۹': sb.Append((char)('0' + c - '۰')); break;
                 default:
                     foreach (var z in c.ToString().Normalize(NormalizationForm.FormD))
                     {

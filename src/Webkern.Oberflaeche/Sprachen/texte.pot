@@ -1,0 +1,158 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: webkern texte\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: webkern texte (werkzeuge/Webkern.Texte)\n"
+
+#. {0} = b.Titel
+#. {1} = n
+#. {2} = string.Join(T[" und "], n.ToString(CultureInfo.InvariantCulture).ToCharArray())
+#: Befehle/Befehlsregister.cs:59
+#, csharp-format
+msgid "{0} öffnen (Alt+{1}: Alt halten, {2} tippen)"
+msgstr ""
+
+#: Befehle/Befehlsregister.cs:60
+msgid " und "
+msgstr ""
+
+#. {0} = b.Titel
+#. {1} = Tasten.Anzeige(k)
+#: Befehle/Befehlsregister.cs:61
+#, csharp-format
+msgid "{0} öffnen ({1})"
+msgstr ""
+
+#: Befehle/Kuerzeldaten.cs:20
+msgid "Tastenkürzel"
+msgstr ""
+
+#: Befehle/Kuerzeldaten.cs:21
+#: Components/KuerzelUebersicht.razor:9
+msgid "Kürzel"
+msgstr ""
+
+#: Befehle/Kuerzeldaten.cs:22
+#: Components/KuerzelUebersicht.razor:9
+msgid "Wirkung"
+msgstr ""
+
+#: Befehle/Kuerzeldaten.cs:24
+msgid "Alt-Kürzel greifen nicht, solange ein Eingabefeld den Fokus hat. Esc schließt."
+msgstr ""
+
+#: Befehle/Kuerzeldaten.cs:25
+msgid "Schließen"
+msgstr ""
+
+#: Befehle/Kuerzeldaten.cs:26
+#, csharp-format
+msgid "Ansicht {0}: {1}"
+msgstr ""
+
+#: Befehle/Kuerzeldaten.cs:27
+#, csharp-format
+msgid "Keine Ansicht {0}"
+msgstr ""
+
+#: Befehle/Kuerzeluebersicht.cs:12
+msgid "Allgemein"
+msgstr ""
+
+#: Befehle/Kuerzeluebersicht.cs:15
+msgid " oder "
+msgstr ""
+
+#: Befehle/Kuerzeluebersicht.cs:31
+msgid "Alles-Suche: ins Suchfeld springen (auch Befehle und Ansichten)"
+msgstr ""
+
+#: Befehle/Kuerzeluebersicht.cs:34
+msgid "Diese Übersicht der Tastenkürzel (nicht beim Schreiben in einem Feld)"
+msgstr ""
+
+#: Befehle/Kuerzeluebersicht.cs:37
+msgid "Alt+Nummer"
+msgstr ""
+
+#: Befehle/Kuerzeluebersicht.cs:37
+msgid "Ansicht mit dieser Nummer: Alt gedrückt halten, Nummer auf der oberen Ziffernreihe tippen, Alt loslassen; Esc bricht ab"
+msgstr ""
+
+#. {0} = b.Titel
+#: Befehle/Kuerzeluebersicht.cs:42
+#, csharp-format
+msgid "{0} öffnen"
+msgstr ""
+
+#: Befehle/Tasten.cs:16
+msgctxt "Taste"
+msgid "Strg"
+msgstr ""
+
+#: Befehle/Tasten.cs:17
+msgctxt "Taste"
+msgid "Alt"
+msgstr ""
+
+#: Befehle/Tasten.cs:18
+msgctxt "Taste"
+msgid "Umschalt"
+msgstr ""
+
+#. {0} = SuchKuerzel
+#: Components/BefehlsSuchfeld.razor:12
+#, csharp-format
+msgid "Befehl oder Ansicht suchen … ({0})"
+msgstr ""
+
+#: Components/BefehlsSuchfeld.razor:12
+msgid "Befehle und Ansichten suchen"
+msgstr ""
+
+#: Components/BefehlsSuchfeld.razor:20
+msgid "Kein Befehl gefunden, den Sie ausführen dürfen."
+msgstr ""
+
+#: Components/BefehlsSuchfeld.razor:20
+msgid "Suche …"
+msgstr ""
+
+#: Components/BefehlsSuchfeld.razor:24
+msgid "Befehle"
+msgstr ""
+
+#: Components/BefehlsSuchfeld.razor:38
+msgid "wählen"
+msgstr ""
+
+#: Components/BefehlsSuchfeld.razor:38
+msgid "öffnet"
+msgstr ""
+
+#: Components/BefehlsSuchfeld.razor:38
+msgid "schließt"
+msgstr ""
+
+#: Components/BefehlsSuchfeld.razor:38
+msgid "alle Kürzel"
+msgstr ""
+
+#: Components/KuerzelUebersicht.razor:9
+msgid "Bereich"
+msgstr ""
+
+#: Components/Sprachwahl.razor:15
+msgid "Sprache"
+msgstr ""
+
+#: Components/Sprachwahl.razor:16
+msgid "Sprache der Oberfläche"
+msgstr ""
+
+#: Components/Sprachwahl.razor:22
+msgid "Wechseln"
+msgstr ""

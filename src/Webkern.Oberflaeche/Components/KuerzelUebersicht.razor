@@ -6,26 +6,26 @@
 
 <table class="@Klasse">
     <thead>
-        <tr><th scope="col">Kürzel</th><th scope="col">Wirkung</th><th scope="col">Bereich</th></tr>
+        <tr><th scope="col">@T["Kürzel"]</th><th scope="col">@T["Wirkung"]</th><th scope="col">@T["Bereich"]</th></tr>
     </thead>
     <tbody>
         @foreach (var z in zeilen)
         {
             <tr>
                 <td>
-                    @foreach (var (teil, i) in z.Kuerzel.Split(" oder ").Select((t, i) => (t, i)))
+                    @foreach (var (teil, i) in z.Kuerzel.Split(Kuerzeluebersicht.Trenner).Select((t, i) => (t, i)))
                     {
                         @if (i > 0)
                         {
-                            <text> oder </text>
+                            @T[Kuerzeluebersicht.Trenner]
                         }
-                        @foreach (var (taste, j) in teil.Split('+').Select((t, j) => (t, j)))
+                        @foreach (var (taste, j) in Tasten.Teile(teil).Select((t, j) => (t, j)))
                         {
                             @if (j > 0)
                             {
                                 <text>+</text>
                             }
-                            <kbd>@taste</kbd>
+                            <kbd>@Tasten.Taste(taste)</kbd>
                         }
                     }
                 </td>

@@ -11,12 +11,22 @@
 // AltGr (deutsche Tastatur: Strg+Alt) löst nie ein Alt-Kürzel aus.
 //
 // Schnittstelle: window.webkern.ausfuehren(aktionOderZiel), window.webkern.aktion(name, fn), window.webkern.uebersicht(),
-// window.webkern.sucheFokussieren().
+// window.webkern.sucheFokussieren(), window.webkern.texteLaden(adresse), window.webkern.t(deutscherText, ...werte).
 (() => {
     'use strict';
     if (window.webkern) { return; }
 
-    const leer = { suche: null, befehle: [], nummern: [], zeilen: [] };
+    const leer = { suche: null, befehle: [], nummern: [], zeilen: [], texte: {} };
+    // Deutsche Texte, falls die Daten keine Übersetzung mitbringen (ältere Server, Oberflächen ohne Daten)
+    const deutsch = {
+        titel: 'Tastenkürzel', kuerzel: 'Kürzel', wirkung: 'Wirkung', oder: ' oder ', schliessen: 'Schließen',
+        fuss: 'Alt-Kürzel greifen nicht, solange ein Eingabefeld den Fokus hat. Esc schließt.',
+        ansicht: 'Ansicht {0}: {1}', keineAnsicht: 'Keine Ansicht {0}', Strg: 'Strg', Alt: 'Alt', Umschalt: 'Umschalt',
+    };
+    const text = (name, ...werte) => {
+        const t = (lesen().texte || {})[name] || deutsch[name] || name;
+        return t.replace(/\{(\d+)\}/g, (m, i) => (werte[i] === undefined ? m : String(werte[i])));
+    };
     let roh = null;
     let daten = leer;
     const aktionen = Object.create(null);
@@ -87,11 +97,11 @@
         dialog.replaceChildren();
         const titel = document.createElement('h2');
         titel.id = 'webkern-dialog-titel';
-        titel.textContent = 'Tastenkürzel';
+        titel.textContent = text('titel');
         dialog.appendChild(titel);
         const tabelle = document.createElement('table');
         const kopf = tabelle.createTHead().insertRow();
-        for (const t of ['Kürzel', 'Wirkung']) { const th = document.createElement('th'); th.scope = 'col'; th.textContent = t; kopf.appendChild(th); }
+        for (const t of [text('kuerzel'), text('wirkung')]) { const th = document.createElement('th'); th.scope = 'col'; th.textContent = t; kopf.appendChild(th); }
         const rumpf = tabelle.createTBody();
         let bereich = null;
         for (const z of lesen().zeilen) {
@@ -106,7 +116,7 @@
             const zeile = rumpf.insertRow();
             const k = zeile.insertCell();
             z.kuerzel.split(' oder ').forEach((teil, i) => {
-                if (i > 0) { k.appendChild(document.createTextNode(' oder ')); }
+                if (i > 0) { k.appendChild(document.createTextNode(text('oder'))); }
                 zerlegenAnzeige(teil).forEach((taste, j) => {
                     if (j > 0) { k.appendChild(document.createTextNode('+')); }
                     const kbd = document.createElement('kbd');
@@ -119,18 +129,18 @@
         dialog.appendChild(tabelle);
         const fuss = document.createElement('p');
         fuss.className = 'webkern-dialog-fuss';
-        fuss.textContent = 'Alt-Kürzel greifen nicht, solange ein Eingabefeld den Fokus hat. Esc schließt.';
+        fuss.textContent = text('fuss');
         dialog.appendChild(fuss);
         const knopf = document.createElement('button');
         knopf.type = 'button';
         knopf.className = 'webkern-dialog-schliessen';
-        knopf.textContent = 'Schließen';
+        knopf.textContent = text('schliessen');
         knopf.addEventListener('click', () => dialog.close());
         dialog.appendChild(knopf);
         dialog.showModal();
         knopf.focus();
     };
-    const zerlegenAnzeige = (kuerzel) => { const k = zerlegen(kuerzel); return [...(k.strg ? ['Strg'] : []), ...(k.alt ? ['Alt'] : []), ...(k.umschalt ? ['Umschalt'] : []), k.taste]; };
+    const zerlegenAnzeige = (kuerzel) => { const k = zerlegen(kuerzel); return [...(k.strg ? [text('Strg')] : []), ...(k.alt ? [text('Alt')] : []), ...(k.umschalt ? [text('Umschalt')] : []), k.taste]; };
 
     aktionen['webkern:kuerzel'] = uebersicht;
     aktionen['webkern:suche'] = sucheFokussieren;
@@ -170,7 +180,7 @@
     const nummerText = (text) => {
         const n = parseInt(text, 10);
         const b = nummerBefehl(n);
-        return b ? `Ansicht ${n}: ${b.titel}` : `Keine Ansicht ${n}`;
+        return b ? text('ansicht', n, b.titel) : text('keineAnsicht', n);
     };
     const zuruecksetzen = () => { ziffern = ''; verbergen(); };
     const istAltZiffer = (e) => e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey
@@ -184,7 +194,7 @@
         const n = parseInt(ziffern, 10);
         ziffern = '';
         const b = nummerBefehl(n);
-        if (b) { verbergen(); ausfuehren(b); } else { anzeigen(`Keine Ansicht ${n}`); verbergen(1500); }
+        if (b) { verbergen(); ausfuehren(b); } else { anzeigen(text('keineAnsicht', n)); verbergen(1500); }
     });
     window.addEventListener('blur', () => { altVerbraucht = false; zuruecksetzen(); });
 
@@ -229,7 +239,30 @@
         }
     });
 
+    // Sprachwähler und andere Formulare: Auswahl schickt das Formular ab (ohne Inline-Skript)
+    document.addEventListener('change', (e) => {
+        const el = e.target;
+        if (el instanceof HTMLSelectElement && el.hasAttribute('data-webkern-absenden') && el.form) { el.form.requestSubmit(); }
+    });
+
+    // Oberflächen ohne Blazor: Texte der aktuellen Sprache (MapWebkernSprachen, GET …/texte) laden und nachschlagen
+    let katalog = null;
+    const texteLaden = async (adresse = 'webkern/sprache/texte') => {
+        const antwort = await fetch(adresse, { credentials: 'same-origin' });
+        katalog = await antwort.json();
+        document.documentElement.lang = katalog.sprache;
+        document.documentElement.dir = katalog.richtung;
+        return katalog;
+    };
+    const t = (deutscherText, ...werte) => {
+        const formen = katalog && katalog.texte ? katalog.texte[deutscherText] : null;
+        const roh = formen && formen[0] ? formen[0] : deutscherText;
+        return roh.replace(/\{(\d+)\}/g, (m, i) => (werte[i] === undefined ? m : String(werte[i])));
+    };
+
     window.webkern = Object.freeze({
+        texteLaden,
+        t,
         ausfuehren,
         aktion: (name, fn) => { aktionen[name] = fn; },
         uebersicht,

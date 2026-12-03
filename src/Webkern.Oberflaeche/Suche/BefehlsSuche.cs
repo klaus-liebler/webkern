@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.DependencyInjection;
 
 using Webkern.Oberflaeche.Befehle;
+using Webkern.Sprache;
 
 namespace Webkern.Oberflaeche.Suche;
 
@@ -17,12 +18,17 @@ public sealed record Befehlstreffer(Befehl Befehl, int Bewertung);
 /// </summary>
 public sealed class BefehlsSuche(Befehlsregister register, IServiceProvider dienste)
 {
+    private readonly Texte texte = dienste.GetService<Texte>() ?? Texte.Aktuell;
+
     /// <summary>Gewicht eines Treffers in Stichwörtern bzw. im Bereich gegenüber dem Titel (1,0).</summary>
     public const double GewichtStichwort = 0.7, GewichtBereich = 0.5;
 
     public Befehlsregister Register { get; } = register;
 
-    /// <summary>Alle Befehle, die <paramref name="benutzer"/> ausführen darf, in Registrierungsreihenfolge.</summary>
+    /// <summary>
+    /// Alle Befehle, die <paramref name="benutzer"/> ausführen darf, in Registrierungsreihenfolge, übersetzt in die Sprache des
+    /// aktuellen Ablaufs (<see cref="Befehl.Ausgang"/> hält die deutsche Fassung).
+    /// </summary>
     public async Task<IReadOnlyList<Befehl>> ErlaubteAsync(ClaimsPrincipal benutzer, CancellationToken abbruch = default)
     {
         ArgumentNullException.ThrowIfNull(benutzer);
@@ -33,7 +39,7 @@ public sealed class BefehlsSuche(Befehlsregister register, IServiceProvider dien
             abbruch.ThrowIfCancellationRequested();
             if (await DarfAsync(befehl, kontext))
             {
-                erlaubt.Add(befehl);
+                erlaubt.Add(befehl.Uebersetzt(texte));
             }
         }
 
@@ -65,6 +71,13 @@ public sealed class BefehlsSuche(Befehlsregister register, IServiceProvider dien
     public static int Bewerten(string eingabe, Befehl befehl, Schaerfe? schaerfe = null)
     {
         ArgumentNullException.ThrowIfNull(befehl);
+        return befehl.Ausgang is { } ausgang
+            ? Math.Max(BewertenEinzeln(eingabe, befehl, schaerfe), BewertenEinzeln(eingabe, ausgang, schaerfe))
+            : BewertenEinzeln(eingabe, befehl, schaerfe);
+    }
+
+    private static int BewertenEinzeln(string eingabe, Befehl befehl, Schaerfe? schaerfe)
+    {
         var suche = Unscharf.Woerter(eingabe);
         if (suche.Count == 0)
         {

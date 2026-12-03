@@ -7,6 +7,12 @@
 
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\Webkern.Sprache\Webkern.Sprache.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Übersetzungen der webkern-eigenen Texte (Konvention: Sprachen/xx.po, logischer Name Sprachen.xx.po) -->
+    <EmbeddedResource Include="Sprachen\*.po" LogicalName="Sprachen.%(Filename).po" />
   </ItemGroup>
 
   <ItemGroup>

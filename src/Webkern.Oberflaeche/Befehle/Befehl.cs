@@ -31,7 +31,40 @@ public sealed record Befehl
     /// <summary>Stichwörter und Synonyme; sie zählen bei der Suche weniger als der Titel.</summary>
     public IReadOnlyList<string> Stichwoerter { get; init; } = [];
 
+    /// <summary>Stichwörter, wie sie registriert wurden (ein Text); Schlüssel ihrer Übersetzung (Kontext „Stichwörter“).</summary>
+    public string StichwoerterText { get; init; } = "";
+
     public string? Beschreibung { get; init; }
+
+    /// <summary>
+    /// Bei einem übersetzten Befehl (<see cref="Suche.BefehlsSuche"/>) der Befehl in der Ausgangssprache, sonst <c>null</c>. Die Suche
+    /// prüft beide Fassungen (WK-708).
+    /// </summary>
+    public Befehl? Ausgang { get; init; }
+
+    /// <summary>Der Befehl in der Sprache des aktuellen Ablaufs (Titel, Bereich, Stichwörter, Beschreibung).</summary>
+    public Befehl Uebersetzt(Webkern.Sprache.Texte texte)
+    {
+        ArgumentNullException.ThrowIfNull(texte);
+        if (Ausgang is not null || Webkern.Sprache.Texte.Sprache.Kuerzel == Webkern.Sprache.Sprachen.Ausgangssprache)
+        {
+            return this;
+        }
+
+        var stichwoerter = StichwoerterText.Length == 0 ? "" : texte.Kontext("Stichwörter", StichwoerterText);
+        return this with
+        {
+            Titel = texte[Titel],
+            Bereich = Bereich.Length == 0 ? "" : texte[Bereich],
+            StichwoerterText = stichwoerter,
+            Stichwoerter = StichwoerterLesen(stichwoerter),
+            Beschreibung = Beschreibung is null ? null : texte[Beschreibung],
+            Ausgang = this,
+        };
+    }
+
+    internal static string[] StichwoerterLesen(string? text) =>
+        (text ?? "").Split([' ', ',', ';', '،'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
     /// <summary>Benötigte Rolle (<see cref="System.Security.Claims.ClaimsPrincipal.IsInRole"/>).</summary>
     public string? Rolle { get; init; }

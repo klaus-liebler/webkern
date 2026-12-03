@@ -29,6 +29,9 @@ public sealed class Katalog
     public static string Schluessel(string? kontext, string text) =>
         string.IsNullOrEmpty(kontext) ? text : $"{kontext}\u0004{text}";
 
+    /// <summary>Alle gültigen Einträge (Schlüssel mit Kontext, Formen), z. B. für Oberflächen ohne Blazor.</summary>
+    public IEnumerable<KeyValuePair<string, string[]>> Alle() => eintraege;
+
     public bool Finden(string schluessel, out string[] uebersetzungen) =>
         eintraege.TryGetValue(schluessel, out uebersetzungen!);
 

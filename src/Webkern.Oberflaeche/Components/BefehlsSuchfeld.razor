@@ -9,7 +9,7 @@
 
 <div class="webkern-suche" role="search" @onfocusout="ZuklappenSpaeter">
     <input id="@Id" type="search" @bind="text" @bind:event="oninput" @bind:after="SuchenVerzoegert" @onkeydown="Taste" autocomplete="off"
-           placeholder="@Platzhalter" aria-label="@Beschriftung" role="combobox" aria-keyshortcuts="@Aria" aria-autocomplete="list"
+           placeholder="@(Platzhalter ?? T["Befehl oder Ansicht suchen … ({0})", SuchKuerzel])" aria-label="@(Beschriftung ?? T["Befehle und Ansichten suchen"])" role="combobox" aria-keyshortcuts="@Aria" aria-autocomplete="list"
            aria-expanded="@(offen ? "true" : "false")" aria-controls="@($"{Id}-liste")"
            aria-activedescendant="@(offen && treffer.Count > 0 ? $"{Id}-{markiert}" : null)" />
     @if (offen && !string.IsNullOrWhiteSpace(text))
@@ -17,11 +17,11 @@
         <div class="webkern-suche-liste" id="@($"{Id}-liste")" role="listbox">
             @if (treffer.Count == 0)
             {
-                <div class="webkern-suche-leer">@(fertig ? "Kein Befehl gefunden, den Sie ausführen dürfen." : "Suche …")</div>
+                <div class="webkern-suche-leer">@(fertig ? T["Kein Befehl gefunden, den Sie ausführen dürfen."] : T["Suche …"])</div>
             }
             else
             {
-                <div class="webkern-suche-gruppe">Befehle</div>
+                <div class="webkern-suche-gruppe">@T["Befehle"]</div>
             }
             @foreach (var (t, i) in treffer.Select((t, i) => (t, i)))
             {
@@ -31,11 +31,11 @@
                     <small>@t.Befehl.Bereich</small>
                     @if (t.Befehl.KuerzelText is { } k)
                     {
-                        <kbd>@k.Replace("+", " ", StringComparison.Ordinal)</kbd>
+                        <kbd>@Tasten.Anzeige(k).Replace("+", " ", StringComparison.Ordinal)</kbd>
                     }
                 </a>
             }
-            <div class="webkern-suche-hinweis"><kbd>↑</kbd> <kbd>↓</kbd> wählen · <kbd>Enter</kbd> öffnet · <kbd>Esc</kbd> schließt · <kbd>?</kbd> alle Kürzel</div>
+            <div class="webkern-suche-hinweis"><kbd>↑</kbd> <kbd>↓</kbd> @T["wählen"] · <kbd>Enter</kbd> @T["öffnet"] · <kbd>Esc</kbd> @T["schließt"] · <kbd>?</kbd> @T["alle Kürzel"]</div>
         </div>
     }
 </div>
@@ -51,16 +51,18 @@
     public string Id { get; set; } = "webkern-suche";
 
     [Parameter]
-    public string Platzhalter { get; set; } = "Befehl oder Ansicht suchen … (Strg+K)";
+    public string? Platzhalter { get; set; }
 
     [Parameter]
-    public string Beschriftung { get; set; } = "Befehle und Ansichten suchen";
+    public string? Beschriftung { get; set; }
 
     [Parameter]
     public int Hoechstens { get; set; } = 8;
 
     [CascadingParameter]
     private Task<AuthenticationState>? Anmeldung { get; set; }
+
+    private string SuchKuerzel => Suche.Register.Suchfeld is { Kuerzel.Count: > 0 } s ? Tasten.Anzeige(s.Kuerzel[0].ToString()) : Tasten.Anzeige("Strg+K");
 
     private string? Aria => Suche.Register.Suchfeld is { Kuerzel.Count: > 0 } s ? string.Join(' ', s.Kuerzel.Select(k => k.Aria)) : null;
 

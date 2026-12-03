@@ -9,6 +9,12 @@ public sealed class UnscharfTests
     [InlineData("Straße", "strasse")]
     [InlineData("Café-Bücher", "cafe buecher")]
     [InlineData("ÜBERSICHT", "uebersicht")]
+    [InlineData("الإعدادات", "الاعدادات")]
+    [InlineData("مَدْرَسَة", "مدرسه")]
+    [InlineData("مـــدرسة", "مدرسه")]
+    [InlineData("مستوى ٣", "مستوي 3")]
+    [InlineData("Налаштування Її", "налаштування іі")]
+    [InlineData("Ёлка", "елка")]
     public void Normalisieren(string text, string erwartet) => Unscharf.Normalisieren(text).ShouldBe(erwartet);
 
     [Theory]

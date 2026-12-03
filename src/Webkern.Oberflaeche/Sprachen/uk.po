@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: webkern texte\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: webkern texte (werkzeuge/Webkern.Texte)\n"
+
+#. {0} = b.Titel
+#. {1} = n
+#. {2} = string.Join(T[" und "], n.ToString(CultureInfo.InvariantCulture).ToCharArray())
+#: Befehle/Befehlsregister.cs:59
+#, csharp-format, maschinell
+msgid "{0} öffnen (Alt+{1}: Alt halten, {2} tippen)"
+msgstr "Відкрити {0} (Alt+{1}: утримуйте Alt, наберіть {2})"
+
+#: Befehle/Befehlsregister.cs:60
+#, maschinell
+msgid " und "
+msgstr " і "
+
+#. {0} = b.Titel
+#. {1} = Tasten.Anzeige(k)
+#: Befehle/Befehlsregister.cs:61
+#, csharp-format, maschinell
+msgid "{0} öffnen ({1})"
+msgstr "Відкрити {0} ({1})"
+
+#: Befehle/Kuerzeldaten.cs:20
+#, maschinell
+msgid "Tastenkürzel"
+msgstr "Клавіатурні скорочення"
+
+#: Befehle/Kuerzeldaten.cs:21
+#: Components/KuerzelUebersicht.razor:9
+#, maschinell
+msgid "Kürzel"
+msgstr "Скорочення"
+
+#: Befehle/Kuerzeldaten.cs:22
+#: Components/KuerzelUebersicht.razor:9
+#, maschinell
+msgid "Wirkung"
+msgstr "Дія"
+
+#: Befehle/Kuerzeldaten.cs:24
+#, maschinell
+msgid "Alt-Kürzel greifen nicht, solange ein Eingabefeld den Fokus hat. Esc schließt."
+msgstr "Скорочення з Alt не діють, поки фокус у полі введення. Esc закриває."
+
+#: Befehle/Kuerzeldaten.cs:25
+#, maschinell
+msgid "Schließen"
+msgstr "Закрити"
+
+#: Befehle/Kuerzeldaten.cs:26
+#, csharp-format, maschinell
+msgid "Ansicht {0}: {1}"
+msgstr "Перегляд {0}: {1}"
+
+#: Befehle/Kuerzeldaten.cs:27
+#, csharp-format, maschinell
+msgid "Keine Ansicht {0}"
+msgstr "Немає перегляду {0}"
+
+#: Befehle/Kuerzeluebersicht.cs:12
+#, maschinell
+msgid "Allgemein"
+msgstr "Загальне"
+
+#: Befehle/Kuerzeluebersicht.cs:15
+#, maschinell
+msgid " oder "
+msgstr " або "
+
+#: Befehle/Kuerzeluebersicht.cs:31
+#, maschinell
+msgid "Alles-Suche: ins Suchfeld springen (auch Befehle und Ansichten)"
+msgstr "Загальний пошук: перейти до поля пошуку (також команди й перегляди)"
+
+#: Befehle/Kuerzeluebersicht.cs:34
+#, maschinell
+msgid "Diese Übersicht der Tastenkürzel (nicht beim Schreiben in einem Feld)"
+msgstr "Цей огляд клавіатурних скорочень (не під час введення в полі)"
+
+#: Befehle/Kuerzeluebersicht.cs:37
+#, maschinell
+msgid "Alt+Nummer"
+msgstr "Alt+номер"
+
+#: Befehle/Kuerzeluebersicht.cs:37
+#, maschinell
+msgid "Ansicht mit dieser Nummer: Alt gedrückt halten, Nummer auf der oberen Ziffernreihe tippen, Alt loslassen; Esc bricht ab"
+msgstr "Перегляд із цим номером: утримуйте Alt, наберіть номер у верхньому ряду цифр, відпустіть Alt; Esc скасовує"
+
+#. {0} = b.Titel
+#: Befehle/Kuerzeluebersicht.cs:42
+#, csharp-format, maschinell
+msgid "{0} öffnen"
+msgstr "Відкрити {0}"
+
+#: Befehle/Tasten.cs:16
+#, maschinell
+msgctxt "Taste"
+msgid "Strg"
+msgstr "Ctrl"
+
+#: Befehle/Tasten.cs:17
+#, maschinell
+msgctxt "Taste"
+msgid "Alt"
+msgstr "Alt"
+
+#: Befehle/Tasten.cs:18
+#, maschinell
+msgctxt "Taste"
+msgid "Umschalt"
+msgstr "Shift"
+
+#. {0} = SuchKuerzel
+#: Components/BefehlsSuchfeld.razor:12
+#, csharp-format, maschinell
+msgid "Befehl oder Ansicht suchen … ({0})"
+msgstr "Шукати команду або перегляд … ({0})"
+
+#: Components/BefehlsSuchfeld.razor:12
+#, maschinell
+msgid "Befehle und Ansichten suchen"
+msgstr "Шукати команди й перегляди"
+
+#: Components/BefehlsSuchfeld.razor:20
+#, maschinell
+msgid "Kein Befehl gefunden, den Sie ausführen dürfen."
+msgstr "Не знайдено команди, яку вам дозволено виконати."
+
+#: Components/BefehlsSuchfeld.razor:20
+#, maschinell
+msgid "Suche …"
+msgstr "Пошук …"
+
+#: Components/BefehlsSuchfeld.razor:24
+#, maschinell
+msgid "Befehle"
+msgstr "Команди"
+
+#: Components/BefehlsSuchfeld.razor:38
+#, maschinell
+msgid "wählen"
+msgstr "вибрати"
+
+#: Components/BefehlsSuchfeld.razor:38
+#, maschinell
+msgid "öffnet"
+msgstr "відкриває"
+
+#: Components/BefehlsSuchfeld.razor:38
+#, maschinell
+msgid "schließt"
+msgstr "закриває"
+
+#: Components/BefehlsSuchfeld.razor:38
+#, maschinell
+msgid "alle Kürzel"
+msgstr "усі скорочення"
+
+#: Components/KuerzelUebersicht.razor:9
+#, maschinell
+msgid "Bereich"
+msgstr "Розділ"
+
+#: Components/Sprachwahl.razor:15
+#, maschinell
+msgid "Sprache"
+msgstr "Мова"
+
+#: Components/Sprachwahl.razor:16
+#, maschinell
+msgid "Sprache der Oberfläche"
+msgstr "Мова інтерфейсу"
+
+#: Components/Sprachwahl.razor:22
+#, maschinell
+msgid "Wechseln"
+msgstr "Змінити"

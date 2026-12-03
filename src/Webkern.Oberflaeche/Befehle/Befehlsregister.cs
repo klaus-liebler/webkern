@@ -1,5 +1,7 @@
 using System.Globalization;
 
+using Webkern.Sprache;
+
 namespace Webkern.Oberflaeche.Befehle;
 
 /// <summary>Alle Befehle eines Systems (unveränderlich, als Singleton registriert). Rechte prüft <see cref="Suche.BefehlsSuche"/>.</summary>
@@ -7,6 +9,8 @@ public sealed class Befehlsregister
 {
     /// <summary>Kürzel der Übersicht aller Tastenkürzel (von webkern selbst belegt).</summary>
     public static readonly Tastenkuerzel UebersichtKuerzel = Tastenkuerzel.Lesen("?");
+
+    private static Texte T => Texte.Aktuell;
 
     private Befehlsregister(BefehlsBauer bauer)
     {
@@ -50,10 +54,11 @@ public sealed class Befehlsregister
     /// Tooltip für einen Menüpunkt, z. B. „Kalender öffnen (Alt+2)“ oder „Wiki öffnen (Alt+41: Alt halten, 4 und 1 tippen)“;
     /// <c>null</c>, wenn das Ziel kein Kürzel hat.
     /// </summary>
-    public string? Tooltip(string ziel) => FuerZiel(ziel) switch
+    public string? Tooltip(string ziel) => FuerZiel(ziel)?.Uebersetzt(T) switch
     {
-        { Nummer: >= 10 and var n } b => $"{b.Titel} öffnen (Alt+{n}: Alt halten, {string.Join(" und ", n.ToString(CultureInfo.InvariantCulture).ToCharArray())} tippen)",
-        { KuerzelText: { } k } b => $"{b.Titel} öffnen ({k})",
+        { Nummer: >= 10 and var n } b => T["{0} öffnen (Alt+{1}: Alt halten, {2} tippen)", b.Titel, n,
+            string.Join(T[" und "], n.ToString(CultureInfo.InvariantCulture).ToCharArray())],
+        { KuerzelText: { } k } b => T["{0} öffnen ({1})", b.Titel, Tasten.Anzeige(k)],
         _ => null,
     };
 

@@ -19,10 +19,12 @@ Erster Baustein: **Befehlssuche mit Tastaturbefehlen** (`src/Webkern.Oberflaeche
 build/Webkern.Basis.props        gemeinsame MSBuild-Basis (net11.0, Nullable, Warnungen als Fehler …)
 Directory.Build.props            bindet build/Webkern.Basis.props ein (gilt auch im Submodul, nicht die des Systems)
 Directory.Packages.props         Paketversionen, nur für die Tests (xunit.v3, Shouldly)
-src/Webkern.Oberflaeche          Befehlsregister, Befehlssuche, Komponenten, wwwroot/webkern.js und webkern.css
+src/Webkern.Oberflaeche          Befehlsregister, Befehlssuche, Sprachwahl, Komponenten, wwwroot/webkern.js und webkern.css
+src/Webkern.Sprache              Mehrsprachigkeit ohne ASP.NET: Texte, PO-Dateien, Pluralregeln, Kultur, Prüfwerkzeug
 tests/Webkern.Oberflaeche.Tests  xUnit v3 + Shouldly
 docs/sicherheit-und-betrieb      Zielbild, Anforderungen WK-snn, Vorlage für die Systeme
 docs/praesentation               Präsentationen (inhalt.json → .pptx/.pdf)
+werkzeuge/Webkern.Texte          Übersetzungen pflegen: extrahieren, pruefen, stand, offen, einspielen, literale
 werkzeuge                        logo.py, praesentation.py, pdf.ps1 (Python: python-pptx, Pillow, lxml, resvg-py)
 ```
 
@@ -78,6 +80,33 @@ dieselben Daten als JSON für den angemeldeten Benutzer; die Oberfläche legt si
 `webkern-daten` und bindet `webkern.js` ein. Ziele dürfen Hash-Adressen sein, dann wechselt nur der Anker.
 
 Die Alles-Suchen der Systeme blenden die Treffer von `BefehlsSuche.SuchenAsync` als eigene Gruppe **„Befehle“** vor den Datentreffern ein.
+
+## Mehrsprachigkeit
+
+Konzept und Anforderungen WK-701 bis WK-709: [docs/mehrsprachigkeit/konzept.md](docs/mehrsprachigkeit/konzept.md). Der deutsche Text
+im Code ist der Schlüssel; Übersetzungen liegen je Projekt in `Sprachen/xx.po` (eingebettet).
+
+```csharp
+builder.Services.AddWebkernSprachen(builder.Configuration, typeof(App).Assembly);   // Abschnitt "Sprachen" der Konfiguration
+builder.Services.AddScoped<ISprachwahl, KontoSprachwahl>();                         // optional: Wahl am Konto speichern
+...
+app.UseAuthentication();
+app.UseWebkernSprachen();            // an Stelle von UseRequestLocalization("de-DE") und der festen Kultur beim Start
+app.MapWebkernSprachen();            // POST /webkern/sprache, GET /webkern/sprache/texte
+```
+
+```xml
+<EmbeddedResource Include="Sprachen\*.po" LogicalName="Sprachen.%(Filename).po" />
+```
+
+- `App.razor`: `<html lang="@Texte.Sprache.Kuerzel" dir="@Texte.Sprache.Richtung">`; Kopfzeile und Anmeldeseite: `<Sprachwahl />`.
+- Razor: `@inject Texte T` in `_Imports.razor`, dann `@T["Kurs anlegen"]`, `@T["{0} Plätze frei", n]`, `@T.Plural(n, "ein Kurs", "{0} Kurse")`,
+  `@T.Kontext("Frist", "Termin")`, `@T.Ansprache(du, "Sie-Fassung", "Du-Fassung")`. Werte, die immer von links nach rechts laufen
+  (IBAN, Rufnummer, Code), in `<Isoliert>`.
+- Befehlsregister: Titel, Bereiche und Stichwörter werden automatisch übersetzt; die Suche findet auch die deutschen Begriffe.
+- Pflege: `dotnet run --project extern/webkern/werkzeuge/Webkern.Texte -- extrahieren src/System.Web` (danach `pruefen`, `stand`,
+  `offen`/`einspielen` für Tabellen). Abdeckungstest im System: `Pruefung.Projekt(ordner, ["en", "es", "ar", "uk"])` ohne Fehler.
+- Pseudosprachen `qps` und `qps-rtl` in `Sprachen:Angeboten` (nur Entwicklung) zeigen unübersetzte Stellen und die Spiegelung.
 
 ## Tastaturbefehle (`wwwroot/webkern.js`)
 

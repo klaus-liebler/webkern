@@ -4,9 +4,11 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 using Webkern.Oberflaeche.Befehle;
 using Webkern.Oberflaeche.Suche;
+using Webkern.Sprache;
 
 namespace Webkern.Oberflaeche;
 
@@ -21,6 +23,7 @@ public static class BefehleErweiterungen
         ArgumentNullException.ThrowIfNull(dienste);
         dienste.AddSingleton(Befehlsregister.Erstellen(befehle));
         dienste.AddScoped<BefehlsSuche>();
+        dienste.TryAddSingleton(_ => Texte.Aktuell);   // ohne AddWebkernSprachen: alles deutsch
         return dienste;
     }
 

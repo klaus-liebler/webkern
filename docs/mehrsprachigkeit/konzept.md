@@ -115,9 +115,9 @@ Anwendungsschicht. Sie nutzen dieselbe `Texte`-Klasse; die Anwendungsschicht hä
 ### 4.3 Oberflächen ohne Blazor
 
 Statische Seiten, Single-Page-Apps und WebAssembly-Teile bekommen ihre Texte als JSON:
-`app.MapWebkernTexte("/api/webkern/texte")` liefert den Katalog der aktuellen Sprache (nur die Einträge, die diese Oberfläche
-markiert hat, mit `ETag`). `webkern.js` stellt `webkern.t("…")` bereit und setzt `lang`/`dir`. Für Blazor WebAssembly lädt die
-Oberfläche den Katalog beim Start und nutzt dieselbe `Texte`-Klasse.
+`app.MapWebkernSprachen()` liefert unter `GET /webkern/sprache/texte` den Katalog der aktuellen Sprache. `webkern.texteLaden()`
+lädt ihn und setzt `lang`/`dir`, `webkern.t("…", werte…)` schlägt nach. Für Blazor WebAssembly lädt die Oberfläche den Katalog beim
+Start und nutzt dieselbe `Texte`-Klasse.
 
 ### 4.4 Befehle und Suche
 
@@ -140,12 +140,17 @@ Oberfläche den Katalog beim Start und nutzt dieselbe `Texte`-Klasse.
 - Jedes Projekt mit Oberflächentexten (Web, Anwendungsschicht, Portal, webkern selbst) hat einen eigenen Ordner; die Dateien sind
   eingebettete Ressourcen. Die Kataloge eines Systems werden beim Start zusammengeführt; bei gleichem Schlüssel gewinnt das System
   vor webkern (Fachbegriffe vor allgemeinen).
-- Werkzeug `werkzeuge/texte` (dotnet-Werkzeug in webkern):
+- Werkzeug `werkzeuge/Webkern.Texte` (Aufruf `dotnet run --project <webkern>/werkzeuge/Webkern.Texte -- <befehl> <projektordner>`):
   - `texte extrahieren` liest `T[…]`, `T.Plural`, `T.Ansprache`, `T.Kontext` aus `.razor` und `.cs`, schreibt `texte.pot` mit
     Fundstellen und Platzhalterkommentaren und gleicht die PO-Dateien ab (neue Einträge leer, entfallene als veraltet markiert).
   - `texte pruefen` (auch als Test, siehe 8) meldet fehlende und veraltete Einträge, abweichende Platzhalter, falsche Anzahl
     Pluralformen und HTML in Übersetzungen.
   - `texte stand` zeigt je Sprache übersetzt/geprüft/fehlend.
+  - `texte offen <ordner> <sprache> <datei.tsv>` und `texte einspielen <ordner> <sprache> <datei.tsv> [--geprueft]` tauschen
+    Übersetzungen als Tabelle aus (Erstübersetzung, Übersetzer ohne PO-Programm).
+  - `texte literale <ordner>` listet Text in `.razor`-Dateien ohne `T[…]` (Hilfe beim Umstellen).
+- Die Texte-Instanz heißt überall `T`: in Razor `@inject Texte T`, in C# ein Feld oder `private static Texte T => Texte.Aktuell;`.
+  Konstanten und Werte, die erst später übersetzt angezeigt werden, markiert `Texte.N("…")` oder ein Kommentar `// T["…"]`.
 - **Prüfvermerk:** maschinelle Erstübersetzungen tragen den Vermerk `#, maschinell`. Wer prüft, entfernt ihn (Poedit und Weblate
   zeigen Vermerke an). „fuzzy“ bleibt der gettext-Bedeutung vorbehalten (Ausgangstext hat sich geändert, Übersetzung gilt nicht).
 - Ändert sich der deutsche Text, ist der alte Schlüssel weg: das Werkzeug bietet die bisherige Übersetzung als „fuzzy“ an, bis sie
@@ -171,7 +176,7 @@ webkern liefert `Kultur.Fuer(sprache, formate)`:
 
 ### 7.1 Seitenrichtung
 
-`<html lang="…" dir="…">` setzt webkern aus der Kultur (`<WebkernSprachAttribute />` bzw. Middleware für statische Seiten). Die
+`<html lang="…" dir="…">` setzt das System aus `Texte.Sprache` (`Kuerzel`, `Richtung`) in `App.razor`. Die
 Bibliothek Radzen spiegelt ihre Komponenten ab Version 5 selbst, wenn `dir="rtl"` gesetzt ist.
 
 ### 7.2 CSS
@@ -188,7 +193,7 @@ Bibliothek Radzen spiegelt ihre Komponenten ab Version 5 selbst, wenn `dir="rtl"
 ### 7.3 Gemischter Text
 
 - Namen, E-Mail-Adressen, Rufnummern, IBAN, Aktenzeichen, Codes und Beträge stehen in `<bdi>` bzw. mit `dir="ltr"`, damit sie in
-  arabischer Umgebung nicht umsortiert werden. webkern bietet dafür `<Lr>`-Komponente und `Texte.Isoliert(wert)` (Unicode FSI/PDI
+  arabischer Umgebung nicht umsortiert werden. webkern bietet dafür die Komponente `<Isoliert>` und `Texte.Isoliert(wert)` (Unicode FSI/PDI
   für Textattribute).
 - Eingabefelder für solche Werte bekommen `dir="ltr"` (bzw. `dir="auto"` für freie Namen).
 - Tabellen bleiben in der Spaltenfolge logisch; die Darstellung spiegelt der Browser.
@@ -217,9 +222,9 @@ daher deutsch (sie sind ohnehin überwiegend Dokumente mit Rechtswirkung). Ein s
 | Baustein | Projekt | Inhalt |
 |---|---|---|
 | `Webkern.Sprache` | neue Klassenbibliothek ohne ASP.NET-Abhängigkeit | PO-Leser und -Schreiber, Katalog, Sprachpakete mit Übersetzungsstand, `Texte` (Index, Plural, Ansprache, Kontext, Isoliert), Pluralregeln, `Kultur.Fuer`, Pseudosprachen, Platzhalterprüfung |
-| Oberfläche | `Webkern.Oberflaeche` | `IStringLocalizerFactory`, `UseWebkernSprachen`, Kulturermittlung (3.2), Endpunkt `/webkern/sprache`, `<Sprachwahl />`, `<WebkernSprachAttribute />`, `<Lr>`, `MapWebkernTexte`, `webkern.t()` und `lang`/`dir` in `webkern.js`, logische Eigenschaften in `webkern.css`, eigene Texte von webkern in allen Sprachen |
+| Oberfläche | `Webkern.Oberflaeche` | `IStringLocalizerFactory`, `UseWebkernSprachen`, Kulturermittlung (3.2), Endpunkt `/webkern/sprache`, `<Sprachwahl />`, `<Isoliert>`, `MapWebkernSprachen` (Wahl und Texte als JSON), `webkern.texteLaden()`/`webkern.t()` und `lang`/`dir` in `webkern.js`, logische Eigenschaften in `webkern.css`, eigene Texte von webkern in allen Sprachen |
 | Suche | `Webkern.Oberflaeche` | übersetzte Befehle, Suche in beiden Fassungen, Normalisierung Arabisch/Kyrillisch |
-| Werkzeug | `werkzeuge/texte` | extrahieren, prüfen, stand, Literal-Finder, CSS-Prüfung |
+| Werkzeug | `werkzeuge/Webkern.Texte` (Logik in `Webkern.Sprache.Werkzeug`) | extrahieren, prüfen, stand, Literal-Finder, CSS-Prüfung |
 | Tests | `tests/Webkern.Sprache.Tests` | PO-Leser, Pluralregeln, Formate, Fallback, Pseudosprachen |
 
 Die Systeme liefern: ihre PO-Dateien, die Ablage der Kontowahl (`ISprachwahl`), die Umstellung ihrer Texte und ihres CSS, die

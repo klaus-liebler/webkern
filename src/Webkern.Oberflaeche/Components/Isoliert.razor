@@ -1,0 +1,18 @@
+@*
+    Bidi-Isolierung für Werte, die immer von links nach rechts laufen (IBAN, Rufnummer, E-Mail-Adresse, Aktenzeichen, Code, Betrag):
+    In arabischer Umgebung bleiben sie lesbar und werden nicht mit dem umgebenden Text umsortiert (WK-704). Für freie Namen
+    Richtung="auto".
+*@
+<bdi dir="@Richtung" class="@Klasse">@ChildContent</bdi>
+
+@code {
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary><c>ltr</c> (Voreinstellung) oder <c>auto</c> für Namen in beliebiger Schrift.</summary>
+    [Parameter]
+    public string Richtung { get; set; } = "ltr";
+
+    [Parameter]
+    public string? Klasse { get; set; }
+}

@@ -10,6 +10,9 @@
     <Project Path="tests/Webkern.Sicherheit.Tests/Webkern.Sicherheit.Tests.csproj" />
     <Project Path="tests/Webkern.Sprache.Tests/Webkern.Sprache.Tests.csproj" />
   </Folder>
+  <Folder Name="/werkzeuge/">
+    <Project Path="werkzeuge/Webkern.Texte/Webkern.Texte.csproj" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
     <File Path="Directory.Build.props" />

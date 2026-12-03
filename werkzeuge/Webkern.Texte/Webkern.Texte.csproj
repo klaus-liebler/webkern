@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Werkzeug für Übersetzungen (extrahieren, pruefen, stand, offen, einspielen, literale); Aufruf siehe README. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Webkern.Texte</RootNamespace>
+    <AssemblyName>texte</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Webkern.Sprache\Webkern.Sprache.csproj" />
+  </ItemGroup>
+
+</Project>

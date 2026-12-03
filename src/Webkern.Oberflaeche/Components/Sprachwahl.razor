@@ -1,0 +1,54 @@
+@*
+    Sprachwähler für Kopfzeile und Anmeldeseite (WK-702): jede Sprache in ihrer eigenen Schreibweise, keine Flaggen. Schickt ein
+    Formular an /webkern/sprache (MapWebkernSprachen) und lädt die Seite neu; die Kultur einer Blazor-Verbindung ist fest.
+    Ohne JavaScript erscheint ein Knopf, mit webkern.js schickt die Auswahl das Formular selbst ab.
+*@
+@using Microsoft.Extensions.Options
+@inject IOptions<SprachOptionen> Optionen
+@inject NavigationManager Nav
+
+@if (sprachen.Count > 1)
+{
+    <form method="post" action="@Aktion" class="@($"webkern-sprachwahl {Klasse}".TrimEnd())" data-enhance="false">
+        <AntiforgeryToken />
+        <input type="hidden" name="zurueck" value="@Zurueck" />
+        <label for="@Id" class="@(MitBeschriftung ? null : "webkern-unsichtbar")">@T["Sprache"]</label>
+        <select id="@Id" name="sprache" data-webkern-absenden title="@T["Sprache der Oberfläche"]">
+            @foreach (var s in sprachen)
+            {
+                <option value="@s.Kuerzel" lang="@s.Kuerzel" dir="@s.Richtung" selected="@(s == aktuell)">@s.Eigenname</option>
+            }
+        </select>
+        <noscript><button type="submit">@T["Wechseln"]</button></noscript>
+    </form>
+}
+
+@code {
+    private IReadOnlyList<Sprachinfo> sprachen = [];
+    private Sprachinfo aktuell = Sprachen.Deutsch;
+
+    [Parameter]
+    public string Id { get; set; } = "webkern-sprachwahl";
+
+    /// <summary>Zusätzliche CSS-Klasse (Stil des Systems).</summary>
+    [Parameter]
+    public string? Klasse { get; set; }
+
+    /// <summary>Beschriftung „Sprache“ sichtbar zeigen (sonst nur für Screenreader).</summary>
+    [Parameter]
+    public bool MitBeschriftung { get; set; }
+
+    /// <summary>Pfad des Endpunkts relativ zur Basisadresse (wie bei <c>MapWebkernSprachen</c>).</summary>
+    [Parameter]
+    public string Pfad { get; set; } = "webkern/sprache";
+
+    private string Aktion => Nav.ToAbsoluteUri(Pfad.TrimStart('/')).ToString();
+
+    private string Zurueck => Nav.ToBaseRelativePath(Nav.Uri);
+
+    protected override void OnInitialized()
+    {
+        sprachen = Optionen.Value.AngeboteneSprachen();
+        aktuell = Texte.Sprache;
+    }
+}

@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: webkern texte\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Generator: webkern texte (werkzeuge/Webkern.Texte)\n"
+
+#. {0} = b.Titel
+#. {1} = n
+#. {2} = string.Join(T[" und "], n.ToString(CultureInfo.InvariantCulture).ToCharArray())
+#: Befehle/Befehlsregister.cs:59
+#, csharp-format, maschinell
+msgid "{0} öffnen (Alt+{1}: Alt halten, {2} tippen)"
+msgstr "فتح {0} (Alt+{1}: اضغط مع الاستمرار على Alt واكتب {2})"
+
+#: Befehle/Befehlsregister.cs:60
+#, maschinell
+msgid " und "
+msgstr " و "
+
+#. {0} = b.Titel
+#. {1} = Tasten.Anzeige(k)
+#: Befehle/Befehlsregister.cs:61
+#, csharp-format, maschinell
+msgid "{0} öffnen ({1})"
+msgstr "فتح {0} ({1})"
+
+#: Befehle/Kuerzeldaten.cs:20
+#, maschinell
+msgid "Tastenkürzel"
+msgstr "اختصارات لوحة المفاتيح"
+
+#: Befehle/Kuerzeldaten.cs:21
+#: Components/KuerzelUebersicht.razor:9
+#, maschinell
+msgid "Kürzel"
+msgstr "الاختصار"
+
+#: Befehle/Kuerzeldaten.cs:22
+#: Components/KuerzelUebersicht.razor:9
+#, maschinell
+msgid "Wirkung"
+msgstr "الإجراء"
+
+#: Befehle/Kuerzeldaten.cs:24
+#, maschinell
+msgid "Alt-Kürzel greifen nicht, solange ein Eingabefeld den Fokus hat. Esc schließt."
+msgstr "لا تعمل اختصارات Alt ما دام حقل إدخال في وضع التركيز. يغلق Esc النافذة."
+
+#: Befehle/Kuerzeldaten.cs:25
+#, maschinell
+msgid "Schließen"
+msgstr "إغلاق"
+
+#: Befehle/Kuerzeldaten.cs:26
+#, csharp-format, maschinell
+msgid "Ansicht {0}: {1}"
+msgstr "العرض {0}: {1}"
+
+#: Befehle/Kuerzeldaten.cs:27
+#, csharp-format, maschinell
+msgid "Keine Ansicht {0}"
+msgstr "لا يوجد عرض {0}"
+
+#: Befehle/Kuerzeluebersicht.cs:12
+#, maschinell
+msgid "Allgemein"
+msgstr "عام"
+
+#: Befehle/Kuerzeluebersicht.cs:15
+#, maschinell
+msgid " oder "
+msgstr " أو "
+
+#: Befehle/Kuerzeluebersicht.cs:31
+#, maschinell
+msgid "Alles-Suche: ins Suchfeld springen (auch Befehle und Ansichten)"
+msgstr "البحث الشامل: الانتقال إلى حقل البحث (يشمل الأوامر والعروض)"
+
+#: Befehle/Kuerzeluebersicht.cs:34
+#, maschinell
+msgid "Diese Übersicht der Tastenkürzel (nicht beim Schreiben in einem Feld)"
+msgstr "هذه النظرة العامة على اختصارات لوحة المفاتيح (ليس أثناء الكتابة في حقل)"
+
+#: Befehle/Kuerzeluebersicht.cs:37
+#, maschinell
+msgid "Alt+Nummer"
+msgstr "Alt+رقم"
+
+#: Befehle/Kuerzeluebersicht.cs:37
+#, maschinell
+msgid "Ansicht mit dieser Nummer: Alt gedrückt halten, Nummer auf der oberen Ziffernreihe tippen, Alt loslassen; Esc bricht ab"
+msgstr "العرض بهذا الرقم: اضغط مع الاستمرار على Alt، واكتب الرقم من صف الأرقام العلوي، ثم حرّر Alt؛ يلغي Esc"
+
+#. {0} = b.Titel
+#: Befehle/Kuerzeluebersicht.cs:42
+#, csharp-format, maschinell
+msgid "{0} öffnen"
+msgstr "فتح {0}"
+
+#: Befehle/Tasten.cs:16
+#, maschinell
+msgctxt "Taste"
+msgid "Strg"
+msgstr "Ctrl"
+
+#: Befehle/Tasten.cs:17
+#, maschinell
+msgctxt "Taste"
+msgid "Alt"
+msgstr "Alt"
+
+#: Befehle/Tasten.cs:18
+#, maschinell
+msgctxt "Taste"
+msgid "Umschalt"
+msgstr "Shift"
+
+#. {0} = SuchKuerzel
+#: Components/BefehlsSuchfeld.razor:12
+#, csharp-format, maschinell
+msgid "Befehl oder Ansicht suchen … ({0})"
+msgstr "البحث عن أمر أو عرض … ({0})"
+
+#: Components/BefehlsSuchfeld.razor:12
+#, maschinell
+msgid "Befehle und Ansichten suchen"
+msgstr "البحث في الأوامر والعروض"
+
+#: Components/BefehlsSuchfeld.razor:20
+#, maschinell
+msgid "Kein Befehl gefunden, den Sie ausführen dürfen."
+msgstr "لم يُعثر على أمر يُسمح لك بتنفيذه."
+
+#: Components/BefehlsSuchfeld.razor:20
+#, maschinell
+msgid "Suche …"
+msgstr "جارٍ البحث …"
+
+#: Components/BefehlsSuchfeld.razor:24
+#, maschinell
+msgid "Befehle"
+msgstr "الأوامر"
+
+#: Components/BefehlsSuchfeld.razor:38
+#, maschinell
+msgid "wählen"
+msgstr "اختيار"
+
+#: Components/BefehlsSuchfeld.razor:38
+#, maschinell
+msgid "öffnet"
+msgstr "فتح"
+
+#: Components/BefehlsSuchfeld.razor:38
+#, maschinell
+msgid "schließt"
+msgstr "إغلاق"
+
+#: Components/BefehlsSuchfeld.razor:38
+#, maschinell
+msgid "alle Kürzel"
+msgstr "كل الاختصارات"
+
+#: Components/KuerzelUebersicht.razor:9
+#, maschinell
+msgid "Bereich"
+msgstr "القسم"
+
+#: Components/Sprachwahl.razor:15
+#, maschinell
+msgid "Sprache"
+msgstr "اللغة"
+
+#: Components/Sprachwahl.razor:16
+#, maschinell
+msgid "Sprache der Oberfläche"
+msgstr "لغة الواجهة"
+
+#: Components/Sprachwahl.razor:22
+#, maschinell
+msgid "Wechseln"
+msgstr "تغيير"

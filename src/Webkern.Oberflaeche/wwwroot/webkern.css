@@ -42,7 +42,7 @@
 .webkern-kuerzeltabelle td {
     padding: 0.3rem 0.5rem;
     border-bottom: 1px solid var(--webkern-rand);
-    text-align: left;
+    text-align: start;
     vertical-align: top;
 }
 
@@ -105,8 +105,7 @@
     position: absolute;
     z-index: 1000;
     top: calc(100% + 4px);
-    left: 0;
-    right: 0;
+    inset-inline: 0;
     padding: 0.25rem 0;
     border: 1px solid var(--webkern-rand);
     border-radius: 8px;
@@ -137,7 +136,7 @@
 }
 
 .webkern-suche-treffer kbd {
-    margin-left: auto;
+    margin-inline-start: auto;
 }
 
 .webkern-suche-treffer.markiert,
@@ -155,7 +154,7 @@
 .webkern-nummer {
     position: fixed;
     z-index: 2000;
-    left: 50%;
+    left: 50%;   /* richtungsfest: mittig */
     bottom: 1.5rem;
     transform: translateX(-50%);
     padding: 0.5rem 1rem;
@@ -170,4 +169,50 @@
 
 .webkern-nummer[hidden] {
     display: none;
+}
+
+/* Mehrsprachigkeit (WK-701, WK-704) */
+.webkern-unsichtbar {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.webkern-sprachwahl {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+}
+
+.webkern-sprachwahl select {
+    font: inherit;
+    padding: 0.2rem 0.4rem;
+    border: 1px solid var(--webkern-rand);
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+}
+
+/* Arabische Schrift: Schriften mit arabischen Glyphen zuerst, etwas mehr Zeilenhöhe */
+:lang(ar) {
+    font-family: "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, system-ui, sans-serif;
+}
+
+html:lang(ar) body {
+    line-height: 1.65;
+}
+
+/* Symbole mit Richtung (Zurück, Weiter, Aufklappen) spiegeln; Symbole ohne Richtung nicht */
+[dir="rtl"] .wk-richtung {
+    transform: scaleX(-1);
+}
+
+/* Kürzel, Codes und Nummern laufen immer von links nach rechts */
+kbd, code, .webkern-ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
 }
