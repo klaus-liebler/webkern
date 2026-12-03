@@ -56,6 +56,7 @@ public sealed class ExtraktionTests
         var (texte, fehler) = Extraktion.Datei("""new("Kurse", Texte.N("Stichwörter", "programm kursliste"));""", "Katalog.cs");
         fehler.ShouldBeEmpty();
         texte.Single().Schluessel.ShouldBe("Stichwörter\u0004programm kursliste");
+        Extraktion.Datei("""("portal", Webkern.Sprache.Texte.N("Termine")),""", "Portal.razor").Texte.Single().Text.ShouldBe("Termine");
 
         var wurzel = Directory.CreateTempSubdirectory("texte-");
         try

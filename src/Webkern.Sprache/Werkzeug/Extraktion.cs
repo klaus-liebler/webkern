@@ -404,6 +404,6 @@ public static partial class Extraktion
         return sb.ToString();
     }
 
-    [GeneratedRegex("""(?<![\w.])(?:T(?:(?<art>\[)|\.(?<art>Kontext|Plural|PluralKontext|Ansprache)\()|Texte\.(?<art>N)\()|\.(?<befehl>Ansicht|Formular|Aktion|Bereich|Hinweis)\((?=\s*")|(?://|@\*)\s*T\[(?<kommentar>"(?:[^"\\]|\\.)*")\]""")]
+    [GeneratedRegex("""(?<![\w.])(?:T(?:(?<art>\[)|\.(?<art>Kontext|Plural|PluralKontext|Ansprache)\()|(?:Webkern\.Sprache\.)?Texte\.(?<art>N)\()|\.(?<befehl>Ansicht|Formular|Aktion|Bereich|Hinweis)\((?=\s*")|(?://|@\*)\s*T\[(?<kommentar>"(?:[^"\\]|\\.)*")\]""")]
     private static partial Regex Kopf();
 }
