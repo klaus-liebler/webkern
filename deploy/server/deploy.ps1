@@ -23,6 +23,7 @@ param(
     # SSH-Ziel benutzer@host (bzw. Name aus .ssh\config) – Pflicht, außer bei -NurBauen
     [string] $Server = "",
     # öffentlicher Hostname (Links, nginx, Zertifikat); Standard: HOST aus der Konfiguration, sonst der Host aus -Server
+    # (ein Kurzname wie -Server meinserver wird über HostName in .ssh\config aufgelöst)
     [string] $Hostname = "",
     # privater SSH-Schlüssel (Standard: SSH_SCHLUESSEL aus der Konfiguration, Datei in %USERPROFILE%\.ssh)
     [string] $Schluessel = "",
@@ -92,6 +93,11 @@ if (-not $NurBauen) {
     if (-not $Server) { throw "-Server fehlt: SSH-Ziel angeben, z. B. -Server admin@vhs.example.org (Pflicht – wohin ausgerollt wird, steht nie fest im Repository)." }
     if ($Server -notmatch '^([A-Za-z0-9._-]+@)?[A-Za-z0-9.-]+$') { throw "-Server: benutzer@host bzw. Name aus .ssh\config erwartet, nicht '$Server'." }
     if (-not $Hostname) { $Hostname = $konfig["HOST"] }
+    if (-not $Hostname -and ($Server -replace '^.*@', '') -notmatch '\.') {
+        # Kurzname aus .ssh\config (z. B. -Server meinserver): den HostName dort nachsehen lassen (ssh -G verbindet nicht)
+        $zeile = @(cmd /c "ssh -G $Server 2>nul") | Where-Object { $_ -match '^hostname\s+\S+$' } | Select-Object -First 1
+        if ($zeile -match '^hostname\s+(\S+)$') { $Hostname = $Matches[1] }
+    }
     if (-not $Hostname) { $Hostname = ($Server -replace '^.*@', '') }
     if ($Hostname -notmatch '^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$') {
         throw "Öffentlicher Hostname unklar ('$Hostname' aus -Server): -Hostname vhs.example.org angeben (bzw. HOST in konfiguration.lokal.env)."
