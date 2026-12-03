@@ -6,7 +6,8 @@ namespace Webkern.Oberflaeche.Suche;
 /// <summary>
 /// Fehlertoleranter Vergleich, so wie Menschen tippen (gleiche Regeln wie die Alles-Suchen der Systeme): ohne Rücksicht auf
 /// Groß-/Kleinschreibung, Umlaute (ä = ae = a), ß/ss, Akzente und Bindestriche, mit Präfixen („kal“ → Kalender) und kleinen
-/// Tippfehlern (ein Buchstabe vertauscht, fehlend oder falsch, bei langen Wörtern zwei). Rein und deterministisch.
+/// Tippfehlern (ein Buchstabe vertauscht, fehlend oder falsch, bei langen Wörtern zwei). Ab wie vielen Buchstaben
+/// Teilwörter und Tippfehler gelten, regelt die <see cref="Schaerfe"/> (Voreinstellung <see cref="Schaerfe.Normal"/>). Rein und deterministisch.
 /// </summary>
 public static class Unscharf
 {
@@ -47,7 +48,7 @@ public static class Unscharf
     /// Bewertung einer Eingabe gegen einen Text (0 = kein Treffer, 100 = gleich): Jedes getippte Wort muss zu einem Wort des Textes passen,
     /// gewertet wird der Durchschnitt der besten Wortbewertungen. Für Datentreffer der Alles-Suchen (Namen, Titel, Fragetexte).
     /// </summary>
-    public static int Bewertung(string? eingabe, string? text)
+    public static int Bewertung(string? eingabe, string? text, Schaerfe? schaerfe = null)
     {
         var suche = Woerter(eingabe);
         var woerter = Woerter(text);
@@ -59,7 +60,7 @@ public static class Unscharf
         var summe = 0;
         foreach (var s in suche)
         {
-            var beste = woerter.Max(w => Wortbewertung(s, w));
+            var beste = woerter.Max(w => Wortbewertung(s, w, schaerfe));
             if (beste == 0)
             {
                 return 0;
@@ -72,10 +73,11 @@ public static class Unscharf
     }
 
     /// <summary>Bewertung eines getippten Worts gegen ein Wort: 0 (kein Treffer) bis 100 (gleich). Beide normalisiert.</summary>
-    public static int Wortbewertung(string s, string w)
+    public static int Wortbewertung(string s, string w, Schaerfe? schaerfe = null)
     {
         ArgumentNullException.ThrowIfNull(s);
         ArgumentNullException.ThrowIfNull(w);
+        schaerfe ??= Schaerfe.Normal;
         if (s == w)
         {
             return 100;
@@ -94,19 +96,21 @@ public static class Unscharf
             return 75;
         }
 
-        if (s.Length >= 3 && w.Contains(s, StringComparison.Ordinal))
+        if (s.Length >= schaerfe.TeilwortAb && w.Contains(s, StringComparison.Ordinal))
         {
             return 60;
         }
 
-        if (s.Length < 3)
+        // Tippfehler erst ab einer Mindestlänge: Bei kurzen Wörtern (Abkürzungen wie „PID“) passt ein Fehler auf fast alles („pi“, „pip“, „id“)
+        if (s.Length < schaerfe.TippfehlerAb)
         {
             return 0;
         }
 
-        // Tippfehler: gegen das ganze Wort und gegen den gleich langen Anfang („Kalnder“, „Abwsen“)
-        var erlaubt = s.Length >= 8 ? 2 : 1;
-        var abstand = Math.Min(Abstand(s, w), w.Length > s.Length ? Abstand(s, w[..s.Length]) : int.MaxValue);
+        // Tippfehler gegen das ganze Wort („Wein“ → Wien, „Kalnder“) und gegen den gleich langen Anfang („Kalendr“ → Kalenderansicht)
+        var erlaubt = s.Length >= schaerfe.ZweiTippfehlerAb ? 2 : 1;
+        var abstand = Math.Min(Abstand(s, w),
+            s.Length >= schaerfe.TippfehlerAmAnfangAb && w.Length > s.Length ? Abstand(s, w[..s.Length]) : int.MaxValue);
         return abstand <= erlaubt ? 50 - 10 * abstand : 0;
     }
 

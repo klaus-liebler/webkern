@@ -41,7 +41,8 @@ public sealed class BefehlsSuche(Befehlsregister register, IServiceProvider dien
     }
 
     /// <summary>Passende erlaubte Befehle, beste zuerst; bei Gleichstand in Registrierungsreihenfolge.</summary>
-    public async Task<IReadOnlyList<Befehlstreffer>> SuchenAsync(string? eingabe, ClaimsPrincipal benutzer, int hoechstens = 5, CancellationToken abbruch = default)
+    public async Task<IReadOnlyList<Befehlstreffer>> SuchenAsync(string? eingabe, ClaimsPrincipal benutzer, int hoechstens = 5, CancellationToken abbruch = default,
+        Schaerfe? schaerfe = null)
     {
         if (Unscharf.Woerter(eingabe).Count == 0)
         {
@@ -49,7 +50,7 @@ public sealed class BefehlsSuche(Befehlsregister register, IServiceProvider dien
         }
 
         return (await ErlaubteAsync(benutzer, abbruch))
-            .Select((b, i) => (Treffer: new Befehlstreffer(b, Bewerten(eingabe!, b)), Platz: i))
+            .Select((b, i) => (Treffer: new Befehlstreffer(b, Bewerten(eingabe!, b, schaerfe)), Platz: i))
             .Where(x => x.Treffer.Bewertung > 0)
             .OrderByDescending(x => x.Treffer.Bewertung).ThenBy(x => x.Platz)
             .Take(hoechstens)
@@ -61,7 +62,7 @@ public sealed class BefehlsSuche(Befehlsregister register, IServiceProvider dien
     /// Bewertung 0 bis 100: Jedes getippte Wort muss im Titel, in den Stichwörtern oder im Bereich vorkommen; es zählt der beste Treffer
     /// mit Gewicht (Titel 1,0, Stichwort 0,7, Bereich 0,5). Beginnt der Titel mit der ganzen Eingabe, gibt es einen Zuschlag.
     /// </summary>
-    public static int Bewerten(string eingabe, Befehl befehl)
+    public static int Bewerten(string eingabe, Befehl befehl, Schaerfe? schaerfe = null)
     {
         ArgumentNullException.ThrowIfNull(befehl);
         var suche = Unscharf.Woerter(eingabe);
@@ -76,7 +77,7 @@ public sealed class BefehlsSuche(Befehlsregister register, IServiceProvider dien
         double summe = 0;
         foreach (var s in suche)
         {
-            var beste = Math.Max(Beste(s, titel, 1.0), Math.Max(Beste(s, stichwoerter, GewichtStichwort), Beste(s, bereich, GewichtBereich)));
+            var beste = Math.Max(Beste(s, titel, 1.0, schaerfe), Math.Max(Beste(s, stichwoerter, GewichtStichwort, schaerfe), Beste(s, bereich, GewichtBereich, schaerfe)));
             if (beste <= 0)
             {
                 return 0;
@@ -94,8 +95,8 @@ public sealed class BefehlsSuche(Befehlsregister register, IServiceProvider dien
         return (int)Math.Round(Math.Min(100, wert), MidpointRounding.AwayFromZero);
     }
 
-    private static double Beste(string s, IReadOnlyList<string> woerter, double gewicht)
-        => woerter.Count == 0 ? 0 : woerter.Max(w => Unscharf.Wortbewertung(s, w)) * gewicht;
+    private static double Beste(string s, IReadOnlyList<string> woerter, double gewicht, Schaerfe? schaerfe)
+        => woerter.Count == 0 ? 0 : woerter.Max(w => Unscharf.Wortbewertung(s, w, schaerfe)) * gewicht;
 
     private static async ValueTask<bool> DarfAsync(Befehl befehl, BefehlsKontext kontext)
     {
