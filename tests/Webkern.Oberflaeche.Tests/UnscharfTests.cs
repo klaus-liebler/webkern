@@ -52,4 +52,26 @@ public sealed class UnscharfTests
     [InlineData("PID", "pip install random", false)]
     public void Bewertung_jedes_Wort_muss_passen(string eingabe, string text, bool treffer)
         => (Unscharf.Bewertung(eingabe, text) > 0).ShouldBe(treffer);
+
+    [Theory]
+    [InlineData("pid", "pip", "Locker", 40)]
+    [InlineData("pid", "pip", "Normal", 0)]
+    [InlineData("wein", "wien", "Normal", 40)]
+    [InlineData("wein", "wien", "Streng", 0)]
+    [InlineData("kalnder", "kalender", "Streng", 40)]
+    [InlineData("end", "kalender", "Normal", 60)]
+    [InlineData("end", "kalender", "Streng", 0)]
+    [InlineData("kal", "kalender", "Exakt", 85)]
+    [InlineData("kalnder", "kalender", "Exakt", 0)]
+    public void Schaerfe_regelt_Teilwoerter_und_Tippfehler(string s, string w, string stufe, int erwartet)
+        => Unscharf.Wortbewertung(s, w, Schaerfe.AusName(stufe)).ShouldBe(erwartet);
+
+    [Fact]
+    public void Unbekannte_Schaerfe_ist_Normal()
+    {
+        Schaerfe.AusName(null).ShouldBe(Schaerfe.Normal);
+        Schaerfe.AusName("gibt es nicht").ShouldBe(Schaerfe.Normal);
+        Schaerfe.AusName(" streng ").ShouldBe(Schaerfe.Streng);
+        Schaerfe.AusName("", Schaerfe.Locker).ShouldBe(Schaerfe.Locker);
+    }
 }
