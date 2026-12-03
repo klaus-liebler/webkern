@@ -56,6 +56,9 @@ public sealed class Texte
     /// </summary>
     public static string N(string text) => text;
 
+    /// <summary>Wie <see cref="N(string)"/>, mit Kontext (z. B. „Stichwörter“ für Suchbegriffe im Befehlsregister).</summary>
+    public static string N(string kontext, string text) => text;
+
     /// <summary>
     /// Bidi-Isolierung für Werte in Textattributen und reinem Text (Namen, Nummern, Codes, Adressen): FSI … PDI, damit sie in
     /// arabischer Umgebung nicht umsortiert werden. In HTML-Inhalt besser <c>&lt;bdi&gt;</c>.

@@ -151,6 +151,9 @@ Start und nutzt dieselbe `Texte`-Klasse.
   - `texte literale <ordner>` listet Text in `.razor`-Dateien ohne `T[…]` (Hilfe beim Umstellen).
 - Die Texte-Instanz heißt überall `T`: in Razor `@inject Texte T`, in C# ein Feld oder `private static Texte T => Texte.Aktuell;`.
   Konstanten und Werte, die erst später übersetzt angezeigt werden, markiert `Texte.N("…")` oder ein Kommentar `// T["…"]`.
+  Mit Kontext: `Texte.N("Stichwörter", "…")` (z. B. Suchbegriffe eines Funktionskatalogs).
+- Liegen Menü- oder Befehlstexte in einem Projekt ohne eigene Sprachpakete (etwa der Anwendungsschicht), nennt
+  `Sprachen/quellen.txt` des Oberflächenprojekts diese Ordner (je Zeile ein relativer Pfad); Extraktion und Prüfung lesen sie mit.
 - **Prüfvermerk:** maschinelle Erstübersetzungen tragen den Vermerk `#, maschinell`. Wer prüft, entfernt ihn (Poedit und Weblate
   zeigen Vermerke an). „fuzzy“ bleibt der gettext-Bedeutung vorbehalten (Ausgangstext hat sich geändert, Übersetzung gilt nicht).
 - Ändert sich der deutsche Text, ist der alte Schlüssel weg: das Werkzeug bietet die bisherige Übersetzung als „fuzzy“ an, bis sie

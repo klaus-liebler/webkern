@@ -27,12 +27,18 @@ public static partial class Extraktion
 {
     public const string KontextStichwoerter = "Stichwörter";
 
-    /// <summary>Alle Texte eines Projektordners (ohne <c>bin</c>, <c>obj</c>, <c>Sprachen</c>, <c>wwwroot</c>), sortiert nach Datei und Zeile.</summary>
+    /// <summary>Weitere Quellordner eines Projekts: je Zeile ein Pfad relativ zum Projektordner, <c>#</c> leitet Kommentare ein.</summary>
+    public const string Quellen = "quellen.txt";
+
+    /// <summary>
+    /// Alle Texte eines Projektordners (ohne <c>bin</c>, <c>obj</c>, <c>Sprachen</c>, <c>wwwroot</c>), sortiert nach Datei und Zeile;
+    /// dazu die Ordner aus <c>Sprachen/quellen.txt</c> (z. B. die Anwendungsschicht mit Menü- und Befehlstexten).
+    /// </summary>
     public static (IReadOnlyList<Fundtext> Texte, IReadOnlyList<Extraktionsfehler> Fehler) Ordner(string ordner)
     {
         var texte = new List<Fundtext>();
         var fehler = new List<Extraktionsfehler>();
-        foreach (var datei in Dateien(ordner))
+        foreach (var datei in Dateien(ordner).Concat(WeitereQuellen(ordner).SelectMany(Dateien)))
         {
             var relativ = Path.GetRelativePath(ordner, datei).Replace('\\', '/');
             var (t, f) = Datei(File.ReadAllText(datei), relativ);
@@ -41,6 +47,23 @@ public static partial class Extraktion
         }
 
         return (texte, fehler);
+    }
+
+    /// <summary>Ordner aus <c>Sprachen/quellen.txt</c>, als volle Pfade.</summary>
+    public static IEnumerable<string> WeitereQuellen(string ordner)
+    {
+        var liste = Path.Combine(ordner, "Sprachen", Quellen);
+        if (!File.Exists(liste))
+        {
+            return [];
+        }
+
+        return File.ReadAllLines(liste)
+            .Select(z => z.Split('#')[0].Trim())
+            .Where(z => z.Length > 0)
+            .Select(z => Path.GetFullPath(Path.Combine(ordner, z)))
+            .Where(Directory.Exists)
+            .ToList();
     }
 
     /// <summary>Quelldateien eines Projektordners in fester Reihenfolge.</summary>
@@ -168,6 +191,16 @@ public static partial class Extraktion
                     if (du is not null)
                     {
                         texte.Add(new("", du, null, stelle, w));
+                    }
+
+                    break;
+                case "N" when args.Count >= 2:
+                    Pflicht(A(0), 0, "Kontext");
+                    Pflicht(A(1), 1, "Texte.N");
+                    if (A(0) is { } nk && A(1) is { } nt)
+                    {
+                        texte.Add(new(nk, nt, null, stelle, nk == KontextStichwoerter
+                            ? ["Suchwörter, durch Leerzeichen getrennt; Synonyme sind willkommen"] : []));
                     }
 
                     break;

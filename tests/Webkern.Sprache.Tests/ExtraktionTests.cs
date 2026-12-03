@@ -51,6 +51,32 @@ public sealed class ExtraktionTests
     }
 
     [Fact]
+    public void Markierung_mit_Kontext_und_weitere_Quellordner()
+    {
+        var (texte, fehler) = Extraktion.Datei("""new("Kurse", Texte.N("Stichwörter", "programm kursliste"));""", "Katalog.cs");
+        fehler.ShouldBeEmpty();
+        texte.Single().Schluessel.ShouldBe("Stichwörter\u0004programm kursliste");
+
+        var wurzel = Directory.CreateTempSubdirectory("texte-");
+        try
+        {
+            var web = Directory.CreateDirectory(Path.Combine(wurzel.FullName, "Web", "Sprachen")).Parent!.FullName;
+            var anwendung = Directory.CreateDirectory(Path.Combine(wurzel.FullName, "Anwendung")).FullName;
+            File.WriteAllText(Path.Combine(web, "Seite.razor"), """<h1>@T["Kurse"]</h1>""");
+            File.WriteAllText(Path.Combine(anwendung, "Menue.cs"), """var x = Texte.N("Raumplan");""");
+            File.WriteAllText(Path.Combine(web, "Sprachen", Extraktion.Quellen), "# Anwendungsschicht\n../Anwendung\n../fehlt\n");
+
+            var (alle, _) = Extraktion.Ordner(web);
+            alle.Select(t => t.Schluessel).ShouldBe(["Kurse", "Raumplan"]);
+            alle[1].Fundstelle.ShouldBe("../Anwendung/Menue.cs:1");
+        }
+        finally
+        {
+            wurzel.Delete(true);
+        }
+    }
+
+    [Fact]
     public void Abgleich_behaelt_Uebersetzungen_und_bietet_aehnliche_als_fuzzy_an()
     {
         var bisher = PoDatei.Lesen("""
