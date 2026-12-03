@@ -10,6 +10,8 @@ Erster Baustein: **Befehlssuche mit Tastaturbefehlen** (`src/Webkern.Oberflaeche
 [Präsentation (PDF)](docs/praesentation/sicherheit-datenschutz-betrieb/sicherheit-datenschutz-betrieb.pdf) ·
 [Zielbild](docs/sicherheit-und-betrieb/zielbild.md) · [Anforderungen](docs/sicherheit-und-betrieb/anforderungen.md) ·
 [Vorlage für die Systeme](docs/sicherheit-und-betrieb/systemprofil-vorlage.md). Erscheinungsbild: [docs/design.md](docs/design.md).
+Dazu gehören der Code dafür – **Anmeldung und Webschutz** (`src/Webkern.Sicherheit`) – und das **Deploy-Kit**
+([`deploy/server/README.md`](deploy/server/README.md)), das alle Systeme aus diesem Submodul aufrufen.
 
 **Mehrsprachige Oberfläche** (Deutsch, Englisch, Spanisch, Arabisch, Ukrainisch; Entwurf): [Konzept](docs/mehrsprachigkeit/konzept.md).
 
@@ -18,10 +20,14 @@ Erster Baustein: **Befehlssuche mit Tastaturbefehlen** (`src/Webkern.Oberflaeche
 ```
 build/Webkern.Basis.props        gemeinsame MSBuild-Basis (net11.0, Nullable, Warnungen als Fehler …)
 Directory.Build.props            bindet build/Webkern.Basis.props ein (gilt auch im Submodul, nicht die des Systems)
-Directory.Packages.props         Paketversionen, nur für die Tests (xunit.v3, Shouldly)
+Directory.Packages.props         Paketversionen (Anmeldung: Identity, Sustainsys.Saml2, OIDC, QRCoder; Tests: xunit.v3, Shouldly)
 src/Webkern.Oberflaeche          Befehlsregister, Befehlssuche, Sprachwahl, Komponenten, wwwroot/webkern.js und webkern.css
+src/Webkern.Sicherheit           Baustein „Anmeldung“ (Identity, SAML, OIDC, TOTP, Passkeys, Seiten) und Webschutz (CSP, Rate-Limits)
+src/Webkern.Sicherheit.Daten     Anmeldekonto und Tabellen der Anmeldung (für die Datenbankschicht der Systeme)
 src/Webkern.Sprache              Mehrsprachigkeit ohne ASP.NET: Texte, PO-Dateien, Pluralregeln, Kultur, Prüfwerkzeug
 tests/Webkern.Oberflaeche.Tests  xUnit v3 + Shouldly
+tests/Webkern.Sicherheit.Tests   Regeln der Anmeldung, CSP
+deploy/server, deploy/test       Deploy-Kit (Ausrollen auf Linux mit Prüfung, Sicherung, Rückweg) und seine Simulation
 docs/sicherheit-und-betrieb      Zielbild, Anforderungen WK-snn, Vorlage für die Systeme
 docs/praesentation               Präsentationen (inhalt.json → .pptx/.pdf)
 werkzeuge/Webkern.Texte          Übersetzungen pflegen: extrahieren, pruefen, stand, offen, einspielen, literale
