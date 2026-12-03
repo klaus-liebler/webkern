@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Mehrsprachigkeit ohne ASP.NET-Abhängigkeit: auch für Anwendungsschicht, Hintergrundaufträge und WebAssembly.
+       Konzept: docs/mehrsprachigkeit/konzept.md -->
+  <PropertyGroup>
+    <RootNamespace>Webkern.Sprache</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Webkern.Sprache.Tests" />
+  </ItemGroup>
+
+</Project>
