@@ -63,6 +63,12 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+# Jeder Abbruch (throw im Kit, Fehler eines Befehls) endet mit einer klaren Meldung und Exitcode 1 – ohne PowerShell-Fehlerblock.
+trap {
+    Write-Host ""
+    Write-Host ("✗ " + $_.Exception.Message) -ForegroundColor Red
+    exit 1
+}
 if (-not $Anwendung -or -not (Test-Path (Join-Path $Anwendung "konfiguration.env"))) {
     throw "Das Kit wird über deploy\server\deploy.ps1 der Anwendung aufgerufen (-Anwendung <Ordner mit konfiguration.env>)."
 }
@@ -100,7 +106,7 @@ if (-not $NurBauen) {
     }
     if (-not $Hostname) { $Hostname = ($Server -replace '^.*@', '') }
     if ($Hostname -notmatch '^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$') {
-        throw "Öffentlicher Hostname unklar ('$Hostname' aus -Server): -Hostname vhs.example.org angeben (bzw. HOST in konfiguration.lokal.env)."
+        throw "Öffentlicher Hostname unklar ('$Hostname' aus -Server): -Hostname vhs.example.org angeben, HOST in konfiguration.lokal.env eintragen oder in .ssh\config einen HostName für diesen Namen setzen."
     }
 }
 if (-not $Schluessel -and $konfig["SSH_SCHLUESSEL"]) { $Schluessel = Join-Path $env:USERPROFILE ".ssh\$($konfig["SSH_SCHLUESSEL"])" }
