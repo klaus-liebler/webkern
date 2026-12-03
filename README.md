@@ -11,6 +11,8 @@ Erster Baustein: **Befehlssuche mit Tastaturbefehlen** (`src/Webkern.Oberflaeche
 [Zielbild](docs/sicherheit-und-betrieb/zielbild.md) · [Anforderungen](docs/sicherheit-und-betrieb/anforderungen.md) ·
 [Vorlage für die Systeme](docs/sicherheit-und-betrieb/systemprofil-vorlage.md). Erscheinungsbild: [docs/design.md](docs/design.md).
 
+**Mehrsprachige Oberfläche** (Deutsch, Englisch, Spanisch, Arabisch, Ukrainisch; Entwurf): [Konzept](docs/mehrsprachigkeit/konzept.md).
+
 ## Aufbau
 
 ```
