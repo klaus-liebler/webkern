@@ -1,5 +1,7 @@
 using System.Reflection;
+using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Unicode;
 
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -12,6 +14,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Microsoft.Extensions.WebEncoders;
 
 using Webkern.Sprache;
 
@@ -44,6 +47,8 @@ public static class SprachenErweiterungen
 
         dienste.AddSprachquelle(typeof(SprachenErweiterungen).Assembly, Sprachquelle.RangWebkern);
         dienste.TryAddSingleton<SprachenAktiv>();
+        // Übersetzte Texte (Umlaute, Arabisch, Kyrillisch) unverändert ausgeben statt als &#x…; – HTML-Sonderzeichen bleiben kodiert.
+        dienste.AddWebEncoders(o => o.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
         dienste.RemoveAll<Texte>();
         dienste.AddSingleton(sp =>
         {

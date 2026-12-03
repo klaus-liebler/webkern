@@ -34,6 +34,15 @@ public sealed class SprachenTests
     }
 
     [Fact]
+    public void Uebersetzte_Texte_werden_ohne_Zeichenreferenzen_ausgegeben()
+    {
+        using var dienste = new ServiceCollection().AddWebkernSprachen().BuildServiceProvider();
+        var kodierer = dienste.GetRequiredService<System.Text.Encodings.Web.HtmlEncoder>();
+        kodierer.Encode("Zugänge · اليوم · Сьогодні").ShouldBe("Zugänge · اليوم · Сьогодні");
+        kodierer.Encode("<b>\"&").ShouldBe("&lt;b&gt;&quot;&amp;");
+    }
+
+    [Fact]
     public void Eingebettete_Sprachpakete_werden_geladen()
     {
         var pakete = Sprachpakete.AusAssemblies(typeof(Befehl).Assembly);

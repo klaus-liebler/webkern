@@ -200,6 +200,8 @@ Bibliothek Radzen spiegelt ihre Komponenten ab Version 5 selbst, wenn `dir="rtl"
   für Textattribute).
 - Eingabefelder für solche Werte bekommen `dir="ltr"` (bzw. `dir="auto"` für freie Namen).
 - Tabellen bleiben in der Spaltenfolge logisch; die Darstellung spiegelt der Browser.
+- `AddWebkernSprachen` stellt den HTML-Kodierer auf alle Unicode-Bereiche: Umlaute, arabische und kyrillische Texte gehen unverändert
+  in die Seite statt als `&#x…;`; `<`, `>`, `&` und Anführungszeichen bleiben kodiert.
 
 ### 7.4 Dokumente
 
