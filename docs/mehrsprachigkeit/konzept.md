@@ -32,7 +32,7 @@ Erste Sprachen: **Deutsch** (Ausgangssprache), **Englisch**, **Spanisch**, **Ara
 |---|---|---|---|
 | E1 | Wie wird ein Text identifiziert? | **Der deutsche Text ist der Schlüssel** (gettext-Verfahren), bei Mehrdeutigkeit mit Kontext. | Der Code bleibt lesbar, Deutsch braucht keine Datei, die Umstellung ist mechanisch. Künstliche Schlüssel (`Kurs.Anlegen.Titel`) würden tausende Texte aus dem Code in Dateien verlagern. |
 | E2 | Dateiformat der Übersetzungen | **PO-Dateien** (gettext), eine je Sprache und Projekt. | Beherrscht Kontext, Pluralformen (Arabisch hat sechs, Ukrainisch drei), Kommentare für Übersetzer und Prüfvermerke. Übliche Werkzeuge (Poedit, Weblate, Lokalize) können sie bearbeiten; Unterschiede sind in Git gut lesbar. resx kann weder Plural noch Kontext. |
-| E3 | Programmierschnittstelle | `IStringLocalizer` von .NET, mit PO-Dateien als Quelle; dazu eine kleine webkern-Klasse `Texte` für Plural und Du/Sie. | Standard: Validierungsmeldungen (DataAnnotations), Fremdkomponenten und Anwendungsschicht können dieselben Übersetzungen nutzen. |
+| E3 | Programmierschnittstelle | webkern-Klasse `Texte` (Index, Plural, Kontext, Du/Sie) in `Webkern.Sprache` ohne ASP.NET-Abhängigkeit; in der Oberfläche zusätzlich `IStringLocalizer` von .NET auf denselben Katalogen. | Anwendungsschicht und Oberfläche nutzen dieselben Übersetzungen ohne neues Paket; Validierungsmeldungen (DataAnnotations) und Fremdkomponenten über den Standardweg. |
 | E4 | Zahlen-, Datums- und Währungsformat | **Wie in Deutschland** (Datum `03.12.2026`, Dezimalkomma, Euro), aber Monats- und Tagesnamen in der gewählten Sprache; immer gregorianischer Kalender. Je Instanz umschaltbar auf „folgt der Sprache“. | Die Nutzer leben und arbeiten in Deutschland; Beträge, Fristen und Aktenzeichen sollen in jeder Sprache gleich aussehen wie auf Briefen und Kontoauszügen. Die neutrale Kultur `ar` würde in .NET sonst den Umm-al-Qura-Kalender wählen. |
 | E5 | Erstübersetzung | **Maschinell**, jeder Eintrag als „maschinell, ungeprüft“ markiert; Prüfung durch Muttersprachler danach, Eintrag für Eintrag. | Mehrere tausend Texte je System; ohne Erstübersetzung gäbe es auf absehbare Zeit keine nutzbare Fassung. Der Vermerk macht sichtbar, was noch zu prüfen ist. |
 | E6 | Was fehlt, zeigt … | den **deutschen Text** und protokolliert den Schlüssel einmal je Lauf. | Niemals einen leeren Knopf oder einen technischen Schlüssel zeigen. |
@@ -105,8 +105,7 @@ Umgesetzt als `RequestCultureProvider`-Kette in webkern; das System ruft `app.Us
 ### 4.2 Anwendungsschicht und Fachlogik
 
 Meldungen der Dienste (gesperrte Aktionen mit Begründung, Prüfergebnisse, Ausnahmen mit Text für den Nutzer) entstehen in der
-Anwendungsschicht. Sie nutzen dieselbe `Texte`-Klasse über `IStringLocalizer`; die Anwendungsschicht hängt dafür nur von
-`Microsoft.Extensions.Localization.Abstractions` und `Webkern.Sprache` ab, nicht von ASP.NET Core. Die Sprache kommt aus
+Anwendungsschicht. Sie nutzen dieselbe `Texte`-Klasse; die Anwendungsschicht hängt dafür nur von `Webkern.Sprache` ab, nicht von ASP.NET Core. Die Sprache kommt aus
 `CultureInfo.CurrentUICulture`, die je Anfrage bzw. Verbindung gesetzt ist; Hintergrundaufträge setzen sie ausdrücklich.
 
 - **Aufzählungen** (`Anzeigename()`): bleiben Methoden des Systems, liefern aber den übersetzten Text (`T.Kontext("Status", "Offen")`).
@@ -164,7 +163,7 @@ webkern liefert `Kultur.Fuer(sprache, formate)`:
   eindeutig ist.
 - **Formate „Sprache“:** die Kultur der Sprache mit Region Deutschland, soweit .NET sie kennt (`en-DE`), sonst die neutrale Kultur,
   immer gregorianisch, westliche Ziffern.
-- **Geld** nie über das Format `C` (die neutrale Kultur kennt keine Währung), sondern über `Formate.Geld(betrag)`: immer Euro.
+- **Geld** ist immer Euro: webkern setzt das Währungssymbol jeder Kultur auf €, das Format `C` bleibt also nutzbar.
 - **Zeitzone** bleibt die der Instanz; unabhängig von der Sprache.
 - Sortierung von Namen nach der Kultur der Sprache (`StringComparer.Create`), in der Datenbank weiter nach deren Kollation.
 
@@ -217,8 +216,8 @@ daher deutsch (sie sind ohnehin überwiegend Dokumente mit Rechtswirkung). Ein s
 
 | Baustein | Projekt | Inhalt |
 |---|---|---|
-| `Webkern.Sprache` | neue Klassenbibliothek ohne ASP.NET-Abhängigkeit | PO-Leser, Katalog, `Texte` (Index, Plural, Ansprache, Kontext, Isoliert), CLDR-Pluralregeln, `Kultur.Fuer`, `Formate`, `IStringLocalizerFactory` |
-| Oberfläche | `Webkern.Oberflaeche` | `UseWebkernSprachen`, Kulturermittlung (3.2), Endpunkt `/webkern/sprache`, `<Sprachwahl />`, `<WebkernSprachAttribute />`, `<Lr>`, `MapWebkernTexte`, `webkern.t()` und `lang`/`dir` in `webkern.js`, logische Eigenschaften in `webkern.css`, eigene Texte von webkern in allen Sprachen |
+| `Webkern.Sprache` | neue Klassenbibliothek ohne ASP.NET-Abhängigkeit | PO-Leser und -Schreiber, Katalog, Sprachpakete mit Übersetzungsstand, `Texte` (Index, Plural, Ansprache, Kontext, Isoliert), Pluralregeln, `Kultur.Fuer`, Pseudosprachen, Platzhalterprüfung |
+| Oberfläche | `Webkern.Oberflaeche` | `IStringLocalizerFactory`, `UseWebkernSprachen`, Kulturermittlung (3.2), Endpunkt `/webkern/sprache`, `<Sprachwahl />`, `<WebkernSprachAttribute />`, `<Lr>`, `MapWebkernTexte`, `webkern.t()` und `lang`/`dir` in `webkern.js`, logische Eigenschaften in `webkern.css`, eigene Texte von webkern in allen Sprachen |
 | Suche | `Webkern.Oberflaeche` | übersetzte Befehle, Suche in beiden Fassungen, Normalisierung Arabisch/Kyrillisch |
 | Werkzeug | `werkzeuge/texte` | extrahieren, prüfen, stand, Literal-Finder, CSS-Prüfung |
 | Tests | `tests/Webkern.Sprache.Tests` | PO-Leser, Pluralregeln, Formate, Fallback, Pseudosprachen |
