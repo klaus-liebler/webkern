@@ -197,12 +197,10 @@
     color: inherit;
 }
 
-/* Arabische Schrift: Schriften mit arabischen Glyphen zuerst, etwas mehr Zeilenhöhe */
-:lang(ar) {
-    font-family: "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, system-ui, sans-serif;
-}
-
+/* Arabische Schrift: Schriften mit arabischen Glyphen zuerst, etwas mehr Zeilenhöhe. Nur am body (vererbt), nicht an jedem Element:
+   Symbolschriften (Icons mit Ligaturen) behalten so ihre eigene Schrift. */
 html:lang(ar) body {
+    font-family: "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, system-ui, sans-serif;
     line-height: 1.65;
 }
 
