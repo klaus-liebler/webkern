@@ -6,6 +6,11 @@ ohne eigene NuGet-Pakete: Jedes System bindet webkern als **Git-Submodul unter `
 
 Erster Baustein: **Befehlssuche mit Tastaturbefehlen** (`src/Webkern.Oberflaeche`, Razor Class Library).
 
+**Sicherheit, Datenschutz und Betrieb** sind für alle Systeme hier gebündelt:
+[Präsentation (PDF)](docs/praesentation/sicherheit-datenschutz-betrieb/sicherheit-datenschutz-betrieb.pdf) ·
+[Zielbild](docs/sicherheit-und-betrieb/zielbild.md) · [Anforderungen](docs/sicherheit-und-betrieb/anforderungen.md) ·
+[Vorlage für die Systeme](docs/sicherheit-und-betrieb/systemprofil-vorlage.md). Erscheinungsbild: [docs/design.md](docs/design.md).
+
 ## Aufbau
 
 ```
@@ -14,6 +19,9 @@ Directory.Build.props            bindet build/Webkern.Basis.props ein (gilt auch
 Directory.Packages.props         Paketversionen, nur für die Tests (xunit.v3, Shouldly)
 src/Webkern.Oberflaeche          Befehlsregister, Befehlssuche, Komponenten, wwwroot/webkern.js und webkern.css
 tests/Webkern.Oberflaeche.Tests  xUnit v3 + Shouldly
+docs/sicherheit-und-betrieb      Zielbild, Anforderungen WK-snn, Vorlage für die Systeme
+docs/praesentation               Präsentationen (inhalt.json → .pptx/.pdf)
+werkzeuge                        logo.py, praesentation.py, pdf.ps1 (Python: python-pptx, Pillow, lxml, resvg-py)
 ```
 
 Befehle: `dotnet build` und `dotnet test` im Wurzelordner.
