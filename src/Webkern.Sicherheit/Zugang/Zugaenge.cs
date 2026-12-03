@@ -20,6 +20,8 @@ public sealed record AnmeldeDatenbank(DbContext Kontext);
 
 public sealed class Zugaenge(UserManager<Anmeldekonto> identitaet, IAnmeldeBruecke bruecke, AnmeldeDatenbank datenbank, TimeProvider uhr)
 {
+    private static Webkern.Sprache.Texte T => Webkern.Sprache.Texte.Aktuell;
+
     /// <summary>Anmeldekonto zum Fachkonto holen bzw. anlegen; Kennung und Mail werden nachgezogen.</summary>
     public async Task<Anmeldekonto> SicherstellenAsync(Fachkonto konto)
     {
@@ -63,7 +65,7 @@ public sealed class Zugaenge(UserManager<Anmeldekonto> identitaet, IAnmeldeBruec
     {
         if (await identitaet.FindByIdAsync(kontoId.ToString("D")) is not { } konto)
         {
-            return IdentityResult.Failed(new IdentityError { Description = "Der Link ist ungültig." });
+            return IdentityResult.Failed(new IdentityError { Description = T["Der Link ist ungültig."] });
         }
 
         string token;
@@ -73,7 +75,7 @@ public sealed class Zugaenge(UserManager<Anmeldekonto> identitaet, IAnmeldeBruec
         }
         catch (FormatException)
         {
-            return IdentityResult.Failed(new IdentityError { Description = "Der Link ist ungültig." });
+            return IdentityResult.Failed(new IdentityError { Description = T["Der Link ist ungültig."] });
         }
 
         var ergebnis = await identitaet.ResetPasswordAsync(konto, token, passwort);

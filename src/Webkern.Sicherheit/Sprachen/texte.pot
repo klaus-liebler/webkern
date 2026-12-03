@@ -1,0 +1,605 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: webkern texte\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: webkern texte (werkzeuge/Webkern.Texte)\n"
+
+#: Seiten/Anmelden.razor:18
+#: Seiten/Anmelden.razor:21
+#: Seiten/Anmelden.razor:40
+#: Seiten/Anmelden.razor:88
+#: Seiten/AnmeldenZweiterFaktor.razor:69
+msgid "Anmelden"
+msgstr ""
+
+#: Seiten/Anmelden.razor:31
+msgid "Übungszugang: Konto wählen"
+msgstr ""
+
+#: Seiten/Anmelden.razor:32
+msgid "Nur in dieser Übungsinstanz: Anmeldung per Klick, ohne Passwort. Alles hier sind Demodaten; nichts geht hinaus."
+msgstr ""
+
+#: Seiten/Anmelden.razor:53
+msgid "Single Sign-on über den Anmeldedienst der eigenen Organisation (SAML). Passwort und zweiten Faktor prüft der Anmeldedienst."
+msgstr ""
+
+#. {0} = Angebot.SamlName
+#. {0} = Angebot.OidcName
+#: Seiten/Anmelden.razor:54
+#: Seiten/Anmelden.razor:62
+#, csharp-format
+msgid "Mit {0} anmelden"
+msgstr ""
+
+#: Seiten/Anmelden.razor:61
+msgid "Single Sign-on über den Identitätsdienst der eigenen Organisation (OpenID Connect)."
+msgstr ""
+
+#: Seiten/Anmelden.razor:68
+msgid "Passkey"
+msgstr ""
+
+#: Seiten/Anmelden.razor:69
+msgid "Ohne Passwort und sicher gegen Phishing: Fingerabdruck, Gesichtserkennung oder Geräte-PIN. Einen Passkey gibt es nach der ersten Anmeldung unter „Anmeldung und Sicherheit“."
+msgstr ""
+
+#: Seiten/Anmelden.razor:74
+msgid "Mit Passkey anmelden"
+msgstr ""
+
+#: Seiten/Anmelden.razor:81
+msgid "Kennung und Passwort"
+msgstr ""
+
+#: Seiten/Anmelden.razor:84
+msgid "Kennung"
+msgstr ""
+
+#: Seiten/Anmelden.razor:86
+#: Seiten/SicherheitSeite.razor:38
+#: Seiten/ZugaengeSeite.razor:38
+msgid "Passwort"
+msgstr ""
+
+#: Seiten/Anmelden.razor:90
+msgid "Wer Verwaltungs- oder Freigaberechte hat, gibt danach einen Code aus der Authenticator-App ein. Neu hier oder Passwort vergessen? Die Verwaltung schickt dann einen Zugangslink."
+msgstr ""
+
+#: Seiten/Anmelden.razor:96
+msgid "Für diese Instanz ist kein Anmeldeverfahren freigeschaltet (Konfiguration „Anmeldung:Verfahren“)."
+msgstr ""
+
+#. {0} = Math.Ceiling(warten.TotalSeconds)
+#: Seiten/Anmelden.razor:152
+#, csharp-format
+msgid "Zu viele Fehlversuche. Bitte in {0} s erneut versuchen."
+msgstr ""
+
+#: Seiten/Anmelden.razor:166
+msgid "Zu viele Fehlversuche – die Anmeldung ist vorübergehend gesperrt. Bitte später erneut versuchen."
+msgstr ""
+
+#: Seiten/Anmelden.razor:167
+msgid "Kennung oder Passwort stimmen nicht."
+msgstr ""
+
+#: Seiten/Anmelden.razor:179
+msgid "Passkey-Anmeldung nicht möglich."
+msgstr ""
+
+#: Seiten/Anmelden.razor:188
+msgid "Dieser Passkey wurde nicht erkannt. Bitte erneut versuchen oder ein anderes Verfahren wählen."
+msgstr ""
+
+#: Seiten/Anmelden.razor:200
+msgid "Übungszugang nicht möglich."
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:18
+#: Seiten/AnmeldenZweiterFaktor.razor:21
+msgid "Zweiter Faktor"
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:21
+msgid "Wiederherstellungscodes"
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:21
+msgid "Zweiten Faktor einrichten"
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:30
+msgid "Der zweite Faktor ist eingerichtet, die Anmeldung ist erfolgt."
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:31
+msgid "Diese Wiederherstellungscodes sicher aufbewahren (ausdrucken oder im Passwortsafe). Jeder Code gilt einmal, falls das Telefon verloren geht; angezeigt werden sie nur jetzt."
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:38
+msgid "Weiter"
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:42
+msgid "Die Anmeldung ist abgelaufen (nach fünf Minuten)."
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:42
+msgid "Erneut anmelden"
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:46
+msgid "Für diese Rolle ist ein zweiter Faktor Pflicht: den QR-Code mit einer Authenticator-App scannen (z. B. Microsoft Authenticator, FreeOTP, Aegis, 2FAS oder ein Passwortmanager) und den angezeigten sechsstelligen Code eingeben."
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:48
+#: Seiten/SicherheitSeite.razor:82
+msgid "QR-Code für die Authenticator-App"
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:50
+msgid "QR-Code lässt sich nicht scannen? Schlüssel von Hand eingeben:"
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:52
+msgid "Art: zeitbasiert (TOTP), 6 Stellen, 30 Sekunden."
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:57
+#: Seiten/SicherheitSeite.razor:87
+msgid "Code aus der App"
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:59
+msgid "Einrichten und anmelden"
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:64
+msgid "Bitte den sechsstelligen Code aus der Authenticator-App eingeben."
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:67
+msgid "Code"
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:72
+msgid "Telefon verloren? Mit Wiederherstellungscode anmelden"
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:75
+msgid "Wiederherstellungscode"
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:77
+msgid "Mit Wiederherstellungscode anmelden"
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:79
+msgid "Keine Codes mehr? Die Verwaltung kann den zweiten Faktor zurücksetzen."
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:169
+msgid "Zu viele Fehlversuche – die Anmeldung ist vorübergehend gesperrt."
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:169
+msgid "Der Code stimmt nicht. Bitte erneut versuchen."
+msgstr ""
+
+#: Seiten/AnmeldenZweiterFaktor.razor:182
+#: Seiten/SicherheitSeite.razor:255
+msgid "Der Code stimmt nicht. Bitte die Uhrzeit des Telefons prüfen und den aktuellen Code eingeben."
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:15
+#: Seiten/SicherheitSeite.razor:18
+msgid "Anmeldung und Sicherheit"
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:19
+#: Seiten/ZugaengeSeite.razor:17
+msgid "zurück"
+msgstr ""
+
+#. {0} = Texte.Isoliert(fach.Name)
+#. {1} = Texte.Isoliert(fach.Kennung)
+#: Seiten/SicherheitSeite.razor:32
+#, csharp-format
+msgid "Angemeldet als {0} (Kennung {1})."
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:44
+msgid "Bisheriges Passwort"
+msgstr ""
+
+#. {0} = AnmeldeOptionen.MinPasswortLaenge
+#: Seiten/SicherheitSeite.razor:47
+#, csharp-format
+msgid "Neues Passwort (mind. {0} Zeichen)"
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:49
+msgid "Neues Passwort wiederholen"
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:51
+msgid "Passwort ändern"
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:51
+msgid "Passwort festlegen"
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:57
+msgid "Zweiter Faktor (Authenticator-App)"
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:60
+msgid "Neue Wiederherstellungscodes – sicher aufbewahren, sie werden nur jetzt angezeigt. Die bisherigen gelten nicht mehr."
+msgstr ""
+
+#. {0} = Bruecke.Produkt
+#: Seiten/SicherheitSeite.razor:65
+#, csharp-format
+msgid "Eingerichtet. Bei der Anmeldung mit Passwort fragt {0} nach dem Code aus der App."
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:67
+msgid "Neue Wiederherstellungscodes"
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:71
+msgid "Zweiten Faktor abschalten"
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:75
+msgid "Für diese Rolle ist der zweite Faktor Pflicht; abschalten geht deshalb nicht."
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:80
+msgid "QR-Code mit der Authenticator-App scannen, dann den angezeigten Code eingeben."
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:83
+msgid "Schlüssel zum Abtippen:"
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:89
+#: Seiten/SicherheitSeite.razor:96
+msgid "Einrichten"
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:94
+msgid "Noch nicht eingerichtet – für diese Rolle Pflicht."
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:94
+msgid "Noch nicht eingerichtet."
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:103
+#: Seiten/ZugaengeSeite.razor:38
+msgid "Passkeys"
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:106
+msgid "Noch kein Passkey. Mit einem Passkey geht die Anmeldung ohne Passwort – per Fingerabdruck, Gesicht oder Geräte-PIN."
+msgstr ""
+
+#. {0} = p.Angelegt.ToLocalTime()
+#: Seiten/SicherheitSeite.razor:112
+#, csharp-format
+msgid "angelegt {0:g}"
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:113
+msgid "Diesen Passkey entfernen? Mit ihm ist dann keine Anmeldung mehr möglich."
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:114
+msgid "Entfernen"
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:121
+msgid "Bezeichnung (z. B. „Laptop“, „Telefon“)"
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:124
+msgid "Passkey hinzufügen"
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:132
+msgid "Verknüpfte Identitätsdienste"
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:140
+msgid "Trennen"
+msgstr ""
+
+#. {0} = Angebot.SamlName
+#. {0} = Angebot.OidcName
+#: Seiten/SicherheitSeite.razor:146
+#: Seiten/SicherheitSeite.razor:150
+#, csharp-format
+msgid "Mit {0} verknüpfen"
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:182
+msgid "Der Identitätsdienst ist verknüpft."
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:222
+msgid "Die beiden neuen Passwörter stimmen nicht überein."
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:233
+msgid "Das Passwort ist geändert."
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:259
+msgid "Der zweite Faktor ist eingerichtet."
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:278
+msgid "Der zweite Faktor ist abgeschaltet."
+msgstr ""
+
+#. {0} = ergebnis.Failure?.Message
+#: Seiten/SicherheitSeite.razor:291
+#, csharp-format
+msgid "Der Passkey ließ sich nicht anlegen: {0}"
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:296
+msgid "Der Passkey ist angelegt."
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:304
+msgid "Der Passkey ist entfernt."
+msgstr ""
+
+#: Seiten/SicherheitSeite.razor:313
+msgid "Die Verknüpfung ist getrennt."
+msgstr ""
+
+#: Seiten/ZugaengeSeite.razor:13
+#: Seiten/ZugaengeSeite.razor:16
+msgid "Zugänge"
+msgstr ""
+
+#: Seiten/ZugaengeSeite.razor:21
+msgid "Zugänge verwaltet nur die Verwaltung."
+msgstr ""
+
+#. {0} = Texte.Isoliert(linkName)
+#: Seiten/ZugaengeSeite.razor:28
+#, csharp-format
+msgid "Zugangslink für {0} – gilt einmal und nur einige Tage. Bitte persönlich oder per Mail weitergeben; wer ihn öffnet, legt sein Passwort fest (und ggf. den zweiten Faktor)."
+msgstr ""
+
+#: Seiten/ZugaengeSeite.razor:38
+msgid "Person"
+msgstr ""
+
+#: Seiten/ZugaengeSeite.razor:38
+msgid "Rollen"
+msgstr ""
+
+#: Seiten/ZugaengeSeite.razor:38
+msgid "2. Faktor"
+msgstr ""
+
+#: Seiten/ZugaengeSeite.razor:38
+msgid "SSO"
+msgstr ""
+
+#: Seiten/ZugaengeSeite.razor:38
+msgid "Letzte Anmeldung"
+msgstr ""
+
+#: Seiten/ZugaengeSeite.razor:45
+#: Seiten/ZugaengeSeite.razor:47
+msgid "ja"
+msgstr ""
+
+#: Seiten/ZugaengeSeite.razor:47
+msgid "fehlt (Pflicht)"
+msgstr ""
+
+#: Seiten/ZugaengeSeite.razor:49
+msgid "gesperrt"
+msgstr ""
+
+#: Seiten/ZugaengeSeite.razor:54
+msgid "Zugangslink"
+msgstr ""
+
+#: Seiten/ZugaengeSeite.razor:59
+msgid "Telefon verloren: beim nächsten Anmelden neu einrichten"
+msgstr ""
+
+#: Seiten/ZugaengeSeite.razor:59
+msgid "2. Faktor zurücksetzen"
+msgstr ""
+
+#: Seiten/ZugaengeSeite.razor:61
+msgid "Diesen Zugang sperren? Laufende Sitzungen enden binnen einer Minute."
+msgstr ""
+
+#: Seiten/ZugaengeSeite.razor:61
+msgid "Diesen Zugang wieder entsperren?"
+msgstr ""
+
+#: Seiten/ZugaengeSeite.razor:62
+msgid "Sperren"
+msgstr ""
+
+#: Seiten/ZugaengeSeite.razor:62
+msgid "Entsperren"
+msgstr ""
+
+#: Seiten/ZugaengeSeite.razor:68
+msgid "Ersten Zugang auf einem neuen Server ohne Oberfläche erzeugen (als Dienstbenutzer mit der Umgebung des Dienstes):"
+msgstr ""
+
+#. {0} = Texte.Isoliert(k.Name)
+#: Seiten/ZugaengeSeite.razor:115
+#, csharp-format
+msgid "Zweiter Faktor von {0} zurückgesetzt – beim nächsten Anmelden neu einrichten."
+msgstr ""
+
+#. {0} = Texte.Isoliert(k.Name)
+#: Seiten/ZugaengeSeite.razor:127
+#, csharp-format
+msgid "Zugang von {0} gesperrt (offene Sitzungen enden)."
+msgstr ""
+
+#. {0} = Texte.Isoliert(k.Name)
+#: Seiten/ZugaengeSeite.razor:127
+#, csharp-format
+msgid "Zugang von {0} entsperrt."
+msgstr ""
+
+#: Seiten/ZugangSeite.razor:15
+msgid "Zugang"
+msgstr ""
+
+#: Seiten/ZugangSeite.razor:18
+msgid "Zugang einrichten"
+msgstr ""
+
+#: Seiten/ZugangSeite.razor:27
+msgid "Dieser Link ist ungültig. Bitte die Verwaltung um einen neuen Zugangslink bitten."
+msgstr ""
+
+#: Seiten/ZugangSeite.razor:27
+msgid "Zur Anmeldung"
+msgstr ""
+
+#. {0} = Texte.Isoliert(name)
+#. {1} = Texte.Isoliert(kennung)
+#. {2} = AnmeldeOptionen.MinPasswortLaenge
+#: Seiten/ZugangSeite.razor:31
+#, csharp-format
+msgid "Zugang für {0} (Kennung {1}). Jetzt ein Passwort festlegen (mindestens {2} Zeichen; ein langer Satz ist gut). Der Link gilt nur einmal."
+msgstr ""
+
+#: Seiten/ZugangSeite.razor:37
+msgid "Neues Passwort"
+msgstr ""
+
+#: Seiten/ZugangSeite.razor:39
+msgid "Passwort wiederholen"
+msgstr ""
+
+#: Seiten/ZugangSeite.razor:41
+msgid "Passwort setzen und anmelden"
+msgstr ""
+
+#: Seiten/ZugangSeite.razor:86
+msgid "Die beiden Passwörter stimmen nicht überein."
+msgstr ""
+
+#: Seiten/ZugangSeite.razor:94
+msgid "Der Link ist abgelaufen oder wurde schon verwendet. Bitte die Verwaltung um einen neuen Zugangslink bitten."
+msgstr ""
+
+#: Zugang/Passkeytexte.cs:13
+msgid "Dieser Browser unterstützt keine Passkeys. Bitte einen aktuellen Browser verwenden oder ein anderes Verfahren wählen."
+msgstr ""
+
+#: Zugang/Passkeytexte.cs:14
+msgid "Bitte am Gerät bestätigen …"
+msgstr ""
+
+#: Zugang/Passkeytexte.cs:15
+msgid "Abgebrochen oder kein passender Passkey auf diesem Gerät."
+msgstr ""
+
+#: Zugang/Passkeytexte.cs:16
+#, csharp-format
+msgid "Passkey nicht möglich: {0}"
+msgstr ""
+
+#: Zugang/Registrierung.cs:42
+msgid "Der Identitätsdienst ist gerade nicht erreichbar. Bitte später erneut versuchen."
+msgstr ""
+
+#: Zugang/Registrierung.cs:43
+msgid "Die Antwort des Identitätsdienstes konnte nicht verarbeitet werden. Bitte erneut versuchen; besteht das Problem weiter, die Verwaltung informieren."
+msgstr ""
+
+#: Zugang/Registrierung.cs:44
+msgid "Die Anmeldung über den Identitätsdienst ist fehlgeschlagen oder wurde abgebrochen."
+msgstr ""
+
+#: Zugang/Registrierung.cs:45
+msgid "Der Identitätsdienst hat keine dauerhafte Kennung übermittelt. Bitte beim Betreiber des Identitätsdienstes melden."
+msgstr ""
+
+#: Zugang/Registrierung.cs:46
+msgid "Mit diesem Konto ist die Anmeldung hier nicht vorgesehen."
+msgstr ""
+
+#: Zugang/Registrierung.cs:47
+msgid "Mit diesem Konto ist noch kein Zugang verknüpft. Bitte einmal mit Zugangslink, Passwort oder Passkey anmelden und unter „Anmeldung und Sicherheit“ verknüpfen – oder die Verwaltung um einen Zugangslink bitten."
+msgstr ""
+
+#: Zugang/Registrierung.cs:48
+msgid "Dieser Zugang ist gesperrt oder nach zu vielen Fehlversuchen vorübergehend gesperrt."
+msgstr ""
+
+#: Zugang/Registrierung.cs:49
+msgid "Dieses Anmeldeverfahren ist hier nicht freigeschaltet."
+msgstr ""
+
+#: Zugang/Registrierung.cs:50
+msgid "Die Verknüpfung war nicht möglich – vermutlich ist dieses Konto des Identitätsdienstes schon mit einem anderen Zugang verknüpft."
+msgstr ""
+
+#. {0} = length
+#: Zugang/Registrierung.cs:352
+#, csharp-format
+msgid "Das Passwort braucht mindestens {0} Zeichen."
+msgstr ""
+
+#: Zugang/Registrierung.cs:354
+msgid "Das bisherige Passwort stimmt nicht."
+msgstr ""
+
+#: Zugang/Registrierung.cs:356
+msgid "Der Link ist abgelaufen oder wurde schon verwendet."
+msgstr ""
+
+#. {0} = userName
+#: Zugang/Registrierung.cs:358
+#, csharp-format
+msgid "Die Kennung „{0}“ ist schon vergeben."
+msgstr ""
+
+#. {0} = userName ?? ""
+#: Zugang/Registrierung.cs:360
+#, csharp-format
+msgid "Die Kennung „{0}“ enthält unzulässige Zeichen."
+msgstr ""
+
+#: Zugang/Registrierung.cs:362
+msgid "Es gibt schon ein Passwort."
+msgstr ""
+
+#: Zugang/Registrierung.cs:364
+msgid "Dieses Konto des Identitätsdienstes ist schon verknüpft."
+msgstr ""
+
+#: Zugang/Registrierung.cs:366
+msgid "Das hat nicht geklappt."
+msgstr ""
+
+#: Zugang/Zugaenge.cs:68
+#: Zugang/Zugaenge.cs:78
+msgid "Der Link ist ungültig."
+msgstr ""

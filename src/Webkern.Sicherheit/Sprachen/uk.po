@@ -1,0 +1,724 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: webkern texte\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: webkern texte (werkzeuge/Webkern.Texte)\n"
+
+#: Seiten/Anmelden.razor:18
+#: Seiten/Anmelden.razor:21
+#: Seiten/Anmelden.razor:40
+#: Seiten/Anmelden.razor:88
+#: Seiten/AnmeldenZweiterFaktor.razor:69
+#, maschinell
+msgid "Anmelden"
+msgstr "Увійти"
+
+#: Seiten/Anmelden.razor:31
+#, maschinell
+msgid "Übungszugang: Konto wählen"
+msgstr "Навчальний доступ: виберіть обліковий запис"
+
+#: Seiten/Anmelden.razor:32
+#, maschinell
+msgid "Nur in dieser Übungsinstanz: Anmeldung per Klick, ohne Passwort. Alles hier sind Demodaten; nichts geht hinaus."
+msgstr "Лише в цьому навчальному екземплярі: вхід одним клацанням, без пароля. Усе тут — демонстраційні дані; нічого не надсилається назовні."
+
+#: Seiten/Anmelden.razor:53
+#, maschinell
+msgid "Single Sign-on über den Anmeldedienst der eigenen Organisation (SAML). Passwort und zweiten Faktor prüft der Anmeldedienst."
+msgstr "Єдиний вхід через службу автентифікації вашої організації (SAML). Пароль і другий фактор перевіряє ця служба."
+
+#. {0} = Angebot.SamlName
+#. {0} = Angebot.OidcName
+#: Seiten/Anmelden.razor:54
+#: Seiten/Anmelden.razor:62
+#, csharp-format, maschinell
+msgid "Mit {0} anmelden"
+msgstr "Увійти через {0}"
+
+#: Seiten/Anmelden.razor:61
+#, maschinell
+msgid "Single Sign-on über den Identitätsdienst der eigenen Organisation (OpenID Connect)."
+msgstr "Єдиний вхід через службу ідентифікації вашої організації (OpenID Connect)."
+
+#: Seiten/Anmelden.razor:68
+#, maschinell
+msgid "Passkey"
+msgstr "Ключ доступу"
+
+#: Seiten/Anmelden.razor:69
+#, maschinell
+msgid "Ohne Passwort und sicher gegen Phishing: Fingerabdruck, Gesichtserkennung oder Geräte-PIN. Einen Passkey gibt es nach der ersten Anmeldung unter „Anmeldung und Sicherheit“."
+msgstr "Без пароля і захищено від фішингу: відбиток пальця, розпізнавання обличчя або PIN-код пристрою. Ключ доступу можна створити після першого входу в розділі «Вхід і безпека»."
+
+#: Seiten/Anmelden.razor:74
+#, maschinell
+msgid "Mit Passkey anmelden"
+msgstr "Увійти за ключем доступу"
+
+#: Seiten/Anmelden.razor:81
+#, maschinell
+msgid "Kennung und Passwort"
+msgstr "Ім’я користувача та пароль"
+
+#: Seiten/Anmelden.razor:84
+#, maschinell
+msgid "Kennung"
+msgstr "Ім’я користувача"
+
+#: Seiten/Anmelden.razor:86
+#: Seiten/SicherheitSeite.razor:38
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "Passwort"
+msgstr "Пароль"
+
+#: Seiten/Anmelden.razor:90
+#, maschinell
+msgid "Wer Verwaltungs- oder Freigaberechte hat, gibt danach einen Code aus der Authenticator-App ein. Neu hier oder Passwort vergessen? Die Verwaltung schickt dann einen Zugangslink."
+msgstr "Хто має права адміністрування або затвердження, після цього вводить код із застосунку автентифікації. Ви тут уперше або забули пароль? Адміністрація надішле посилання для доступу."
+
+#: Seiten/Anmelden.razor:96
+#, maschinell
+msgid "Für diese Instanz ist kein Anmeldeverfahren freigeschaltet (Konfiguration „Anmeldung:Verfahren“)."
+msgstr "Для цього екземпляра не ввімкнено жодного способу входу (налаштування «Anmeldung:Verfahren»)."
+
+#. {0} = Math.Ceiling(warten.TotalSeconds)
+#: Seiten/Anmelden.razor:152
+#, csharp-format, maschinell
+msgid "Zu viele Fehlversuche. Bitte in {0} s erneut versuchen."
+msgstr "Забагато невдалих спроб. Спробуйте ще раз через {0} с."
+
+#: Seiten/Anmelden.razor:166
+#, maschinell
+msgid "Zu viele Fehlversuche – die Anmeldung ist vorübergehend gesperrt. Bitte später erneut versuchen."
+msgstr "Забагато невдалих спроб – вхід тимчасово заблоковано. Спробуйте пізніше."
+
+#: Seiten/Anmelden.razor:167
+#, maschinell
+msgid "Kennung oder Passwort stimmen nicht."
+msgstr "Неправильне ім’я користувача або пароль."
+
+#: Seiten/Anmelden.razor:179
+#, maschinell
+msgid "Passkey-Anmeldung nicht möglich."
+msgstr "Вхід за ключем доступу неможливий."
+
+#: Seiten/Anmelden.razor:188
+#, maschinell
+msgid "Dieser Passkey wurde nicht erkannt. Bitte erneut versuchen oder ein anderes Verfahren wählen."
+msgstr "Цей ключ доступу не розпізнано. Спробуйте ще раз або виберіть інший спосіб."
+
+#: Seiten/Anmelden.razor:200
+#, maschinell
+msgid "Übungszugang nicht möglich."
+msgstr "Навчальний доступ неможливий."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:18
+#: Seiten/AnmeldenZweiterFaktor.razor:21
+#, maschinell
+msgid "Zweiter Faktor"
+msgstr "Другий фактор"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:21
+#, maschinell
+msgid "Wiederherstellungscodes"
+msgstr "Коди відновлення"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:21
+#, maschinell
+msgid "Zweiten Faktor einrichten"
+msgstr "Налаштувати другий фактор"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:30
+#, maschinell
+msgid "Der zweite Faktor ist eingerichtet, die Anmeldung ist erfolgt."
+msgstr "Другий фактор налаштовано, вхід виконано."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:31
+#, maschinell
+msgid "Diese Wiederherstellungscodes sicher aufbewahren (ausdrucken oder im Passwortsafe). Jeder Code gilt einmal, falls das Telefon verloren geht; angezeigt werden sie nur jetzt."
+msgstr "Збережіть ці коди відновлення в надійному місці (роздрукуйте або збережіть у менеджері паролів). Кожен код діє один раз на випадок втрати телефону; їх показано лише зараз."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:38
+#, maschinell
+msgid "Weiter"
+msgstr "Далі"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:42
+#, maschinell
+msgid "Die Anmeldung ist abgelaufen (nach fünf Minuten)."
+msgstr "Термін входу минув (через п’ять хвилин)."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:42
+#, maschinell
+msgid "Erneut anmelden"
+msgstr "Увійти знову"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:46
+#, maschinell
+msgid "Für diese Rolle ist ein zweiter Faktor Pflicht: den QR-Code mit einer Authenticator-App scannen (z. B. Microsoft Authenticator, FreeOTP, Aegis, 2FAS oder ein Passwortmanager) und den angezeigten sechsstelligen Code eingeben."
+msgstr "Для цієї ролі другий фактор обов’язковий: відскануйте QR-код застосунком автентифікації (напр. Microsoft Authenticator, FreeOTP, Aegis, 2FAS або менеджер паролів) і введіть показаний шестизначний код."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:48
+#: Seiten/SicherheitSeite.razor:82
+#, maschinell
+msgid "QR-Code für die Authenticator-App"
+msgstr "QR-код для застосунку автентифікації"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:50
+#, maschinell
+msgid "QR-Code lässt sich nicht scannen? Schlüssel von Hand eingeben:"
+msgstr "Не вдається відсканувати QR-код? Введіть ключ вручну:"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:52
+#, maschinell
+msgid "Art: zeitbasiert (TOTP), 6 Stellen, 30 Sekunden."
+msgstr "Тип: на основі часу (TOTP), 6 цифр, 30 секунд."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:57
+#: Seiten/SicherheitSeite.razor:87
+#, maschinell
+msgid "Code aus der App"
+msgstr "Код із застосунку"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:59
+#, maschinell
+msgid "Einrichten und anmelden"
+msgstr "Налаштувати й увійти"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:64
+#, maschinell
+msgid "Bitte den sechsstelligen Code aus der Authenticator-App eingeben."
+msgstr "Введіть шестизначний код із застосунку автентифікації."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:67
+#, maschinell
+msgid "Code"
+msgstr "Код"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:72
+#, maschinell
+msgid "Telefon verloren? Mit Wiederherstellungscode anmelden"
+msgstr "Загубили телефон? Увійдіть за кодом відновлення"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:75
+#, maschinell
+msgid "Wiederherstellungscode"
+msgstr "Код відновлення"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:77
+#, maschinell
+msgid "Mit Wiederherstellungscode anmelden"
+msgstr "Увійти за кодом відновлення"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:79
+#, maschinell
+msgid "Keine Codes mehr? Die Verwaltung kann den zweiten Faktor zurücksetzen."
+msgstr "Кодів не лишилося? Адміністрація може скинути другий фактор."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:169
+#, maschinell
+msgid "Zu viele Fehlversuche – die Anmeldung ist vorübergehend gesperrt."
+msgstr "Забагато невдалих спроб – вхід тимчасово заблоковано."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:169
+#, maschinell
+msgid "Der Code stimmt nicht. Bitte erneut versuchen."
+msgstr "Код неправильний. Спробуйте ще раз."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:182
+#: Seiten/SicherheitSeite.razor:255
+#, maschinell
+msgid "Der Code stimmt nicht. Bitte die Uhrzeit des Telefons prüfen und den aktuellen Code eingeben."
+msgstr "Код неправильний. Перевірте час на телефоні та введіть поточний код."
+
+#: Seiten/SicherheitSeite.razor:15
+#: Seiten/SicherheitSeite.razor:18
+#, maschinell
+msgid "Anmeldung und Sicherheit"
+msgstr "Вхід і безпека"
+
+#: Seiten/SicherheitSeite.razor:19
+#: Seiten/ZugaengeSeite.razor:17
+#, maschinell
+msgid "zurück"
+msgstr "назад"
+
+#. {0} = Texte.Isoliert(fach.Name)
+#. {1} = Texte.Isoliert(fach.Kennung)
+#: Seiten/SicherheitSeite.razor:32
+#, csharp-format, maschinell
+msgid "Angemeldet als {0} (Kennung {1})."
+msgstr "Ви ввійшли як {0} (ім’я користувача {1})."
+
+#: Seiten/SicherheitSeite.razor:44
+#, maschinell
+msgid "Bisheriges Passwort"
+msgstr "Поточний пароль"
+
+#. {0} = AnmeldeOptionen.MinPasswortLaenge
+#: Seiten/SicherheitSeite.razor:47
+#, csharp-format, maschinell
+msgid "Neues Passwort (mind. {0} Zeichen)"
+msgstr "Новий пароль (щонайменше {0} символів)"
+
+#: Seiten/SicherheitSeite.razor:49
+#, maschinell
+msgid "Neues Passwort wiederholen"
+msgstr "Повторіть новий пароль"
+
+#: Seiten/SicherheitSeite.razor:51
+#, maschinell
+msgid "Passwort ändern"
+msgstr "Змінити пароль"
+
+#: Seiten/SicherheitSeite.razor:51
+#, maschinell
+msgid "Passwort festlegen"
+msgstr "Встановити пароль"
+
+#: Seiten/SicherheitSeite.razor:57
+#, maschinell
+msgid "Zweiter Faktor (Authenticator-App)"
+msgstr "Другий фактор (застосунок автентифікації)"
+
+#: Seiten/SicherheitSeite.razor:60
+#, maschinell
+msgid "Neue Wiederherstellungscodes – sicher aufbewahren, sie werden nur jetzt angezeigt. Die bisherigen gelten nicht mehr."
+msgstr "Нові коди відновлення – збережіть їх надійно, їх показано лише зараз. Попередні більше не дійсні."
+
+#. {0} = Bruecke.Produkt
+#: Seiten/SicherheitSeite.razor:65
+#, csharp-format, maschinell
+msgid "Eingerichtet. Bei der Anmeldung mit Passwort fragt {0} nach dem Code aus der App."
+msgstr "Налаштовано. Під час входу з паролем {0} запитує код із застосунку."
+
+#: Seiten/SicherheitSeite.razor:67
+#, maschinell
+msgid "Neue Wiederherstellungscodes"
+msgstr "Нові коди відновлення"
+
+#: Seiten/SicherheitSeite.razor:71
+#, maschinell
+msgid "Zweiten Faktor abschalten"
+msgstr "Вимкнути другий фактор"
+
+#: Seiten/SicherheitSeite.razor:75
+#, maschinell
+msgid "Für diese Rolle ist der zweite Faktor Pflicht; abschalten geht deshalb nicht."
+msgstr "Для цієї ролі другий фактор обов’язковий, тому вимкнути його не можна."
+
+#: Seiten/SicherheitSeite.razor:80
+#, maschinell
+msgid "QR-Code mit der Authenticator-App scannen, dann den angezeigten Code eingeben."
+msgstr "Відскануйте QR-код застосунком автентифікації, потім введіть показаний код."
+
+#: Seiten/SicherheitSeite.razor:83
+#, maschinell
+msgid "Schlüssel zum Abtippen:"
+msgstr "Ключ для введення вручну:"
+
+#: Seiten/SicherheitSeite.razor:89
+#: Seiten/SicherheitSeite.razor:96
+#, maschinell
+msgid "Einrichten"
+msgstr "Налаштувати"
+
+#: Seiten/SicherheitSeite.razor:94
+#, maschinell
+msgid "Noch nicht eingerichtet – für diese Rolle Pflicht."
+msgstr "Ще не налаштовано – для цієї ролі обов’язково."
+
+#: Seiten/SicherheitSeite.razor:94
+#, maschinell
+msgid "Noch nicht eingerichtet."
+msgstr "Ще не налаштовано."
+
+#: Seiten/SicherheitSeite.razor:103
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "Passkeys"
+msgstr "Ключі доступу"
+
+#: Seiten/SicherheitSeite.razor:106
+#, maschinell
+msgid "Noch kein Passkey. Mit einem Passkey geht die Anmeldung ohne Passwort – per Fingerabdruck, Gesicht oder Geräte-PIN."
+msgstr "Ключа доступу ще немає. З ключем доступу вхід відбувається без пароля – за відбитком пальця, обличчям або PIN-кодом пристрою."
+
+#. {0} = p.Angelegt.ToLocalTime()
+#: Seiten/SicherheitSeite.razor:112
+#, csharp-format, maschinell
+msgid "angelegt {0:g}"
+msgstr "створено {0:g}"
+
+#: Seiten/SicherheitSeite.razor:113
+#, maschinell
+msgid "Diesen Passkey entfernen? Mit ihm ist dann keine Anmeldung mehr möglich."
+msgstr "Видалити цей ключ доступу? Після цього увійти з ним буде неможливо."
+
+#: Seiten/SicherheitSeite.razor:114
+#, maschinell
+msgid "Entfernen"
+msgstr "Видалити"
+
+#: Seiten/SicherheitSeite.razor:121
+#, maschinell
+msgid "Bezeichnung (z. B. „Laptop“, „Telefon“)"
+msgstr "Назва (напр. «Ноутбук», «Телефон»)"
+
+#: Seiten/SicherheitSeite.razor:124
+#, maschinell
+msgid "Passkey hinzufügen"
+msgstr "Додати ключ доступу"
+
+#: Seiten/SicherheitSeite.razor:132
+#, maschinell
+msgid "Verknüpfte Identitätsdienste"
+msgstr "Пов’язані служби ідентифікації"
+
+#: Seiten/SicherheitSeite.razor:140
+#, maschinell
+msgid "Trennen"
+msgstr "Від’єднати"
+
+#. {0} = Angebot.SamlName
+#. {0} = Angebot.OidcName
+#: Seiten/SicherheitSeite.razor:146
+#: Seiten/SicherheitSeite.razor:150
+#, csharp-format, maschinell
+msgid "Mit {0} verknüpfen"
+msgstr "Пов’язати з {0}"
+
+#: Seiten/SicherheitSeite.razor:182
+#, maschinell
+msgid "Der Identitätsdienst ist verknüpft."
+msgstr "Службу ідентифікації пов’язано."
+
+#: Seiten/SicherheitSeite.razor:222
+#, maschinell
+msgid "Die beiden neuen Passwörter stimmen nicht überein."
+msgstr "Два нові паролі не збігаються."
+
+#: Seiten/SicherheitSeite.razor:233
+#, maschinell
+msgid "Das Passwort ist geändert."
+msgstr "Пароль змінено."
+
+#: Seiten/SicherheitSeite.razor:259
+#, maschinell
+msgid "Der zweite Faktor ist eingerichtet."
+msgstr "Другий фактор налаштовано."
+
+#: Seiten/SicherheitSeite.razor:278
+#, maschinell
+msgid "Der zweite Faktor ist abgeschaltet."
+msgstr "Другий фактор вимкнено."
+
+#. {0} = ergebnis.Failure?.Message
+#: Seiten/SicherheitSeite.razor:291
+#, csharp-format, maschinell
+msgid "Der Passkey ließ sich nicht anlegen: {0}"
+msgstr "Не вдалося створити ключ доступу: {0}"
+
+#: Seiten/SicherheitSeite.razor:296
+#, maschinell
+msgid "Der Passkey ist angelegt."
+msgstr "Ключ доступу створено."
+
+#: Seiten/SicherheitSeite.razor:304
+#, maschinell
+msgid "Der Passkey ist entfernt."
+msgstr "Ключ доступу видалено."
+
+#: Seiten/SicherheitSeite.razor:313
+#, maschinell
+msgid "Die Verknüpfung ist getrennt."
+msgstr "Зв’язок від’єднано."
+
+#: Seiten/ZugaengeSeite.razor:13
+#: Seiten/ZugaengeSeite.razor:16
+#, maschinell
+msgid "Zugänge"
+msgstr "Доступи"
+
+#: Seiten/ZugaengeSeite.razor:21
+#, maschinell
+msgid "Zugänge verwaltet nur die Verwaltung."
+msgstr "Доступами керує лише адміністрація."
+
+#. {0} = Texte.Isoliert(linkName)
+#: Seiten/ZugaengeSeite.razor:28
+#, csharp-format, maschinell
+msgid "Zugangslink für {0} – gilt einmal und nur einige Tage. Bitte persönlich oder per Mail weitergeben; wer ihn öffnet, legt sein Passwort fest (und ggf. den zweiten Faktor)."
+msgstr "Посилання для доступу для {0} – діє один раз і лише кілька днів. Передайте його особисто або електронною поштою; той, хто його відкриє, встановить свій пароль (і за потреби другий фактор)."
+
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "Person"
+msgstr "Особа"
+
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "Rollen"
+msgstr "Ролі"
+
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "2. Faktor"
+msgstr "2-й фактор"
+
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "SSO"
+msgstr "SSO"
+
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "Letzte Anmeldung"
+msgstr "Останній вхід"
+
+#: Seiten/ZugaengeSeite.razor:45
+#: Seiten/ZugaengeSeite.razor:47
+#, maschinell
+msgid "ja"
+msgstr "так"
+
+#: Seiten/ZugaengeSeite.razor:47
+#, maschinell
+msgid "fehlt (Pflicht)"
+msgstr "відсутній (обов’язково)"
+
+#: Seiten/ZugaengeSeite.razor:49
+#, maschinell
+msgid "gesperrt"
+msgstr "заблоковано"
+
+#: Seiten/ZugaengeSeite.razor:54
+#, maschinell
+msgid "Zugangslink"
+msgstr "Посилання для доступу"
+
+#: Seiten/ZugaengeSeite.razor:59
+#, maschinell
+msgid "Telefon verloren: beim nächsten Anmelden neu einrichten"
+msgstr "Телефон загублено: налаштувати знову під час наступного входу"
+
+#: Seiten/ZugaengeSeite.razor:59
+#, maschinell
+msgid "2. Faktor zurücksetzen"
+msgstr "Скинути 2-й фактор"
+
+#: Seiten/ZugaengeSeite.razor:61
+#, maschinell
+msgid "Diesen Zugang sperren? Laufende Sitzungen enden binnen einer Minute."
+msgstr "Заблокувати цей доступ? Активні сеанси завершаться протягом хвилини."
+
+#: Seiten/ZugaengeSeite.razor:61
+#, maschinell
+msgid "Diesen Zugang wieder entsperren?"
+msgstr "Розблокувати цей доступ?"
+
+#: Seiten/ZugaengeSeite.razor:62
+#, maschinell
+msgid "Sperren"
+msgstr "Заблокувати"
+
+#: Seiten/ZugaengeSeite.razor:62
+#, maschinell
+msgid "Entsperren"
+msgstr "Розблокувати"
+
+#: Seiten/ZugaengeSeite.razor:68
+#, maschinell
+msgid "Ersten Zugang auf einem neuen Server ohne Oberfläche erzeugen (als Dienstbenutzer mit der Umgebung des Dienstes):"
+msgstr "Створити перший доступ на новому сервері без інтерфейсу (від імені службового користувача з середовищем служби):"
+
+#. {0} = Texte.Isoliert(k.Name)
+#: Seiten/ZugaengeSeite.razor:115
+#, csharp-format, maschinell
+msgid "Zweiter Faktor von {0} zurückgesetzt – beim nächsten Anmelden neu einrichten."
+msgstr "Другий фактор для {0} скинуто – налаштувати знову під час наступного входу."
+
+#. {0} = Texte.Isoliert(k.Name)
+#: Seiten/ZugaengeSeite.razor:127
+#, csharp-format, maschinell
+msgid "Zugang von {0} gesperrt (offene Sitzungen enden)."
+msgstr "Доступ {0} заблоковано (відкриті сеанси завершуються)."
+
+#. {0} = Texte.Isoliert(k.Name)
+#: Seiten/ZugaengeSeite.razor:127
+#, csharp-format, maschinell
+msgid "Zugang von {0} entsperrt."
+msgstr "Доступ {0} розблоковано."
+
+#: Seiten/ZugangSeite.razor:15
+#, maschinell
+msgid "Zugang"
+msgstr "Доступ"
+
+#: Seiten/ZugangSeite.razor:18
+#, maschinell
+msgid "Zugang einrichten"
+msgstr "Налаштувати доступ"
+
+#: Seiten/ZugangSeite.razor:27
+#, maschinell
+msgid "Dieser Link ist ungültig. Bitte die Verwaltung um einen neuen Zugangslink bitten."
+msgstr "Це посилання недійсне. Попросіть адміністрацію про нове посилання для доступу."
+
+#: Seiten/ZugangSeite.razor:27
+#, maschinell
+msgid "Zur Anmeldung"
+msgstr "До входу"
+
+#. {0} = Texte.Isoliert(name)
+#. {1} = Texte.Isoliert(kennung)
+#. {2} = AnmeldeOptionen.MinPasswortLaenge
+#: Seiten/ZugangSeite.razor:31
+#, csharp-format, maschinell
+msgid "Zugang für {0} (Kennung {1}). Jetzt ein Passwort festlegen (mindestens {2} Zeichen; ein langer Satz ist gut). Der Link gilt nur einmal."
+msgstr "Доступ для {0} (ім’я користувача {1}). Установіть пароль (щонайменше {2} символів; довге речення – добрий вибір). Посилання діє лише один раз."
+
+#: Seiten/ZugangSeite.razor:37
+#, maschinell
+msgid "Neues Passwort"
+msgstr "Новий пароль"
+
+#: Seiten/ZugangSeite.razor:39
+#, maschinell
+msgid "Passwort wiederholen"
+msgstr "Повторіть пароль"
+
+#: Seiten/ZugangSeite.razor:41
+#, maschinell
+msgid "Passwort setzen und anmelden"
+msgstr "Встановити пароль і увійти"
+
+#: Seiten/ZugangSeite.razor:86
+#, maschinell
+msgid "Die beiden Passwörter stimmen nicht überein."
+msgstr "Паролі не збігаються."
+
+#: Seiten/ZugangSeite.razor:94
+#, maschinell
+msgid "Der Link ist abgelaufen oder wurde schon verwendet. Bitte die Verwaltung um einen neuen Zugangslink bitten."
+msgstr "Термін дії посилання минув, або його вже використано. Попросіть адміністрацію про нове посилання для доступу."
+
+#: Zugang/Passkeytexte.cs:13
+#, maschinell
+msgid "Dieser Browser unterstützt keine Passkeys. Bitte einen aktuellen Browser verwenden oder ein anderes Verfahren wählen."
+msgstr "Цей браузер не підтримує ключі доступу. Використайте актуальний браузер або виберіть інший спосіб."
+
+#: Zugang/Passkeytexte.cs:14
+#, maschinell
+msgid "Bitte am Gerät bestätigen …"
+msgstr "Підтвердьте на пристрої …"
+
+#: Zugang/Passkeytexte.cs:15
+#, maschinell
+msgid "Abgebrochen oder kein passender Passkey auf diesem Gerät."
+msgstr "Скасовано, або на цьому пристрої немає відповідного ключа доступу."
+
+#: Zugang/Passkeytexte.cs:16
+#, csharp-format, maschinell
+msgid "Passkey nicht möglich: {0}"
+msgstr "Ключ доступу неможливий: {0}"
+
+#: Zugang/Registrierung.cs:42
+#, maschinell
+msgid "Der Identitätsdienst ist gerade nicht erreichbar. Bitte später erneut versuchen."
+msgstr "Служба ідентифікації зараз недоступна. Спробуйте пізніше."
+
+#: Zugang/Registrierung.cs:43
+#, maschinell
+msgid "Die Antwort des Identitätsdienstes konnte nicht verarbeitet werden. Bitte erneut versuchen; besteht das Problem weiter, die Verwaltung informieren."
+msgstr "Не вдалося обробити відповідь служби ідентифікації. Спробуйте ще раз; якщо проблема не зникне, повідомте адміністрацію."
+
+#: Zugang/Registrierung.cs:44
+#, maschinell
+msgid "Die Anmeldung über den Identitätsdienst ist fehlgeschlagen oder wurde abgebrochen."
+msgstr "Вхід через службу ідентифікації не вдався або його скасовано."
+
+#: Zugang/Registrierung.cs:45
+#, maschinell
+msgid "Der Identitätsdienst hat keine dauerhafte Kennung übermittelt. Bitte beim Betreiber des Identitätsdienstes melden."
+msgstr "Служба ідентифікації не передала постійного ідентифікатора. Повідомте про це оператора служби ідентифікації."
+
+#: Zugang/Registrierung.cs:46
+#, maschinell
+msgid "Mit diesem Konto ist die Anmeldung hier nicht vorgesehen."
+msgstr "Вхід сюди з цим обліковим записом не передбачено."
+
+#: Zugang/Registrierung.cs:47
+#, maschinell
+msgid "Mit diesem Konto ist noch kein Zugang verknüpft. Bitte einmal mit Zugangslink, Passwort oder Passkey anmelden und unter „Anmeldung und Sicherheit“ verknüpfen – oder die Verwaltung um einen Zugangslink bitten."
+msgstr "З цим обліковим записом ще не пов’язано жодного доступу. Увійдіть один раз за посиланням для доступу, паролем або ключем доступу та пов’яжіть його в розділі «Вхід і безпека» – або попросіть адміністрацію про посилання для доступу."
+
+#: Zugang/Registrierung.cs:48
+#, maschinell
+msgid "Dieser Zugang ist gesperrt oder nach zu vielen Fehlversuchen vorübergehend gesperrt."
+msgstr "Цей доступ заблоковано або тимчасово заблоковано після забагатьох невдалих спроб."
+
+#: Zugang/Registrierung.cs:49
+#, maschinell
+msgid "Dieses Anmeldeverfahren ist hier nicht freigeschaltet."
+msgstr "Цей спосіб входу тут не ввімкнено."
+
+#: Zugang/Registrierung.cs:50
+#, maschinell
+msgid "Die Verknüpfung war nicht möglich – vermutlich ist dieses Konto des Identitätsdienstes schon mit einem anderen Zugang verknüpft."
+msgstr "Пов’язати не вдалося – ймовірно, цей обліковий запис служби ідентифікації вже пов’язано з іншим доступом."
+
+#. {0} = length
+#: Zugang/Registrierung.cs:352
+#, csharp-format, maschinell
+msgid "Das Passwort braucht mindestens {0} Zeichen."
+msgstr "Пароль має містити щонайменше {0} символів."
+
+#: Zugang/Registrierung.cs:354
+#, maschinell
+msgid "Das bisherige Passwort stimmt nicht."
+msgstr "Поточний пароль неправильний."
+
+#: Zugang/Registrierung.cs:356
+#, maschinell
+msgid "Der Link ist abgelaufen oder wurde schon verwendet."
+msgstr "Термін дії посилання минув, або його вже використано."
+
+#. {0} = userName
+#: Zugang/Registrierung.cs:358
+#, csharp-format, maschinell
+msgid "Die Kennung „{0}“ ist schon vergeben."
+msgstr "Ім’я користувача «{0}» уже зайняте."
+
+#. {0} = userName ?? ""
+#: Zugang/Registrierung.cs:360
+#, csharp-format, maschinell
+msgid "Die Kennung „{0}“ enthält unzulässige Zeichen."
+msgstr "Ім’я користувача «{0}» містить неприпустимі символи."
+
+#: Zugang/Registrierung.cs:362
+#, maschinell
+msgid "Es gibt schon ein Passwort."
+msgstr "Пароль уже існує."
+
+#: Zugang/Registrierung.cs:364
+#, maschinell
+msgid "Dieses Konto des Identitätsdienstes ist schon verknüpft."
+msgstr "Цей обліковий запис служби ідентифікації вже пов’язано."
+
+#: Zugang/Registrierung.cs:366
+#, maschinell
+msgid "Das hat nicht geklappt."
+msgstr "Не вдалося."
+
+#: Zugang/Zugaenge.cs:68
+#: Zugang/Zugaenge.cs:78
+#, maschinell
+msgid "Der Link ist ungültig."
+msgstr "Посилання недійсне."

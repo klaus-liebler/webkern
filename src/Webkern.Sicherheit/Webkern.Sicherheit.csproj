@@ -13,6 +13,11 @@
     <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" />
     <PackageReference Include="QRCoder" />
     <ProjectReference Include="..\Webkern.Sicherheit.Daten\Webkern.Sicherheit.Daten.csproj" />
+    <ProjectReference Include="..\Webkern.Oberflaeche\Webkern.Oberflaeche.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Sprachen\*.po" LogicalName="Sprachen.%(Filename).po" />
   </ItemGroup>
 
   <ItemGroup>

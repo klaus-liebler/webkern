@@ -166,6 +166,12 @@ internal static partial class Literale
                 continue;
             }
 
+            var getrimmt = z.TrimStart();
+            if (getrimmt.StartsWith('@') && System.Text.RegularExpressions.Regex.IsMatch(getrimmt, @"^@(inject|using|attribute|page|layout|inherits|implements|rendermode|namespace|typeparam)"))
+            {
+                continue;
+            }
+
             if (z.Contains("@*", StringComparison.Ordinal))
             {
                 imKommentar = !z.Contains("*@", StringComparison.Ordinal);
@@ -181,7 +187,7 @@ internal static partial class Literale
             foreach (Match m in Knoten().Matches(z))
             {
                 var t = m.Groups["t"].Value.Trim();
-                if (Buchstaben().IsMatch(t) && !t.StartsWith('@') && !t.Contains("T[", StringComparison.Ordinal))
+                if (Buchstaben().IsMatch(t) && !t.StartsWith('@') && !t.Contains("T[", StringComparison.Ordinal) && !Code().IsMatch(t))
                 {
                     yield return (i + 1, t);
                 }
@@ -203,6 +209,9 @@ internal static partial class Literale
 
     [GeneratedRegex(@"\b(?<a>title|placeholder|aria-label|alt|label|Text|Title|Placeholder|Label|EmptyText|data-why)=""(?<t>[^""@]*)""")]
     private static partial Regex Attribut();
+
+    [GeneratedRegex(@"=>|!=|==|\)\)|&&|\|\||\.ToString\(")]
+    private static partial Regex Code();
 
     [GeneratedRegex(@"\p{L}{2,}")]
     private static partial Regex Buchstaben();

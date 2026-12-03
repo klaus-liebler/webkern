@@ -12,10 +12,10 @@
 @* Zugangslink der Verwaltung: Passwort festlegen (erste Anmeldung oder vergessen). Das Token steht hinter „#“ und erreicht so nie ein
    Server-Log; anmeldung.js trägt es in das versteckte Feld ein. Danach ggf. zweiter Faktor und Passkey unter „Anmeldung und Sicherheit“. *@
 
-<PageTitle>Zugang · @Bruecke.Produkt</PageTitle>
+<PageTitle>@T["Zugang"] · @Bruecke.Produkt</PageTitle>
 
 <div class="anm-seite anm-schmal">
-    <AnmeldeKopfzeile Titel="Zugang einrichten" />
+    <AnmeldeKopfzeile Titel="@T["Zugang einrichten"]" />
 
     @if (fehler is not null)
     {
@@ -24,22 +24,21 @@
 
     @if (name is null)
     {
-        <p>Dieser Link ist ungültig. Bitte die Verwaltung um einen neuen Zugangslink bitten. Zur <a href="anmelden">Anmeldung</a>.</p>
+        <p>@T["Dieser Link ist ungültig. Bitte die Verwaltung um einen neuen Zugangslink bitten."] <a href="anmelden">@T["Zur Anmeldung"]</a></p>
     }
     else
     {
-        <p>Zugang für <b>@name</b> (Kennung <span class="anm-mono">@kennung</span>). Jetzt ein Passwort festlegen (mindestens
-            @AnmeldeOptionen.MinPasswortLaenge Zeichen; ein langer Satz ist gut). Der Link gilt nur einmal.</p>
+        <p>@T["Zugang für {0} (Kennung {1}). Jetzt ein Passwort festlegen (mindestens {2} Zeichen; ein langer Satz ist gut). Der Link gilt nur einmal.", Texte.Isoliert(name), Texte.Isoliert(kennung), AnmeldeOptionen.MinPasswortLaenge]</p>
         <form method="post" @formname="zugang" @onsubmit="SetzenAsync" class="anm-felder" data-zugang>
             <AntiforgeryToken />
             <input type="hidden" name="Token" value="@Token" data-zugang-token />
             <input type="hidden" name="Konto" value="@Konto" />
             <input type="text" name="benutzername" autocomplete="username" value="@kennung" hidden readonly />
-            <label class="anm-feld">Neues Passwort
+            <label class="anm-feld">@T["Neues Passwort"]
                 <input name="Passwort" type="password" class="anm-eingabe" autocomplete="new-password" required minlength="@AnmeldeOptionen.MinPasswortLaenge" /></label>
-            <label class="anm-feld">Passwort wiederholen
+            <label class="anm-feld">@T["Passwort wiederholen"]
                 <input name="Passwort2" type="password" class="anm-eingabe" autocomplete="new-password" required /></label>
-            <div><button type="submit" class="anm-knopf anm-haupt">Passwort setzen und anmelden</button></div>
+            <div><button type="submit" class="anm-knopf anm-haupt">@T["Passwort setzen und anmelden"]</button></div>
         </form>
     }
 </div>
@@ -84,7 +83,7 @@
 
         if (Passwort != Passwort2)
         {
-            fehler = "Die beiden Passwörter stimmen nicht überein.";
+            fehler = T["Die beiden Passwörter stimmen nicht überein."];
             return;
         }
 
@@ -92,7 +91,7 @@
         if (!ergebnis.Succeeded)
         {
             fehler = ergebnis.Errors.Any(e => e.Code == "InvalidToken")
-                ? "Der Link ist abgelaufen oder wurde schon verwendet. Bitte die Verwaltung um einen neuen Zugangslink bitten."
+                ? T["Der Link ist abgelaufen oder wurde schon verwendet. Bitte die Verwaltung um einen neuen Zugangslink bitten."]
                 : string.Join(" ", ergebnis.Errors.Select(e => e.Description));
             return;
         }

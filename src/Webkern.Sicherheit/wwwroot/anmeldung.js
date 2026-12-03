@@ -7,6 +7,12 @@
 //    aus der Adresszeile.
 // Ereignis-Delegation am Dokument: funktioniert auch, wenn die Seite den Knopf erst später zeigt (Blazor-Navigation).
 
+// Texte kommen als data-text-*-Attribute des Formulars in der Sprache der Seite; Deutsch ist der Ersatz.
+function text(form, name, deutsch, wert) {
+    const t = form.getAttribute('data-text-' + name) || deutsch;
+    return wert === undefined ? t : t.replace('{0}', wert);
+}
+
 function meldung(form, text) {
     const status = form.querySelector('[data-passkey-status]');
     if (status) {
@@ -37,12 +43,12 @@ document.addEventListener('click', async (ereignis) => {
     }
 
     if (!window.PublicKeyCredential || !PublicKeyCredential.parseRequestOptionsFromJSON) {
-        meldung(form, 'Dieser Browser unterstützt keine Passkeys. Bitte einen aktuellen Browser verwenden oder ein anderes Verfahren wählen.');
+        meldung(form, text(form, 'nicht-unterstuetzt', 'Dieser Browser unterstützt keine Passkeys. Bitte einen aktuellen Browser verwenden oder ein anderes Verfahren wählen.'));
         return;
     }
 
     knopf.disabled = true;
-    meldung(form, 'Bitte am Gerät bestätigen …');
+    meldung(form, text(form, 'bestaetigen', 'Bitte am Gerät bestätigen …'));
     try {
         const optionen = await optionenHolen(knopf.dataset.optionen, form);
         const anmeldedaten = knopf.dataset.passkey === 'anmelden'
@@ -57,8 +63,8 @@ document.addEventListener('click', async (ereignis) => {
     } catch (fehler) {
         knopf.disabled = false;
         meldung(form, fehler?.name === 'NotAllowedError' || fehler?.name === 'AbortError'
-            ? 'Abgebrochen oder kein passender Passkey auf diesem Gerät.'
-            : `Passkey nicht möglich: ${fehler?.message ?? fehler}`);
+            ? text(form, 'abgebrochen', 'Abgebrochen oder kein passender Passkey auf diesem Gerät.')
+            : text(form, 'fehler', 'Passkey nicht möglich: {0}', fehler?.message ?? fehler));
     }
 });
 

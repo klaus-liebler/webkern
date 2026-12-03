@@ -1,0 +1,724 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: webkern texte\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: webkern texte (werkzeuge/Webkern.Texte)\n"
+
+#: Seiten/Anmelden.razor:18
+#: Seiten/Anmelden.razor:21
+#: Seiten/Anmelden.razor:40
+#: Seiten/Anmelden.razor:88
+#: Seiten/AnmeldenZweiterFaktor.razor:69
+#, maschinell
+msgid "Anmelden"
+msgstr "Sign in"
+
+#: Seiten/Anmelden.razor:31
+#, maschinell
+msgid "Übungszugang: Konto wählen"
+msgstr "Practice access: choose an account"
+
+#: Seiten/Anmelden.razor:32
+#, maschinell
+msgid "Nur in dieser Übungsinstanz: Anmeldung per Klick, ohne Passwort. Alles hier sind Demodaten; nichts geht hinaus."
+msgstr "Only in this practice instance: sign in with one click, without a password. Everything here is demo data; nothing is sent out."
+
+#: Seiten/Anmelden.razor:53
+#, maschinell
+msgid "Single Sign-on über den Anmeldedienst der eigenen Organisation (SAML). Passwort und zweiten Faktor prüft der Anmeldedienst."
+msgstr "Single sign-on via your own organisation's sign-in service (SAML). The sign-in service checks the password and second factor."
+
+#. {0} = Angebot.SamlName
+#. {0} = Angebot.OidcName
+#: Seiten/Anmelden.razor:54
+#: Seiten/Anmelden.razor:62
+#, csharp-format, maschinell
+msgid "Mit {0} anmelden"
+msgstr "Sign in with {0}"
+
+#: Seiten/Anmelden.razor:61
+#, maschinell
+msgid "Single Sign-on über den Identitätsdienst der eigenen Organisation (OpenID Connect)."
+msgstr "Single sign-on via your own organisation's identity service (OpenID Connect)."
+
+#: Seiten/Anmelden.razor:68
+#, maschinell
+msgid "Passkey"
+msgstr "Passkey"
+
+#: Seiten/Anmelden.razor:69
+#, maschinell
+msgid "Ohne Passwort und sicher gegen Phishing: Fingerabdruck, Gesichtserkennung oder Geräte-PIN. Einen Passkey gibt es nach der ersten Anmeldung unter „Anmeldung und Sicherheit“."
+msgstr "No password and safe against phishing: fingerprint, face recognition or device PIN. You can create a passkey after your first sign-in under “Sign-in and security”."
+
+#: Seiten/Anmelden.razor:74
+#, maschinell
+msgid "Mit Passkey anmelden"
+msgstr "Sign in with passkey"
+
+#: Seiten/Anmelden.razor:81
+#, maschinell
+msgid "Kennung und Passwort"
+msgstr "Username and password"
+
+#: Seiten/Anmelden.razor:84
+#, maschinell
+msgid "Kennung"
+msgstr "Username"
+
+#: Seiten/Anmelden.razor:86
+#: Seiten/SicherheitSeite.razor:38
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "Passwort"
+msgstr "Password"
+
+#: Seiten/Anmelden.razor:90
+#, maschinell
+msgid "Wer Verwaltungs- oder Freigaberechte hat, gibt danach einen Code aus der Authenticator-App ein. Neu hier oder Passwort vergessen? Die Verwaltung schickt dann einen Zugangslink."
+msgstr "Anyone with administration or approval rights then enters a code from the authenticator app. New here or forgot your password? The administration will send you an access link."
+
+#: Seiten/Anmelden.razor:96
+#, maschinell
+msgid "Für diese Instanz ist kein Anmeldeverfahren freigeschaltet (Konfiguration „Anmeldung:Verfahren“)."
+msgstr "No sign-in method is enabled for this instance (configuration “Anmeldung:Verfahren”)."
+
+#. {0} = Math.Ceiling(warten.TotalSeconds)
+#: Seiten/Anmelden.razor:152
+#, csharp-format, maschinell
+msgid "Zu viele Fehlversuche. Bitte in {0} s erneut versuchen."
+msgstr "Too many failed attempts. Please try again in {0} s."
+
+#: Seiten/Anmelden.razor:166
+#, maschinell
+msgid "Zu viele Fehlversuche – die Anmeldung ist vorübergehend gesperrt. Bitte später erneut versuchen."
+msgstr "Too many failed attempts – sign-in is temporarily locked. Please try again later."
+
+#: Seiten/Anmelden.razor:167
+#, maschinell
+msgid "Kennung oder Passwort stimmen nicht."
+msgstr "Username or password is incorrect."
+
+#: Seiten/Anmelden.razor:179
+#, maschinell
+msgid "Passkey-Anmeldung nicht möglich."
+msgstr "Passkey sign-in is not possible."
+
+#: Seiten/Anmelden.razor:188
+#, maschinell
+msgid "Dieser Passkey wurde nicht erkannt. Bitte erneut versuchen oder ein anderes Verfahren wählen."
+msgstr "This passkey was not recognised. Please try again or choose another method."
+
+#: Seiten/Anmelden.razor:200
+#, maschinell
+msgid "Übungszugang nicht möglich."
+msgstr "Practice access is not possible."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:18
+#: Seiten/AnmeldenZweiterFaktor.razor:21
+#, maschinell
+msgid "Zweiter Faktor"
+msgstr "Second factor"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:21
+#, maschinell
+msgid "Wiederherstellungscodes"
+msgstr "Recovery codes"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:21
+#, maschinell
+msgid "Zweiten Faktor einrichten"
+msgstr "Set up second factor"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:30
+#, maschinell
+msgid "Der zweite Faktor ist eingerichtet, die Anmeldung ist erfolgt."
+msgstr "The second factor is set up and you are signed in."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:31
+#, maschinell
+msgid "Diese Wiederherstellungscodes sicher aufbewahren (ausdrucken oder im Passwortsafe). Jeder Code gilt einmal, falls das Telefon verloren geht; angezeigt werden sie nur jetzt."
+msgstr "Keep these recovery codes safe (print them or store them in a password manager). Each code works once in case you lose your phone; they are only shown now."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:38
+#, maschinell
+msgid "Weiter"
+msgstr "Continue"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:42
+#, maschinell
+msgid "Die Anmeldung ist abgelaufen (nach fünf Minuten)."
+msgstr "The sign-in has expired (after five minutes)."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:42
+#, maschinell
+msgid "Erneut anmelden"
+msgstr "Sign in again"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:46
+#, maschinell
+msgid "Für diese Rolle ist ein zweiter Faktor Pflicht: den QR-Code mit einer Authenticator-App scannen (z. B. Microsoft Authenticator, FreeOTP, Aegis, 2FAS oder ein Passwortmanager) und den angezeigten sechsstelligen Code eingeben."
+msgstr "A second factor is required for this role: scan the QR code with an authenticator app (e.g. Microsoft Authenticator, FreeOTP, Aegis, 2FAS or a password manager) and enter the six-digit code shown."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:48
+#: Seiten/SicherheitSeite.razor:82
+#, maschinell
+msgid "QR-Code für die Authenticator-App"
+msgstr "QR code for the authenticator app"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:50
+#, maschinell
+msgid "QR-Code lässt sich nicht scannen? Schlüssel von Hand eingeben:"
+msgstr "Can't scan the QR code? Enter the key manually:"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:52
+#, maschinell
+msgid "Art: zeitbasiert (TOTP), 6 Stellen, 30 Sekunden."
+msgstr "Type: time-based (TOTP), 6 digits, 30 seconds."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:57
+#: Seiten/SicherheitSeite.razor:87
+#, maschinell
+msgid "Code aus der App"
+msgstr "Code from the app"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:59
+#, maschinell
+msgid "Einrichten und anmelden"
+msgstr "Set up and sign in"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:64
+#, maschinell
+msgid "Bitte den sechsstelligen Code aus der Authenticator-App eingeben."
+msgstr "Please enter the six-digit code from the authenticator app."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:67
+#, maschinell
+msgid "Code"
+msgstr "Code"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:72
+#, maschinell
+msgid "Telefon verloren? Mit Wiederherstellungscode anmelden"
+msgstr "Lost your phone? Sign in with a recovery code"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:75
+#, maschinell
+msgid "Wiederherstellungscode"
+msgstr "Recovery code"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:77
+#, maschinell
+msgid "Mit Wiederherstellungscode anmelden"
+msgstr "Sign in with recovery code"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:79
+#, maschinell
+msgid "Keine Codes mehr? Die Verwaltung kann den zweiten Faktor zurücksetzen."
+msgstr "No codes left? The administration can reset the second factor."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:169
+#, maschinell
+msgid "Zu viele Fehlversuche – die Anmeldung ist vorübergehend gesperrt."
+msgstr "Too many failed attempts – sign-in is temporarily locked."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:169
+#, maschinell
+msgid "Der Code stimmt nicht. Bitte erneut versuchen."
+msgstr "The code is incorrect. Please try again."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:182
+#: Seiten/SicherheitSeite.razor:255
+#, maschinell
+msgid "Der Code stimmt nicht. Bitte die Uhrzeit des Telefons prüfen und den aktuellen Code eingeben."
+msgstr "The code is incorrect. Please check the time on your phone and enter the current code."
+
+#: Seiten/SicherheitSeite.razor:15
+#: Seiten/SicherheitSeite.razor:18
+#, maschinell
+msgid "Anmeldung und Sicherheit"
+msgstr "Sign-in and security"
+
+#: Seiten/SicherheitSeite.razor:19
+#: Seiten/ZugaengeSeite.razor:17
+#, maschinell
+msgid "zurück"
+msgstr "back"
+
+#. {0} = Texte.Isoliert(fach.Name)
+#. {1} = Texte.Isoliert(fach.Kennung)
+#: Seiten/SicherheitSeite.razor:32
+#, csharp-format, maschinell
+msgid "Angemeldet als {0} (Kennung {1})."
+msgstr "Signed in as {0} (username {1})."
+
+#: Seiten/SicherheitSeite.razor:44
+#, maschinell
+msgid "Bisheriges Passwort"
+msgstr "Current password"
+
+#. {0} = AnmeldeOptionen.MinPasswortLaenge
+#: Seiten/SicherheitSeite.razor:47
+#, csharp-format, maschinell
+msgid "Neues Passwort (mind. {0} Zeichen)"
+msgstr "New password (at least {0} characters)"
+
+#: Seiten/SicherheitSeite.razor:49
+#, maschinell
+msgid "Neues Passwort wiederholen"
+msgstr "Repeat new password"
+
+#: Seiten/SicherheitSeite.razor:51
+#, maschinell
+msgid "Passwort ändern"
+msgstr "Change password"
+
+#: Seiten/SicherheitSeite.razor:51
+#, maschinell
+msgid "Passwort festlegen"
+msgstr "Set password"
+
+#: Seiten/SicherheitSeite.razor:57
+#, maschinell
+msgid "Zweiter Faktor (Authenticator-App)"
+msgstr "Second factor (authenticator app)"
+
+#: Seiten/SicherheitSeite.razor:60
+#, maschinell
+msgid "Neue Wiederherstellungscodes – sicher aufbewahren, sie werden nur jetzt angezeigt. Die bisherigen gelten nicht mehr."
+msgstr "New recovery codes – keep them safe, they are only shown now. The previous ones are no longer valid."
+
+#. {0} = Bruecke.Produkt
+#: Seiten/SicherheitSeite.razor:65
+#, csharp-format, maschinell
+msgid "Eingerichtet. Bei der Anmeldung mit Passwort fragt {0} nach dem Code aus der App."
+msgstr "Set up. When you sign in with a password, {0} asks for the code from the app."
+
+#: Seiten/SicherheitSeite.razor:67
+#, maschinell
+msgid "Neue Wiederherstellungscodes"
+msgstr "New recovery codes"
+
+#: Seiten/SicherheitSeite.razor:71
+#, maschinell
+msgid "Zweiten Faktor abschalten"
+msgstr "Turn off second factor"
+
+#: Seiten/SicherheitSeite.razor:75
+#, maschinell
+msgid "Für diese Rolle ist der zweite Faktor Pflicht; abschalten geht deshalb nicht."
+msgstr "The second factor is required for this role, so it cannot be turned off."
+
+#: Seiten/SicherheitSeite.razor:80
+#, maschinell
+msgid "QR-Code mit der Authenticator-App scannen, dann den angezeigten Code eingeben."
+msgstr "Scan the QR code with the authenticator app, then enter the code shown."
+
+#: Seiten/SicherheitSeite.razor:83
+#, maschinell
+msgid "Schlüssel zum Abtippen:"
+msgstr "Key to type in:"
+
+#: Seiten/SicherheitSeite.razor:89
+#: Seiten/SicherheitSeite.razor:96
+#, maschinell
+msgid "Einrichten"
+msgstr "Set up"
+
+#: Seiten/SicherheitSeite.razor:94
+#, maschinell
+msgid "Noch nicht eingerichtet – für diese Rolle Pflicht."
+msgstr "Not set up yet – required for this role."
+
+#: Seiten/SicherheitSeite.razor:94
+#, maschinell
+msgid "Noch nicht eingerichtet."
+msgstr "Not set up yet."
+
+#: Seiten/SicherheitSeite.razor:103
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "Passkeys"
+msgstr "Passkeys"
+
+#: Seiten/SicherheitSeite.razor:106
+#, maschinell
+msgid "Noch kein Passkey. Mit einem Passkey geht die Anmeldung ohne Passwort – per Fingerabdruck, Gesicht oder Geräte-PIN."
+msgstr "No passkey yet. With a passkey you sign in without a password – using your fingerprint, face or device PIN."
+
+#. {0} = p.Angelegt.ToLocalTime()
+#: Seiten/SicherheitSeite.razor:112
+#, csharp-format, maschinell
+msgid "angelegt {0:g}"
+msgstr "created {0:g}"
+
+#: Seiten/SicherheitSeite.razor:113
+#, maschinell
+msgid "Diesen Passkey entfernen? Mit ihm ist dann keine Anmeldung mehr möglich."
+msgstr "Remove this passkey? It can then no longer be used to sign in."
+
+#: Seiten/SicherheitSeite.razor:114
+#, maschinell
+msgid "Entfernen"
+msgstr "Remove"
+
+#: Seiten/SicherheitSeite.razor:121
+#, maschinell
+msgid "Bezeichnung (z. B. „Laptop“, „Telefon“)"
+msgstr "Name (e.g. “Laptop”, “Phone”)"
+
+#: Seiten/SicherheitSeite.razor:124
+#, maschinell
+msgid "Passkey hinzufügen"
+msgstr "Add passkey"
+
+#: Seiten/SicherheitSeite.razor:132
+#, maschinell
+msgid "Verknüpfte Identitätsdienste"
+msgstr "Linked identity services"
+
+#: Seiten/SicherheitSeite.razor:140
+#, maschinell
+msgid "Trennen"
+msgstr "Unlink"
+
+#. {0} = Angebot.SamlName
+#. {0} = Angebot.OidcName
+#: Seiten/SicherheitSeite.razor:146
+#: Seiten/SicherheitSeite.razor:150
+#, csharp-format, maschinell
+msgid "Mit {0} verknüpfen"
+msgstr "Link with {0}"
+
+#: Seiten/SicherheitSeite.razor:182
+#, maschinell
+msgid "Der Identitätsdienst ist verknüpft."
+msgstr "The identity service is linked."
+
+#: Seiten/SicherheitSeite.razor:222
+#, maschinell
+msgid "Die beiden neuen Passwörter stimmen nicht überein."
+msgstr "The two new passwords do not match."
+
+#: Seiten/SicherheitSeite.razor:233
+#, maschinell
+msgid "Das Passwort ist geändert."
+msgstr "The password has been changed."
+
+#: Seiten/SicherheitSeite.razor:259
+#, maschinell
+msgid "Der zweite Faktor ist eingerichtet."
+msgstr "The second factor is set up."
+
+#: Seiten/SicherheitSeite.razor:278
+#, maschinell
+msgid "Der zweite Faktor ist abgeschaltet."
+msgstr "The second factor is turned off."
+
+#. {0} = ergebnis.Failure?.Message
+#: Seiten/SicherheitSeite.razor:291
+#, csharp-format, maschinell
+msgid "Der Passkey ließ sich nicht anlegen: {0}"
+msgstr "The passkey could not be created: {0}"
+
+#: Seiten/SicherheitSeite.razor:296
+#, maschinell
+msgid "Der Passkey ist angelegt."
+msgstr "The passkey has been created."
+
+#: Seiten/SicherheitSeite.razor:304
+#, maschinell
+msgid "Der Passkey ist entfernt."
+msgstr "The passkey has been removed."
+
+#: Seiten/SicherheitSeite.razor:313
+#, maschinell
+msgid "Die Verknüpfung ist getrennt."
+msgstr "The link has been removed."
+
+#: Seiten/ZugaengeSeite.razor:13
+#: Seiten/ZugaengeSeite.razor:16
+#, maschinell
+msgid "Zugänge"
+msgstr "Accesses"
+
+#: Seiten/ZugaengeSeite.razor:21
+#, maschinell
+msgid "Zugänge verwaltet nur die Verwaltung."
+msgstr "Only the administration manages accesses."
+
+#. {0} = Texte.Isoliert(linkName)
+#: Seiten/ZugaengeSeite.razor:28
+#, csharp-format, maschinell
+msgid "Zugangslink für {0} – gilt einmal und nur einige Tage. Bitte persönlich oder per Mail weitergeben; wer ihn öffnet, legt sein Passwort fest (und ggf. den zweiten Faktor)."
+msgstr "Access link for {0} – valid once and only for a few days. Please pass it on in person or by email; whoever opens it sets their password (and the second factor if needed)."
+
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "Person"
+msgstr "Person"
+
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "Rollen"
+msgstr "Roles"
+
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "2. Faktor"
+msgstr "2nd factor"
+
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "SSO"
+msgstr "SSO"
+
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "Letzte Anmeldung"
+msgstr "Last sign-in"
+
+#: Seiten/ZugaengeSeite.razor:45
+#: Seiten/ZugaengeSeite.razor:47
+#, maschinell
+msgid "ja"
+msgstr "yes"
+
+#: Seiten/ZugaengeSeite.razor:47
+#, maschinell
+msgid "fehlt (Pflicht)"
+msgstr "missing (required)"
+
+#: Seiten/ZugaengeSeite.razor:49
+#, maschinell
+msgid "gesperrt"
+msgstr "locked"
+
+#: Seiten/ZugaengeSeite.razor:54
+#, maschinell
+msgid "Zugangslink"
+msgstr "Access link"
+
+#: Seiten/ZugaengeSeite.razor:59
+#, maschinell
+msgid "Telefon verloren: beim nächsten Anmelden neu einrichten"
+msgstr "Phone lost: set up again at next sign-in"
+
+#: Seiten/ZugaengeSeite.razor:59
+#, maschinell
+msgid "2. Faktor zurücksetzen"
+msgstr "Reset 2nd factor"
+
+#: Seiten/ZugaengeSeite.razor:61
+#, maschinell
+msgid "Diesen Zugang sperren? Laufende Sitzungen enden binnen einer Minute."
+msgstr "Lock this access? Active sessions end within one minute."
+
+#: Seiten/ZugaengeSeite.razor:61
+#, maschinell
+msgid "Diesen Zugang wieder entsperren?"
+msgstr "Unlock this access again?"
+
+#: Seiten/ZugaengeSeite.razor:62
+#, maschinell
+msgid "Sperren"
+msgstr "Lock"
+
+#: Seiten/ZugaengeSeite.razor:62
+#, maschinell
+msgid "Entsperren"
+msgstr "Unlock"
+
+#: Seiten/ZugaengeSeite.razor:68
+#, maschinell
+msgid "Ersten Zugang auf einem neuen Server ohne Oberfläche erzeugen (als Dienstbenutzer mit der Umgebung des Dienstes):"
+msgstr "Create the first access on a new server without the interface (as the service user with the service's environment):"
+
+#. {0} = Texte.Isoliert(k.Name)
+#: Seiten/ZugaengeSeite.razor:115
+#, csharp-format, maschinell
+msgid "Zweiter Faktor von {0} zurückgesetzt – beim nächsten Anmelden neu einrichten."
+msgstr "Second factor of {0} reset – set up again at next sign-in."
+
+#. {0} = Texte.Isoliert(k.Name)
+#: Seiten/ZugaengeSeite.razor:127
+#, csharp-format, maschinell
+msgid "Zugang von {0} gesperrt (offene Sitzungen enden)."
+msgstr "Access of {0} locked (open sessions end)."
+
+#. {0} = Texte.Isoliert(k.Name)
+#: Seiten/ZugaengeSeite.razor:127
+#, csharp-format, maschinell
+msgid "Zugang von {0} entsperrt."
+msgstr "Access of {0} unlocked."
+
+#: Seiten/ZugangSeite.razor:15
+#, maschinell
+msgid "Zugang"
+msgstr "Access"
+
+#: Seiten/ZugangSeite.razor:18
+#, maschinell
+msgid "Zugang einrichten"
+msgstr "Set up access"
+
+#: Seiten/ZugangSeite.razor:27
+#, maschinell
+msgid "Dieser Link ist ungültig. Bitte die Verwaltung um einen neuen Zugangslink bitten."
+msgstr "This link is invalid. Please ask the administration for a new access link."
+
+#: Seiten/ZugangSeite.razor:27
+#, maschinell
+msgid "Zur Anmeldung"
+msgstr "Go to sign-in"
+
+#. {0} = Texte.Isoliert(name)
+#. {1} = Texte.Isoliert(kennung)
+#. {2} = AnmeldeOptionen.MinPasswortLaenge
+#: Seiten/ZugangSeite.razor:31
+#, csharp-format, maschinell
+msgid "Zugang für {0} (Kennung {1}). Jetzt ein Passwort festlegen (mindestens {2} Zeichen; ein langer Satz ist gut). Der Link gilt nur einmal."
+msgstr "Access for {0} (username {1}). Set a password now (at least {2} characters; a long sentence works well). The link works only once."
+
+#: Seiten/ZugangSeite.razor:37
+#, maschinell
+msgid "Neues Passwort"
+msgstr "New password"
+
+#: Seiten/ZugangSeite.razor:39
+#, maschinell
+msgid "Passwort wiederholen"
+msgstr "Repeat password"
+
+#: Seiten/ZugangSeite.razor:41
+#, maschinell
+msgid "Passwort setzen und anmelden"
+msgstr "Set password and sign in"
+
+#: Seiten/ZugangSeite.razor:86
+#, maschinell
+msgid "Die beiden Passwörter stimmen nicht überein."
+msgstr "The two passwords do not match."
+
+#: Seiten/ZugangSeite.razor:94
+#, maschinell
+msgid "Der Link ist abgelaufen oder wurde schon verwendet. Bitte die Verwaltung um einen neuen Zugangslink bitten."
+msgstr "The link has expired or has already been used. Please ask the administration for a new access link."
+
+#: Zugang/Passkeytexte.cs:13
+#, maschinell
+msgid "Dieser Browser unterstützt keine Passkeys. Bitte einen aktuellen Browser verwenden oder ein anderes Verfahren wählen."
+msgstr "This browser does not support passkeys. Please use an up-to-date browser or choose another method."
+
+#: Zugang/Passkeytexte.cs:14
+#, maschinell
+msgid "Bitte am Gerät bestätigen …"
+msgstr "Please confirm on your device …"
+
+#: Zugang/Passkeytexte.cs:15
+#, maschinell
+msgid "Abgebrochen oder kein passender Passkey auf diesem Gerät."
+msgstr "Cancelled, or no matching passkey on this device."
+
+#: Zugang/Passkeytexte.cs:16
+#, csharp-format, maschinell
+msgid "Passkey nicht möglich: {0}"
+msgstr "Passkey not possible: {0}"
+
+#: Zugang/Registrierung.cs:42
+#, maschinell
+msgid "Der Identitätsdienst ist gerade nicht erreichbar. Bitte später erneut versuchen."
+msgstr "The identity service is currently unavailable. Please try again later."
+
+#: Zugang/Registrierung.cs:43
+#, maschinell
+msgid "Die Antwort des Identitätsdienstes konnte nicht verarbeitet werden. Bitte erneut versuchen; besteht das Problem weiter, die Verwaltung informieren."
+msgstr "The response from the identity service could not be processed. Please try again; if the problem persists, inform the administration."
+
+#: Zugang/Registrierung.cs:44
+#, maschinell
+msgid "Die Anmeldung über den Identitätsdienst ist fehlgeschlagen oder wurde abgebrochen."
+msgstr "Sign-in via the identity service failed or was cancelled."
+
+#: Zugang/Registrierung.cs:45
+#, maschinell
+msgid "Der Identitätsdienst hat keine dauerhafte Kennung übermittelt. Bitte beim Betreiber des Identitätsdienstes melden."
+msgstr "The identity service did not send a permanent identifier. Please report this to the operator of the identity service."
+
+#: Zugang/Registrierung.cs:46
+#, maschinell
+msgid "Mit diesem Konto ist die Anmeldung hier nicht vorgesehen."
+msgstr "Signing in here with this account is not intended."
+
+#: Zugang/Registrierung.cs:47
+#, maschinell
+msgid "Mit diesem Konto ist noch kein Zugang verknüpft. Bitte einmal mit Zugangslink, Passwort oder Passkey anmelden und unter „Anmeldung und Sicherheit“ verknüpfen – oder die Verwaltung um einen Zugangslink bitten."
+msgstr "No access is linked to this account yet. Please sign in once with an access link, password or passkey and link it under “Sign-in and security” – or ask the administration for an access link."
+
+#: Zugang/Registrierung.cs:48
+#, maschinell
+msgid "Dieser Zugang ist gesperrt oder nach zu vielen Fehlversuchen vorübergehend gesperrt."
+msgstr "This access is locked, or temporarily locked after too many failed attempts."
+
+#: Zugang/Registrierung.cs:49
+#, maschinell
+msgid "Dieses Anmeldeverfahren ist hier nicht freigeschaltet."
+msgstr "This sign-in method is not enabled here."
+
+#: Zugang/Registrierung.cs:50
+#, maschinell
+msgid "Die Verknüpfung war nicht möglich – vermutlich ist dieses Konto des Identitätsdienstes schon mit einem anderen Zugang verknüpft."
+msgstr "Linking was not possible – this identity service account is probably already linked to another access."
+
+#. {0} = length
+#: Zugang/Registrierung.cs:352
+#, csharp-format, maschinell
+msgid "Das Passwort braucht mindestens {0} Zeichen."
+msgstr "The password needs at least {0} characters."
+
+#: Zugang/Registrierung.cs:354
+#, maschinell
+msgid "Das bisherige Passwort stimmt nicht."
+msgstr "The current password is incorrect."
+
+#: Zugang/Registrierung.cs:356
+#, maschinell
+msgid "Der Link ist abgelaufen oder wurde schon verwendet."
+msgstr "The link has expired or has already been used."
+
+#. {0} = userName
+#: Zugang/Registrierung.cs:358
+#, csharp-format, maschinell
+msgid "Die Kennung „{0}“ ist schon vergeben."
+msgstr "The username “{0}” is already taken."
+
+#. {0} = userName ?? ""
+#: Zugang/Registrierung.cs:360
+#, csharp-format, maschinell
+msgid "Die Kennung „{0}“ enthält unzulässige Zeichen."
+msgstr "The username “{0}” contains invalid characters."
+
+#: Zugang/Registrierung.cs:362
+#, maschinell
+msgid "Es gibt schon ein Passwort."
+msgstr "A password already exists."
+
+#: Zugang/Registrierung.cs:364
+#, maschinell
+msgid "Dieses Konto des Identitätsdienstes ist schon verknüpft."
+msgstr "This identity service account is already linked."
+
+#: Zugang/Registrierung.cs:366
+#, maschinell
+msgid "Das hat nicht geklappt."
+msgstr "That did not work."
+
+#: Zugang/Zugaenge.cs:68
+#: Zugang/Zugaenge.cs:78
+#, maschinell
+msgid "Der Link ist ungültig."
+msgstr "The link is invalid."

@@ -15,10 +15,10 @@
 @* Gemeinsamer Baustein „Anmeldung“: Verfahren als getrennte Kacheln; welche erscheinen, legt die Konfiguration der Instanz fest
    (Abschnitt „Anmeldung“). Die Klick-Anmeldung ohne Passwort gibt es nur in Übungs- bzw. Lerninstanzen (Brücke). *@
 
-<PageTitle>Anmelden · @Bruecke.Produkt</PageTitle>
+<PageTitle>@T["Anmelden"] · @Bruecke.Produkt</PageTitle>
 
 <div class="anm-seite">
-    <AnmeldeKopfzeile Titel="Anmelden" />
+    <AnmeldeKopfzeile Titel="@T["Anmelden"]" />
 
     @if (fehler is not null)
     {
@@ -28,16 +28,16 @@
     @if (Bruecke.TestanmeldungErlaubt)
     {
         <section class="anm-kachel anm-test" aria-labelledby="k-test">
-            <h2 id="k-test">Übungszugang: Konto wählen</h2>
-            <p class="anm-leise">Nur in dieser Übungsinstanz: Anmeldung per Klick, ohne Passwort. Alles hier sind Demodaten; nichts geht hinaus.</p>
+            <h2 id="k-test">@T["Übungszugang: Konto wählen"]</h2>
+            <p class="anm-leise">@T["Nur in dieser Übungsinstanz: Anmeldung per Klick, ohne Passwort. Alles hier sind Demodaten; nichts geht hinaus."]</p>
             <form method="post" @formname="test" @onsubmit="TestAsync">
                 <AntiforgeryToken />
                 <div class="anm-liste">
                     @foreach (var k in testkonten)
                     {
                         <div>
-                            <span class="anm-wachsen"><b>@k.Name</b><br /><span class="anm-klein anm-leise">@string.Join(", ", k.Rollen)</span></span>
-                            <button type="submit" name="Test" value="@k.Id" data-kennung="@k.Kennung" class="anm-knopf">Anmelden</button>
+                            <span class="anm-wachsen"><b><bdi>@k.Name</bdi></b><br /><span class="anm-klein anm-leise">@string.Join(", ", k.Rollen)</span></span>
+                            <button type="submit" name="Test" value="@k.Id" data-kennung="@k.Kennung" class="anm-knopf">@T["Anmelden"]</button>
                         </div>
                     }
                 </div>
@@ -50,52 +50,50 @@
         {
             <section class="anm-kachel" aria-labelledby="k-saml">
                 <h2 id="k-saml">@Angebot.SamlName</h2>
-                <p class="anm-klein anm-leise">Single Sign-on über den Anmeldedienst der eigenen Organisation (SAML). Passwort und zweiten Faktor prüft der Anmeldedienst.</p>
-                <a class="anm-knopf anm-haupt" href="@ExternLink("saml")">Mit @Angebot.SamlName anmelden</a>
+                <p class="anm-klein anm-leise">@T["Single Sign-on über den Anmeldedienst der eigenen Organisation (SAML). Passwort und zweiten Faktor prüft der Anmeldedienst."]</p>
+                <a class="anm-knopf anm-haupt" href="@ExternLink("saml")">@T["Mit {0} anmelden", Angebot.SamlName]</a>
             </section>
         }
         @if (Angebot.Hat(Anmeldeverfahren.Oidc))
         {
             <section class="anm-kachel" aria-labelledby="k-oidc">
                 <h2 id="k-oidc">@Angebot.OidcName</h2>
-                <p class="anm-klein anm-leise">Single Sign-on über den Identitätsdienst der eigenen Organisation (OpenID Connect).</p>
-                <a class="anm-knopf anm-haupt" href="@ExternLink("oidc")">Mit @Angebot.OidcName anmelden</a>
+                <p class="anm-klein anm-leise">@T["Single Sign-on über den Identitätsdienst der eigenen Organisation (OpenID Connect)."]</p>
+                <a class="anm-knopf anm-haupt" href="@ExternLink("oidc")">@T["Mit {0} anmelden", Angebot.OidcName]</a>
             </section>
         }
         @if (Angebot.Hat(Anmeldeverfahren.Passkey))
         {
             <section class="anm-kachel" aria-labelledby="k-passkey">
-                <h2 id="k-passkey">Passkey</h2>
-                <p class="anm-klein anm-leise">Ohne Passwort und sicher gegen Phishing: Fingerabdruck, Gesichtserkennung oder Geräte-PIN. Einen Passkey gibt es
-                    nach der ersten Anmeldung unter „Anmeldung und Sicherheit“.</p>
-                <form method="post" @formname="passkey" @onsubmit="PasskeyAsync">
+                <h2 id="k-passkey">@T["Passkey"]</h2>
+                <p class="anm-klein anm-leise">@T["Ohne Passwort und sicher gegen Phishing: Fingerabdruck, Gesichtserkennung oder Geräte-PIN. Einen Passkey gibt es nach der ersten Anmeldung unter „Anmeldung und Sicherheit“."]</p>
+                <form method="post" @formname="passkey" @onsubmit="PasskeyAsync" @attributes="PasskeyTexte">
                     <AntiforgeryToken />
                     <input type="hidden" name="Anmeldedaten" />
                     <p class="anm-klein anm-leise" data-passkey-status role="status"></p>
-                    <button type="button" class="anm-knopf anm-haupt" data-passkey="anmelden" data-optionen="anmelden/passkey/optionen">Mit Passkey anmelden</button>
+                    <button type="button" class="anm-knopf anm-haupt" data-passkey="anmelden" data-optionen="anmelden/passkey/optionen">@T["Mit Passkey anmelden"]</button>
                 </form>
             </section>
         }
         @if (Angebot.Hat(Anmeldeverfahren.Passwort))
         {
             <section class="anm-kachel" aria-labelledby="k-passwort">
-                <h2 id="k-passwort">Kennung und Passwort</h2>
+                <h2 id="k-passwort">@T["Kennung und Passwort"]</h2>
                 <form method="post" @formname="passwort" @onsubmit="PasswortAsync" class="anm-felder">
                     <AntiforgeryToken />
-                    <label class="anm-feld">Kennung
-                        <input name="Kennung" class="anm-eingabe" autocomplete="username" required value="@Kennung" /></label>
-                    <label class="anm-feld">Passwort
+                    <label class="anm-feld">@T["Kennung"]
+                        <input name="Kennung" class="anm-eingabe" autocomplete="username" required value="@Kennung" dir="ltr" /></label>
+                    <label class="anm-feld">@T["Passwort"]
                         <input name="Passwort" type="password" class="anm-eingabe" autocomplete="current-password" required /></label>
-                    <div><button type="submit" class="anm-knopf anm-haupt">Anmelden</button></div>
+                    <div><button type="submit" class="anm-knopf anm-haupt">@T["Anmelden"]</button></div>
                 </form>
-                <p class="anm-klein anm-leise">Wer Verwaltungs- oder Freigaberechte hat, gibt danach einen Code aus der Authenticator-App ein. Neu hier oder
-                    Passwort vergessen? Die Verwaltung schickt dann einen Zugangslink.</p>
+                <p class="anm-klein anm-leise">@T["Wer Verwaltungs- oder Freigaberechte hat, gibt danach einen Code aus der Authenticator-App ein. Neu hier oder Passwort vergessen? Die Verwaltung schickt dann einen Zugangslink."]</p>
             </section>
         }
     </div>
     @if (Angebot.Verfahren.Count == 0 && !Bruecke.TestanmeldungErlaubt)
     {
-        <div class="anm-hinweis anm-warn">Für diese Instanz ist kein Anmeldeverfahren freigeschaltet (Konfiguration „Anmeldung:Verfahren“).</div>
+        <div class="anm-hinweis anm-warn">@T["Für diese Instanz ist kein Anmeldeverfahren freigeschaltet (Konfiguration „Anmeldung:Verfahren“)."]</div>
     }
 </div>
 
@@ -124,6 +122,8 @@
     private string? fehler;
     private IReadOnlyList<Fachkonto> testkonten = [];
 
+    private Dictionary<string, object> PasskeyTexte => Passkeytexte.Attribute(T);
+
     private string? Ip => HttpContext.Connection.RemoteIpAddress?.ToString();
 
     private string ExternLink(string verfahren)
@@ -149,7 +149,7 @@
         var kennung = (Kennung ?? "").Trim().ToLowerInvariant();
         if (Bremse.Wartezeit(Ip, kennung) is { } warten)
         {
-            fehler = $"Zu viele Fehlversuche. Bitte in {Math.Ceiling(warten.TotalSeconds):0} s erneut versuchen.";
+            fehler = T["Zu viele Fehlversuche. Bitte in {0} s erneut versuchen.", Math.Ceiling(warten.TotalSeconds)];
             return;
         }
 
@@ -163,8 +163,8 @@
             await Bruecke.ProtokollierenAsync(ergebnis.IsLockedOut ? "Anmeldung.Sperre" : "Anmeldung.Fehlversuch", konto?.Id, "Passwort falsch oder Kennung unbekannt");
             Log.LogWarning("Anmeldung mit Passwort fehlgeschlagen ({Ergebnis})", ergebnis.IsLockedOut ? "gesperrt" : "falsch");
             fehler = ergebnis.IsLockedOut
-                ? "Zu viele Fehlversuche – die Anmeldung ist vorübergehend gesperrt. Bitte später erneut versuchen."
-                : "Kennung oder Passwort stimmen nicht.";
+                ? T["Zu viele Fehlversuche – die Anmeldung ist vorübergehend gesperrt. Bitte später erneut versuchen."]
+                : T["Kennung oder Passwort stimmen nicht."];
             return;
         }
 
@@ -176,7 +176,7 @@
     {
         if (!Angebot.Hat(Anmeldeverfahren.Passkey) || string.IsNullOrEmpty(Anmeldedaten))
         {
-            fehler = "Passkey-Anmeldung nicht möglich.";
+            fehler = T["Passkey-Anmeldung nicht möglich."];
             return;
         }
 
@@ -185,7 +185,7 @@
         {
             Log.LogWarning("Anmeldung mit Passkey fehlgeschlagen: {Grund}", ergebnis.Failure?.Message);
             await Bruecke.ProtokollierenAsync("Anmeldung.Fehlversuch", null, "Passkey nicht erkannt");
-            fehler = "Dieser Passkey wurde nicht erkannt. Bitte erneut versuchen oder ein anderes Verfahren wählen.";
+            fehler = T["Dieser Passkey wurde nicht erkannt. Bitte erneut versuchen oder ein anderes Verfahren wählen."];
             return;
         }
 
@@ -197,7 +197,7 @@
     {
         if (!Bruecke.TestanmeldungErlaubt || Test is not { } id || await Bruecke.KontoAsync(id) is not { Aktiv: true } fach)
         {
-            fehler = "Übungszugang nicht möglich.";
+            fehler = T["Übungszugang nicht möglich."];
             return;
         }
 

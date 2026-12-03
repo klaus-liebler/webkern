@@ -34,18 +34,20 @@ public static class Anmeldefehler
     public const string Verfahren = "verfahren";
     public const string Verknuepfung = "verknuepfung";
 
+    private static Webkern.Sprache.Texte T => Webkern.Sprache.Texte.Aktuell;
+
+    /// <summary>Meldung zum Code in der Sprache des aktuellen Ablaufs.</summary>
     public static string? Text(string? code) => code switch
     {
-        NichtErreichbar => "Der Identitätsdienst ist gerade nicht erreichbar. Bitte später erneut versuchen.",
-        Antwort => "Die Antwort des Identitätsdienstes konnte nicht verarbeitet werden. Bitte erneut versuchen; besteht das Problem weiter, die Verwaltung informieren.",
-        Abgebrochen => "Die Anmeldung über den Identitätsdienst ist fehlgeschlagen oder wurde abgebrochen.",
-        KeineKennung => "Der Identitätsdienst hat keine dauerhafte Kennung übermittelt. Bitte beim Betreiber des Identitätsdienstes melden.",
-        Zugehoerigkeit => "Mit diesem Konto ist die Anmeldung hier nicht vorgesehen.",
-        Unbekannt => "Mit diesem Konto ist noch kein Zugang verknüpft. Bitte einmal mit Zugangslink, Passwort oder Passkey anmelden und unter "
-                     + "„Anmeldung und Sicherheit“ verknüpfen – oder die Verwaltung um einen Zugangslink bitten.",
-        Gesperrt => "Dieser Zugang ist gesperrt oder nach zu vielen Fehlversuchen vorübergehend gesperrt.",
-        Verfahren => "Dieses Anmeldeverfahren ist hier nicht freigeschaltet.",
-        Verknuepfung => "Die Verknüpfung war nicht möglich – vermutlich ist dieses Konto des Identitätsdienstes schon mit einem anderen Zugang verknüpft.",
+        NichtErreichbar => T["Der Identitätsdienst ist gerade nicht erreichbar. Bitte später erneut versuchen."],
+        Antwort => T["Die Antwort des Identitätsdienstes konnte nicht verarbeitet werden. Bitte erneut versuchen; besteht das Problem weiter, die Verwaltung informieren."],
+        Abgebrochen => T["Die Anmeldung über den Identitätsdienst ist fehlgeschlagen oder wurde abgebrochen."],
+        KeineKennung => T["Der Identitätsdienst hat keine dauerhafte Kennung übermittelt. Bitte beim Betreiber des Identitätsdienstes melden."],
+        Zugehoerigkeit => T["Mit diesem Konto ist die Anmeldung hier nicht vorgesehen."],
+        Unbekannt => T["Mit diesem Konto ist noch kein Zugang verknüpft. Bitte einmal mit Zugangslink, Passwort oder Passkey anmelden und unter „Anmeldung und Sicherheit“ verknüpfen – oder die Verwaltung um einen Zugangslink bitten."],
+        Gesperrt => T["Dieser Zugang ist gesperrt oder nach zu vielen Fehlversuchen vorübergehend gesperrt."],
+        Verfahren => T["Dieses Anmeldeverfahren ist hier nicht freigeschaltet."],
+        Verknuepfung => T["Die Verknüpfung war nicht möglich – vermutlich ist dieses Konto des Identitätsdienstes schon mit einem anderen Zugang verknüpft."],
         _ => null,
     };
 }
@@ -77,6 +79,7 @@ public static class AnmeldeRegistrierung
         var verfahren = optionen.Wirksam(Saml.Konfiguriert(k), oidc);
         dienste.AddSingleton(new Anmeldeangebot(verfahren, k["Saml:Anzeigename"] ?? "Organisationskonto", k["Oidc:Anzeigename"] ?? "Firmenkonto"));
         dienste.AddScoped<IAnmeldeBruecke, TBruecke>();
+        Webkern.Oberflaeche.Sprache.SprachenErweiterungen.AddSprachquelle(dienste, typeof(Anmeldefehler).Assembly);
 
         dienste.AddIdentityCore<Anmeldekonto>(o =>
             {
@@ -341,22 +344,24 @@ public sealed class Anmeldebremse(TimeProvider uhr)
     public void Erfolg(string? ip, string kennung) => stand.TryRemove(Schluessel(ip, kennung), out _);
 }
 
-/// <summary>Meldungen von Identity auf Deutsch (nur die, die Personen zu sehen bekommen).</summary>
+/// <summary>Meldungen von Identity in der Sprache des aktuellen Ablaufs (nur die, die Personen zu sehen bekommen).</summary>
 internal sealed class DeutscheIdentityFehler : IdentityErrorDescriber
 {
-    public override IdentityError PasswordTooShort(int length) => new() { Code = nameof(PasswordTooShort), Description = $"Das Passwort braucht mindestens {length} Zeichen." };
+    private static Webkern.Sprache.Texte T => Webkern.Sprache.Texte.Aktuell;
 
-    public override IdentityError PasswordMismatch() => new() { Code = nameof(PasswordMismatch), Description = "Das bisherige Passwort stimmt nicht." };
+    public override IdentityError PasswordTooShort(int length) => new() { Code = nameof(PasswordTooShort), Description = T["Das Passwort braucht mindestens {0} Zeichen.", length] };
 
-    public override IdentityError InvalidToken() => new() { Code = nameof(InvalidToken), Description = "Der Link ist abgelaufen oder wurde schon verwendet." };
+    public override IdentityError PasswordMismatch() => new() { Code = nameof(PasswordMismatch), Description = T["Das bisherige Passwort stimmt nicht."] };
 
-    public override IdentityError DuplicateUserName(string userName) => new() { Code = nameof(DuplicateUserName), Description = $"Die Kennung „{userName}“ ist schon vergeben." };
+    public override IdentityError InvalidToken() => new() { Code = nameof(InvalidToken), Description = T["Der Link ist abgelaufen oder wurde schon verwendet."] };
 
-    public override IdentityError InvalidUserName(string? userName) => new() { Code = nameof(InvalidUserName), Description = $"Die Kennung „{userName}“ enthält unzulässige Zeichen." };
+    public override IdentityError DuplicateUserName(string userName) => new() { Code = nameof(DuplicateUserName), Description = T["Die Kennung „{0}“ ist schon vergeben.", userName] };
 
-    public override IdentityError UserAlreadyHasPassword() => new() { Code = nameof(UserAlreadyHasPassword), Description = "Es gibt schon ein Passwort." };
+    public override IdentityError InvalidUserName(string? userName) => new() { Code = nameof(InvalidUserName), Description = T["Die Kennung „{0}“ enthält unzulässige Zeichen.", userName ?? ""] };
 
-    public override IdentityError LoginAlreadyAssociated() => new() { Code = nameof(LoginAlreadyAssociated), Description = "Dieses Konto des Identitätsdienstes ist schon verknüpft." };
+    public override IdentityError UserAlreadyHasPassword() => new() { Code = nameof(UserAlreadyHasPassword), Description = T["Es gibt schon ein Passwort."] };
 
-    public override IdentityError DefaultError() => new() { Code = nameof(DefaultError), Description = "Das hat nicht geklappt." };
+    public override IdentityError LoginAlreadyAssociated() => new() { Code = nameof(LoginAlreadyAssociated), Description = T["Dieses Konto des Identitätsdienstes ist schon verknüpft."] };
+
+    public override IdentityError DefaultError() => new() { Code = nameof(DefaultError), Description = T["Das hat nicht geklappt."] };
 }

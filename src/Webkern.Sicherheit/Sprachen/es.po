@@ -1,0 +1,724 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: webkern texte\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: webkern texte (werkzeuge/Webkern.Texte)\n"
+
+#: Seiten/Anmelden.razor:18
+#: Seiten/Anmelden.razor:21
+#: Seiten/Anmelden.razor:40
+#: Seiten/Anmelden.razor:88
+#: Seiten/AnmeldenZweiterFaktor.razor:69
+#, maschinell
+msgid "Anmelden"
+msgstr "Iniciar sesión"
+
+#: Seiten/Anmelden.razor:31
+#, maschinell
+msgid "Übungszugang: Konto wählen"
+msgstr "Acceso de práctica: elegir una cuenta"
+
+#: Seiten/Anmelden.razor:32
+#, maschinell
+msgid "Nur in dieser Übungsinstanz: Anmeldung per Klick, ohne Passwort. Alles hier sind Demodaten; nichts geht hinaus."
+msgstr "Solo en esta instancia de práctica: inicio de sesión con un clic, sin contraseña. Todo son datos de demostración; no se envía nada."
+
+#: Seiten/Anmelden.razor:53
+#, maschinell
+msgid "Single Sign-on über den Anmeldedienst der eigenen Organisation (SAML). Passwort und zweiten Faktor prüft der Anmeldedienst."
+msgstr "Inicio de sesión único mediante el servicio de autenticación de su propia organización (SAML). El servicio comprueba la contraseña y el segundo factor."
+
+#. {0} = Angebot.SamlName
+#. {0} = Angebot.OidcName
+#: Seiten/Anmelden.razor:54
+#: Seiten/Anmelden.razor:62
+#, csharp-format, maschinell
+msgid "Mit {0} anmelden"
+msgstr "Iniciar sesión con {0}"
+
+#: Seiten/Anmelden.razor:61
+#, maschinell
+msgid "Single Sign-on über den Identitätsdienst der eigenen Organisation (OpenID Connect)."
+msgstr "Inicio de sesión único mediante el servicio de identidad de su propia organización (OpenID Connect)."
+
+#: Seiten/Anmelden.razor:68
+#, maschinell
+msgid "Passkey"
+msgstr "Clave de acceso"
+
+#: Seiten/Anmelden.razor:69
+#, maschinell
+msgid "Ohne Passwort und sicher gegen Phishing: Fingerabdruck, Gesichtserkennung oder Geräte-PIN. Einen Passkey gibt es nach der ersten Anmeldung unter „Anmeldung und Sicherheit“."
+msgstr "Sin contraseña y seguro frente al phishing: huella dactilar, reconocimiento facial o PIN del dispositivo. Puede crear una clave de acceso tras el primer inicio de sesión en «Inicio de sesión y seguridad»."
+
+#: Seiten/Anmelden.razor:74
+#, maschinell
+msgid "Mit Passkey anmelden"
+msgstr "Iniciar sesión con clave de acceso"
+
+#: Seiten/Anmelden.razor:81
+#, maschinell
+msgid "Kennung und Passwort"
+msgstr "Usuario y contraseña"
+
+#: Seiten/Anmelden.razor:84
+#, maschinell
+msgid "Kennung"
+msgstr "Usuario"
+
+#: Seiten/Anmelden.razor:86
+#: Seiten/SicherheitSeite.razor:38
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "Passwort"
+msgstr "Contraseña"
+
+#: Seiten/Anmelden.razor:90
+#, maschinell
+msgid "Wer Verwaltungs- oder Freigaberechte hat, gibt danach einen Code aus der Authenticator-App ein. Neu hier oder Passwort vergessen? Die Verwaltung schickt dann einen Zugangslink."
+msgstr "Quien tenga derechos de administración o de aprobación introduce después un código de la app de autenticación. ¿Es nuevo o ha olvidado la contraseña? La administración le enviará un enlace de acceso."
+
+#: Seiten/Anmelden.razor:96
+#, maschinell
+msgid "Für diese Instanz ist kein Anmeldeverfahren freigeschaltet (Konfiguration „Anmeldung:Verfahren“)."
+msgstr "No hay ningún método de inicio de sesión habilitado para esta instancia (configuración «Anmeldung:Verfahren»)."
+
+#. {0} = Math.Ceiling(warten.TotalSeconds)
+#: Seiten/Anmelden.razor:152
+#, csharp-format, maschinell
+msgid "Zu viele Fehlversuche. Bitte in {0} s erneut versuchen."
+msgstr "Demasiados intentos fallidos. Vuelva a intentarlo dentro de {0} s."
+
+#: Seiten/Anmelden.razor:166
+#, maschinell
+msgid "Zu viele Fehlversuche – die Anmeldung ist vorübergehend gesperrt. Bitte später erneut versuchen."
+msgstr "Demasiados intentos fallidos: el inicio de sesión está bloqueado temporalmente. Vuelva a intentarlo más tarde."
+
+#: Seiten/Anmelden.razor:167
+#, maschinell
+msgid "Kennung oder Passwort stimmen nicht."
+msgstr "El usuario o la contraseña no son correctos."
+
+#: Seiten/Anmelden.razor:179
+#, maschinell
+msgid "Passkey-Anmeldung nicht möglich."
+msgstr "No es posible iniciar sesión con clave de acceso."
+
+#: Seiten/Anmelden.razor:188
+#, maschinell
+msgid "Dieser Passkey wurde nicht erkannt. Bitte erneut versuchen oder ein anderes Verfahren wählen."
+msgstr "No se ha reconocido esta clave de acceso. Vuelva a intentarlo o elija otro método."
+
+#: Seiten/Anmelden.razor:200
+#, maschinell
+msgid "Übungszugang nicht möglich."
+msgstr "El acceso de práctica no es posible."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:18
+#: Seiten/AnmeldenZweiterFaktor.razor:21
+#, maschinell
+msgid "Zweiter Faktor"
+msgstr "Segundo factor"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:21
+#, maschinell
+msgid "Wiederherstellungscodes"
+msgstr "Códigos de recuperación"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:21
+#, maschinell
+msgid "Zweiten Faktor einrichten"
+msgstr "Configurar el segundo factor"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:30
+#, maschinell
+msgid "Der zweite Faktor ist eingerichtet, die Anmeldung ist erfolgt."
+msgstr "El segundo factor está configurado y ha iniciado sesión."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:31
+#, maschinell
+msgid "Diese Wiederherstellungscodes sicher aufbewahren (ausdrucken oder im Passwortsafe). Jeder Code gilt einmal, falls das Telefon verloren geht; angezeigt werden sie nur jetzt."
+msgstr "Guarde estos códigos de recuperación en un lugar seguro (imprímalos o guárdelos en un gestor de contraseñas). Cada código sirve una vez si pierde el teléfono; solo se muestran ahora."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:38
+#, maschinell
+msgid "Weiter"
+msgstr "Continuar"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:42
+#, maschinell
+msgid "Die Anmeldung ist abgelaufen (nach fünf Minuten)."
+msgstr "El inicio de sesión ha caducado (tras cinco minutos)."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:42
+#, maschinell
+msgid "Erneut anmelden"
+msgstr "Volver a iniciar sesión"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:46
+#, maschinell
+msgid "Für diese Rolle ist ein zweiter Faktor Pflicht: den QR-Code mit einer Authenticator-App scannen (z. B. Microsoft Authenticator, FreeOTP, Aegis, 2FAS oder ein Passwortmanager) und den angezeigten sechsstelligen Code eingeben."
+msgstr "Para este rol es obligatorio un segundo factor: escanee el código QR con una app de autenticación (p. ej. Microsoft Authenticator, FreeOTP, Aegis, 2FAS o un gestor de contraseñas) e introduzca el código de seis cifras que aparece."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:48
+#: Seiten/SicherheitSeite.razor:82
+#, maschinell
+msgid "QR-Code für die Authenticator-App"
+msgstr "Código QR para la app de autenticación"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:50
+#, maschinell
+msgid "QR-Code lässt sich nicht scannen? Schlüssel von Hand eingeben:"
+msgstr "¿No puede escanear el código QR? Introduzca la clave manualmente:"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:52
+#, maschinell
+msgid "Art: zeitbasiert (TOTP), 6 Stellen, 30 Sekunden."
+msgstr "Tipo: basado en tiempo (TOTP), 6 cifras, 30 segundos."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:57
+#: Seiten/SicherheitSeite.razor:87
+#, maschinell
+msgid "Code aus der App"
+msgstr "Código de la app"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:59
+#, maschinell
+msgid "Einrichten und anmelden"
+msgstr "Configurar e iniciar sesión"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:64
+#, maschinell
+msgid "Bitte den sechsstelligen Code aus der Authenticator-App eingeben."
+msgstr "Introduzca el código de seis cifras de la app de autenticación."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:67
+#, maschinell
+msgid "Code"
+msgstr "Código"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:72
+#, maschinell
+msgid "Telefon verloren? Mit Wiederherstellungscode anmelden"
+msgstr "¿Ha perdido el teléfono? Inicie sesión con un código de recuperación"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:75
+#, maschinell
+msgid "Wiederherstellungscode"
+msgstr "Código de recuperación"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:77
+#, maschinell
+msgid "Mit Wiederherstellungscode anmelden"
+msgstr "Iniciar sesión con código de recuperación"
+
+#: Seiten/AnmeldenZweiterFaktor.razor:79
+#, maschinell
+msgid "Keine Codes mehr? Die Verwaltung kann den zweiten Faktor zurücksetzen."
+msgstr "¿No le quedan códigos? La administración puede restablecer el segundo factor."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:169
+#, maschinell
+msgid "Zu viele Fehlversuche – die Anmeldung ist vorübergehend gesperrt."
+msgstr "Demasiados intentos fallidos: el inicio de sesión está bloqueado temporalmente."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:169
+#, maschinell
+msgid "Der Code stimmt nicht. Bitte erneut versuchen."
+msgstr "El código no es correcto. Vuelva a intentarlo."
+
+#: Seiten/AnmeldenZweiterFaktor.razor:182
+#: Seiten/SicherheitSeite.razor:255
+#, maschinell
+msgid "Der Code stimmt nicht. Bitte die Uhrzeit des Telefons prüfen und den aktuellen Code eingeben."
+msgstr "El código no es correcto. Compruebe la hora del teléfono e introduzca el código actual."
+
+#: Seiten/SicherheitSeite.razor:15
+#: Seiten/SicherheitSeite.razor:18
+#, maschinell
+msgid "Anmeldung und Sicherheit"
+msgstr "Inicio de sesión y seguridad"
+
+#: Seiten/SicherheitSeite.razor:19
+#: Seiten/ZugaengeSeite.razor:17
+#, maschinell
+msgid "zurück"
+msgstr "volver"
+
+#. {0} = Texte.Isoliert(fach.Name)
+#. {1} = Texte.Isoliert(fach.Kennung)
+#: Seiten/SicherheitSeite.razor:32
+#, csharp-format, maschinell
+msgid "Angemeldet als {0} (Kennung {1})."
+msgstr "Sesión iniciada como {0} (usuario {1})."
+
+#: Seiten/SicherheitSeite.razor:44
+#, maschinell
+msgid "Bisheriges Passwort"
+msgstr "Contraseña actual"
+
+#. {0} = AnmeldeOptionen.MinPasswortLaenge
+#: Seiten/SicherheitSeite.razor:47
+#, csharp-format, maschinell
+msgid "Neues Passwort (mind. {0} Zeichen)"
+msgstr "Nueva contraseña (mín. {0} caracteres)"
+
+#: Seiten/SicherheitSeite.razor:49
+#, maschinell
+msgid "Neues Passwort wiederholen"
+msgstr "Repetir la nueva contraseña"
+
+#: Seiten/SicherheitSeite.razor:51
+#, maschinell
+msgid "Passwort ändern"
+msgstr "Cambiar contraseña"
+
+#: Seiten/SicherheitSeite.razor:51
+#, maschinell
+msgid "Passwort festlegen"
+msgstr "Establecer contraseña"
+
+#: Seiten/SicherheitSeite.razor:57
+#, maschinell
+msgid "Zweiter Faktor (Authenticator-App)"
+msgstr "Segundo factor (app de autenticación)"
+
+#: Seiten/SicherheitSeite.razor:60
+#, maschinell
+msgid "Neue Wiederherstellungscodes – sicher aufbewahren, sie werden nur jetzt angezeigt. Die bisherigen gelten nicht mehr."
+msgstr "Nuevos códigos de recuperación: guárdelos en un lugar seguro, solo se muestran ahora. Los anteriores ya no son válidos."
+
+#. {0} = Bruecke.Produkt
+#: Seiten/SicherheitSeite.razor:65
+#, csharp-format, maschinell
+msgid "Eingerichtet. Bei der Anmeldung mit Passwort fragt {0} nach dem Code aus der App."
+msgstr "Configurado. Al iniciar sesión con contraseña, {0} solicita el código de la app."
+
+#: Seiten/SicherheitSeite.razor:67
+#, maschinell
+msgid "Neue Wiederherstellungscodes"
+msgstr "Nuevos códigos de recuperación"
+
+#: Seiten/SicherheitSeite.razor:71
+#, maschinell
+msgid "Zweiten Faktor abschalten"
+msgstr "Desactivar el segundo factor"
+
+#: Seiten/SicherheitSeite.razor:75
+#, maschinell
+msgid "Für diese Rolle ist der zweite Faktor Pflicht; abschalten geht deshalb nicht."
+msgstr "Para este rol el segundo factor es obligatorio, por lo que no se puede desactivar."
+
+#: Seiten/SicherheitSeite.razor:80
+#, maschinell
+msgid "QR-Code mit der Authenticator-App scannen, dann den angezeigten Code eingeben."
+msgstr "Escanee el código QR con la app de autenticación e introduzca el código que aparece."
+
+#: Seiten/SicherheitSeite.razor:83
+#, maschinell
+msgid "Schlüssel zum Abtippen:"
+msgstr "Clave para introducir a mano:"
+
+#: Seiten/SicherheitSeite.razor:89
+#: Seiten/SicherheitSeite.razor:96
+#, maschinell
+msgid "Einrichten"
+msgstr "Configurar"
+
+#: Seiten/SicherheitSeite.razor:94
+#, maschinell
+msgid "Noch nicht eingerichtet – für diese Rolle Pflicht."
+msgstr "Aún no configurado; obligatorio para este rol."
+
+#: Seiten/SicherheitSeite.razor:94
+#, maschinell
+msgid "Noch nicht eingerichtet."
+msgstr "Aún no configurado."
+
+#: Seiten/SicherheitSeite.razor:103
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "Passkeys"
+msgstr "Claves de acceso"
+
+#: Seiten/SicherheitSeite.razor:106
+#, maschinell
+msgid "Noch kein Passkey. Mit einem Passkey geht die Anmeldung ohne Passwort – per Fingerabdruck, Gesicht oder Geräte-PIN."
+msgstr "Todavía no hay ninguna clave de acceso. Con una clave de acceso se inicia sesión sin contraseña: con huella dactilar, rostro o PIN del dispositivo."
+
+#. {0} = p.Angelegt.ToLocalTime()
+#: Seiten/SicherheitSeite.razor:112
+#, csharp-format, maschinell
+msgid "angelegt {0:g}"
+msgstr "creada el {0:g}"
+
+#: Seiten/SicherheitSeite.razor:113
+#, maschinell
+msgid "Diesen Passkey entfernen? Mit ihm ist dann keine Anmeldung mehr möglich."
+msgstr "¿Eliminar esta clave de acceso? Después ya no se podrá iniciar sesión con ella."
+
+#: Seiten/SicherheitSeite.razor:114
+#, maschinell
+msgid "Entfernen"
+msgstr "Eliminar"
+
+#: Seiten/SicherheitSeite.razor:121
+#, maschinell
+msgid "Bezeichnung (z. B. „Laptop“, „Telefon“)"
+msgstr "Nombre (p. ej. «Portátil», «Teléfono»)"
+
+#: Seiten/SicherheitSeite.razor:124
+#, maschinell
+msgid "Passkey hinzufügen"
+msgstr "Añadir clave de acceso"
+
+#: Seiten/SicherheitSeite.razor:132
+#, maschinell
+msgid "Verknüpfte Identitätsdienste"
+msgstr "Servicios de identidad vinculados"
+
+#: Seiten/SicherheitSeite.razor:140
+#, maschinell
+msgid "Trennen"
+msgstr "Desvincular"
+
+#. {0} = Angebot.SamlName
+#. {0} = Angebot.OidcName
+#: Seiten/SicherheitSeite.razor:146
+#: Seiten/SicherheitSeite.razor:150
+#, csharp-format, maschinell
+msgid "Mit {0} verknüpfen"
+msgstr "Vincular con {0}"
+
+#: Seiten/SicherheitSeite.razor:182
+#, maschinell
+msgid "Der Identitätsdienst ist verknüpft."
+msgstr "El servicio de identidad está vinculado."
+
+#: Seiten/SicherheitSeite.razor:222
+#, maschinell
+msgid "Die beiden neuen Passwörter stimmen nicht überein."
+msgstr "Las dos contraseñas nuevas no coinciden."
+
+#: Seiten/SicherheitSeite.razor:233
+#, maschinell
+msgid "Das Passwort ist geändert."
+msgstr "La contraseña se ha cambiado."
+
+#: Seiten/SicherheitSeite.razor:259
+#, maschinell
+msgid "Der zweite Faktor ist eingerichtet."
+msgstr "El segundo factor está configurado."
+
+#: Seiten/SicherheitSeite.razor:278
+#, maschinell
+msgid "Der zweite Faktor ist abgeschaltet."
+msgstr "El segundo factor está desactivado."
+
+#. {0} = ergebnis.Failure?.Message
+#: Seiten/SicherheitSeite.razor:291
+#, csharp-format, maschinell
+msgid "Der Passkey ließ sich nicht anlegen: {0}"
+msgstr "No se ha podido crear la clave de acceso: {0}"
+
+#: Seiten/SicherheitSeite.razor:296
+#, maschinell
+msgid "Der Passkey ist angelegt."
+msgstr "La clave de acceso se ha creado."
+
+#: Seiten/SicherheitSeite.razor:304
+#, maschinell
+msgid "Der Passkey ist entfernt."
+msgstr "La clave de acceso se ha eliminado."
+
+#: Seiten/SicherheitSeite.razor:313
+#, maschinell
+msgid "Die Verknüpfung ist getrennt."
+msgstr "Se ha eliminado la vinculación."
+
+#: Seiten/ZugaengeSeite.razor:13
+#: Seiten/ZugaengeSeite.razor:16
+#, maschinell
+msgid "Zugänge"
+msgstr "Accesos"
+
+#: Seiten/ZugaengeSeite.razor:21
+#, maschinell
+msgid "Zugänge verwaltet nur die Verwaltung."
+msgstr "Solo la administración gestiona los accesos."
+
+#. {0} = Texte.Isoliert(linkName)
+#: Seiten/ZugaengeSeite.razor:28
+#, csharp-format, maschinell
+msgid "Zugangslink für {0} – gilt einmal und nur einige Tage. Bitte persönlich oder per Mail weitergeben; wer ihn öffnet, legt sein Passwort fest (und ggf. den zweiten Faktor)."
+msgstr "Enlace de acceso para {0}: válido una sola vez y solo durante unos días. Entréguelo en persona o por correo electrónico; quien lo abra establece su contraseña (y, si procede, el segundo factor)."
+
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "Person"
+msgstr "Persona"
+
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "Rollen"
+msgstr "Roles"
+
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "2. Faktor"
+msgstr "2.º factor"
+
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "SSO"
+msgstr "SSO"
+
+#: Seiten/ZugaengeSeite.razor:38
+#, maschinell
+msgid "Letzte Anmeldung"
+msgstr "Último inicio de sesión"
+
+#: Seiten/ZugaengeSeite.razor:45
+#: Seiten/ZugaengeSeite.razor:47
+#, maschinell
+msgid "ja"
+msgstr "sí"
+
+#: Seiten/ZugaengeSeite.razor:47
+#, maschinell
+msgid "fehlt (Pflicht)"
+msgstr "falta (obligatorio)"
+
+#: Seiten/ZugaengeSeite.razor:49
+#, maschinell
+msgid "gesperrt"
+msgstr "bloqueado"
+
+#: Seiten/ZugaengeSeite.razor:54
+#, maschinell
+msgid "Zugangslink"
+msgstr "Enlace de acceso"
+
+#: Seiten/ZugaengeSeite.razor:59
+#, maschinell
+msgid "Telefon verloren: beim nächsten Anmelden neu einrichten"
+msgstr "Teléfono perdido: volver a configurar en el próximo inicio de sesión"
+
+#: Seiten/ZugaengeSeite.razor:59
+#, maschinell
+msgid "2. Faktor zurücksetzen"
+msgstr "Restablecer 2.º factor"
+
+#: Seiten/ZugaengeSeite.razor:61
+#, maschinell
+msgid "Diesen Zugang sperren? Laufende Sitzungen enden binnen einer Minute."
+msgstr "¿Bloquear este acceso? Las sesiones activas terminarán en un minuto."
+
+#: Seiten/ZugaengeSeite.razor:61
+#, maschinell
+msgid "Diesen Zugang wieder entsperren?"
+msgstr "¿Desbloquear de nuevo este acceso?"
+
+#: Seiten/ZugaengeSeite.razor:62
+#, maschinell
+msgid "Sperren"
+msgstr "Bloquear"
+
+#: Seiten/ZugaengeSeite.razor:62
+#, maschinell
+msgid "Entsperren"
+msgstr "Desbloquear"
+
+#: Seiten/ZugaengeSeite.razor:68
+#, maschinell
+msgid "Ersten Zugang auf einem neuen Server ohne Oberfläche erzeugen (als Dienstbenutzer mit der Umgebung des Dienstes):"
+msgstr "Crear el primer acceso en un servidor nuevo sin la interfaz (como usuario del servicio con el entorno del servicio):"
+
+#. {0} = Texte.Isoliert(k.Name)
+#: Seiten/ZugaengeSeite.razor:115
+#, csharp-format, maschinell
+msgid "Zweiter Faktor von {0} zurückgesetzt – beim nächsten Anmelden neu einrichten."
+msgstr "Segundo factor de {0} restablecido: debe configurarse de nuevo en el próximo inicio de sesión."
+
+#. {0} = Texte.Isoliert(k.Name)
+#: Seiten/ZugaengeSeite.razor:127
+#, csharp-format, maschinell
+msgid "Zugang von {0} gesperrt (offene Sitzungen enden)."
+msgstr "Acceso de {0} bloqueado (las sesiones abiertas terminan)."
+
+#. {0} = Texte.Isoliert(k.Name)
+#: Seiten/ZugaengeSeite.razor:127
+#, csharp-format, maschinell
+msgid "Zugang von {0} entsperrt."
+msgstr "Acceso de {0} desbloqueado."
+
+#: Seiten/ZugangSeite.razor:15
+#, maschinell
+msgid "Zugang"
+msgstr "Acceso"
+
+#: Seiten/ZugangSeite.razor:18
+#, maschinell
+msgid "Zugang einrichten"
+msgstr "Configurar el acceso"
+
+#: Seiten/ZugangSeite.razor:27
+#, maschinell
+msgid "Dieser Link ist ungültig. Bitte die Verwaltung um einen neuen Zugangslink bitten."
+msgstr "Este enlace no es válido. Pida a la administración un nuevo enlace de acceso."
+
+#: Seiten/ZugangSeite.razor:27
+#, maschinell
+msgid "Zur Anmeldung"
+msgstr "Ir al inicio de sesión"
+
+#. {0} = Texte.Isoliert(name)
+#. {1} = Texte.Isoliert(kennung)
+#. {2} = AnmeldeOptionen.MinPasswortLaenge
+#: Seiten/ZugangSeite.razor:31
+#, csharp-format, maschinell
+msgid "Zugang für {0} (Kennung {1}). Jetzt ein Passwort festlegen (mindestens {2} Zeichen; ein langer Satz ist gut). Der Link gilt nur einmal."
+msgstr "Acceso para {0} (usuario {1}). Establezca ahora una contraseña (al menos {2} caracteres; una frase larga es buena opción). El enlace solo sirve una vez."
+
+#: Seiten/ZugangSeite.razor:37
+#, maschinell
+msgid "Neues Passwort"
+msgstr "Nueva contraseña"
+
+#: Seiten/ZugangSeite.razor:39
+#, maschinell
+msgid "Passwort wiederholen"
+msgstr "Repetir contraseña"
+
+#: Seiten/ZugangSeite.razor:41
+#, maschinell
+msgid "Passwort setzen und anmelden"
+msgstr "Establecer contraseña e iniciar sesión"
+
+#: Seiten/ZugangSeite.razor:86
+#, maschinell
+msgid "Die beiden Passwörter stimmen nicht überein."
+msgstr "Las dos contraseñas no coinciden."
+
+#: Seiten/ZugangSeite.razor:94
+#, maschinell
+msgid "Der Link ist abgelaufen oder wurde schon verwendet. Bitte die Verwaltung um einen neuen Zugangslink bitten."
+msgstr "El enlace ha caducado o ya se ha utilizado. Pida a la administración un nuevo enlace de acceso."
+
+#: Zugang/Passkeytexte.cs:13
+#, maschinell
+msgid "Dieser Browser unterstützt keine Passkeys. Bitte einen aktuellen Browser verwenden oder ein anderes Verfahren wählen."
+msgstr "Este navegador no admite claves de acceso. Utilice un navegador actualizado o elija otro método."
+
+#: Zugang/Passkeytexte.cs:14
+#, maschinell
+msgid "Bitte am Gerät bestätigen …"
+msgstr "Confirme en el dispositivo …"
+
+#: Zugang/Passkeytexte.cs:15
+#, maschinell
+msgid "Abgebrochen oder kein passender Passkey auf diesem Gerät."
+msgstr "Cancelado o no hay ninguna clave de acceso adecuada en este dispositivo."
+
+#: Zugang/Passkeytexte.cs:16
+#, csharp-format, maschinell
+msgid "Passkey nicht möglich: {0}"
+msgstr "Clave de acceso no disponible: {0}"
+
+#: Zugang/Registrierung.cs:42
+#, maschinell
+msgid "Der Identitätsdienst ist gerade nicht erreichbar. Bitte später erneut versuchen."
+msgstr "El servicio de identidad no está disponible en este momento. Vuelva a intentarlo más tarde."
+
+#: Zugang/Registrierung.cs:43
+#, maschinell
+msgid "Die Antwort des Identitätsdienstes konnte nicht verarbeitet werden. Bitte erneut versuchen; besteht das Problem weiter, die Verwaltung informieren."
+msgstr "No se ha podido procesar la respuesta del servicio de identidad. Vuelva a intentarlo; si el problema persiste, informe a la administración."
+
+#: Zugang/Registrierung.cs:44
+#, maschinell
+msgid "Die Anmeldung über den Identitätsdienst ist fehlgeschlagen oder wurde abgebrochen."
+msgstr "El inicio de sesión mediante el servicio de identidad ha fallado o se ha cancelado."
+
+#: Zugang/Registrierung.cs:45
+#, maschinell
+msgid "Der Identitätsdienst hat keine dauerhafte Kennung übermittelt. Bitte beim Betreiber des Identitätsdienstes melden."
+msgstr "El servicio de identidad no ha transmitido un identificador permanente. Comuníquelo al operador del servicio de identidad."
+
+#: Zugang/Registrierung.cs:46
+#, maschinell
+msgid "Mit diesem Konto ist die Anmeldung hier nicht vorgesehen."
+msgstr "No está previsto iniciar sesión aquí con esta cuenta."
+
+#: Zugang/Registrierung.cs:47
+#, maschinell
+msgid "Mit diesem Konto ist noch kein Zugang verknüpft. Bitte einmal mit Zugangslink, Passwort oder Passkey anmelden und unter „Anmeldung und Sicherheit“ verknüpfen – oder die Verwaltung um einen Zugangslink bitten."
+msgstr "Todavía no hay ningún acceso vinculado a esta cuenta. Inicie sesión una vez con un enlace de acceso, contraseña o clave de acceso y vincúlela en «Inicio de sesión y seguridad», o pida a la administración un enlace de acceso."
+
+#: Zugang/Registrierung.cs:48
+#, maschinell
+msgid "Dieser Zugang ist gesperrt oder nach zu vielen Fehlversuchen vorübergehend gesperrt."
+msgstr "Este acceso está bloqueado o bloqueado temporalmente tras demasiados intentos fallidos."
+
+#: Zugang/Registrierung.cs:49
+#, maschinell
+msgid "Dieses Anmeldeverfahren ist hier nicht freigeschaltet."
+msgstr "Este método de inicio de sesión no está habilitado aquí."
+
+#: Zugang/Registrierung.cs:50
+#, maschinell
+msgid "Die Verknüpfung war nicht möglich – vermutlich ist dieses Konto des Identitätsdienstes schon mit einem anderen Zugang verknüpft."
+msgstr "No ha sido posible la vinculación: probablemente esta cuenta del servicio de identidad ya está vinculada a otro acceso."
+
+#. {0} = length
+#: Zugang/Registrierung.cs:352
+#, csharp-format, maschinell
+msgid "Das Passwort braucht mindestens {0} Zeichen."
+msgstr "La contraseña necesita al menos {0} caracteres."
+
+#: Zugang/Registrierung.cs:354
+#, maschinell
+msgid "Das bisherige Passwort stimmt nicht."
+msgstr "La contraseña actual no es correcta."
+
+#: Zugang/Registrierung.cs:356
+#, maschinell
+msgid "Der Link ist abgelaufen oder wurde schon verwendet."
+msgstr "El enlace ha caducado o ya se ha utilizado."
+
+#. {0} = userName
+#: Zugang/Registrierung.cs:358
+#, csharp-format, maschinell
+msgid "Die Kennung „{0}“ ist schon vergeben."
+msgstr "El usuario «{0}» ya existe."
+
+#. {0} = userName ?? ""
+#: Zugang/Registrierung.cs:360
+#, csharp-format, maschinell
+msgid "Die Kennung „{0}“ enthält unzulässige Zeichen."
+msgstr "El usuario «{0}» contiene caracteres no permitidos."
+
+#: Zugang/Registrierung.cs:362
+#, maschinell
+msgid "Es gibt schon ein Passwort."
+msgstr "Ya existe una contraseña."
+
+#: Zugang/Registrierung.cs:364
+#, maschinell
+msgid "Dieses Konto des Identitätsdienstes ist schon verknüpft."
+msgstr "Esta cuenta del servicio de identidad ya está vinculada."
+
+#: Zugang/Registrierung.cs:366
+#, maschinell
+msgid "Das hat nicht geklappt."
+msgstr "No ha funcionado."
+
+#: Zugang/Zugaenge.cs:68
+#: Zugang/Zugaenge.cs:78
+#, maschinell
+msgid "Der Link ist ungültig."
+msgstr "El enlace no es válido."

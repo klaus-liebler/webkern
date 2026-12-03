@@ -35,7 +35,7 @@
 .anm-qr-zeile { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
 .anm-qr { background: #FFFFFF; padding: 6px; border: 1px solid var(--anm-linie, #D3DEE2); border-radius: 6px; }
 .anm-tabelle { width: 100%; border-collapse: collapse; background: var(--anm-flaeche, #FFFFFF); }
-.anm-tabelle th, .anm-tabelle td { text-align: left; padding: 8px; border-bottom: 1px solid var(--anm-linie, #D3DEE2); vertical-align: top; }
+.anm-tabelle th, .anm-tabelle td { text-align: start; padding: 8px; border-bottom: 1px solid var(--anm-linie, #D3DEE2); vertical-align: top; }
 .anm-aktionen { display: flex; flex-wrap: wrap; gap: 6px; }
 .anm-aktionen form { display: inline; }
 @media (max-width: 600px) {
@@ -44,3 +44,6 @@
     .anm-tabelle tr { display: block; border-bottom: 2px solid var(--anm-linie, #D3DEE2); }
     .anm-tabelle td { display: block; border: 0; padding: 4px 8px; }
 }
+
+/* Sprachwahl auf den Anmeldeseiten */
+.anm-sprachwahl { margin-block: 0 12px; }

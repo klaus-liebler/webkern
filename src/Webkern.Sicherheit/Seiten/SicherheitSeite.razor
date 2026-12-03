@@ -12,11 +12,11 @@
 @* Eigene Anmeldung verwalten: Passwort, zweiter Faktor (TOTP), Passkeys, verknüpfte Identitätsdienste. Statisch gerendert (Formulare),
    Passkeys über anmeldung.js. Jede Änderung erneuert den Sicherheitsstempel – andere Sitzungen enden, diese bleibt. *@
 
-<PageTitle>Anmeldung und Sicherheit · @Bruecke.Produkt</PageTitle>
+<PageTitle>@T["Anmeldung und Sicherheit"] · @Bruecke.Produkt</PageTitle>
 
 <div class="anm-seite">
-    <AnmeldeKopfzeile Titel="Anmeldung und Sicherheit" />
-    <p><a href="./">← zurück</a></p>
+    <AnmeldeKopfzeile Titel="@T["Anmeldung und Sicherheit"]" />
+    <p><a href="./"><span class="wk-richtung" aria-hidden="true">←</span> @T["zurück"]</a></p>
 
     @if (meldung is not null)
     {
@@ -29,99 +29,99 @@
 
     @if (konto is not null && fach is not null)
     {
-        <p class="anm-leise">Angemeldet als <b>@fach.Name</b> (Kennung <span class="anm-mono">@fach.Kennung</span>).</p>
+        <p class="anm-leise">@T["Angemeldet als {0} (Kennung {1}).", Texte.Isoliert(fach.Name), Texte.Isoliert(fach.Kennung)]</p>
 
         <div class="anm-kacheln">
             @if (Angebot.Hat(Anmeldeverfahren.Passwort))
             {
                 <section class="anm-kachel">
-                    <h2>Passwort</h2>
+                    <h2>@T["Passwort"]</h2>
                     <form method="post" @formname="passwort" @onsubmit="PasswortAsync" class="anm-felder">
                         <AntiforgeryToken />
                         <input type="text" name="benutzername" autocomplete="username" value="@fach.Kennung" hidden readonly />
                         @if (hatPasswort)
                         {
-                            <label class="anm-feld">Bisheriges Passwort
+                            <label class="anm-feld">@T["Bisheriges Passwort"]
                                 <input name="Alt" type="password" class="anm-eingabe" autocomplete="current-password" required /></label>
                         }
-                        <label class="anm-feld">Neues Passwort (mind. @AnmeldeOptionen.MinPasswortLaenge Zeichen)
+                        <label class="anm-feld">@T["Neues Passwort (mind. {0} Zeichen)", AnmeldeOptionen.MinPasswortLaenge]
                             <input name="Neu" type="password" class="anm-eingabe" autocomplete="new-password" required minlength="@AnmeldeOptionen.MinPasswortLaenge" /></label>
-                        <label class="anm-feld">Neues Passwort wiederholen
+                        <label class="anm-feld">@T["Neues Passwort wiederholen"]
                             <input name="Neu2" type="password" class="anm-eingabe" autocomplete="new-password" required /></label>
-                        <div><button type="submit" class="anm-knopf">@(hatPasswort ? "Passwort ändern" : "Passwort festlegen")</button></div>
+                        <div><button type="submit" class="anm-knopf">@(hatPasswort ? T["Passwort ändern"] : T["Passwort festlegen"])</button></div>
                     </form>
                 </section>
             }
 
             <section class="anm-kachel">
-                <h2>Zweiter Faktor (Authenticator-App)</h2>
+                <h2>@T["Zweiter Faktor (Authenticator-App)"]</h2>
                 @if (codes is not null)
                 {
-                    <p>Neue <b>Wiederherstellungscodes</b> – sicher aufbewahren, sie werden nur jetzt angezeigt. Die bisherigen gelten nicht mehr.</p>
-                    <ul class="anm-codes">@foreach (var c in codes) { <li>@c</li> }</ul>
+                    <p>@T["Neue Wiederherstellungscodes – sicher aufbewahren, sie werden nur jetzt angezeigt. Die bisherigen gelten nicht mehr."]</p>
+                    <ul class="anm-codes" dir="ltr">@foreach (var c in codes) { <li>@c</li> }</ul>
                 }
                 @if (konto.TwoFactorEnabled)
                 {
-                    <p>Eingerichtet. Bei der Anmeldung mit Passwort fragt @Bruecke.Produkt nach dem Code aus der App.</p>
+                    <p>@T["Eingerichtet. Bei der Anmeldung mit Passwort fragt {0} nach dem Code aus der App.", Bruecke.Produkt]</p>
                     <form method="post" @formname="codes" @onsubmit="CodesAsync"><AntiforgeryToken />
-                        <button type="submit" class="anm-knopf">Neue Wiederherstellungscodes</button></form>
+                        <button type="submit" class="anm-knopf">@T["Neue Wiederherstellungscodes"]</button></form>
                     @if (!fach.ZweiterFaktorPflicht)
                     {
                         <form method="post" @formname="abschalten" @onsubmit="AbschaltenAsync"><AntiforgeryToken />
-                            <button type="submit" class="anm-knopf anm-gefahr">Zweiten Faktor abschalten</button></form>
+                            <button type="submit" class="anm-knopf anm-gefahr">@T["Zweiten Faktor abschalten"]</button></form>
                     }
                     else
                     {
-                        <p class="anm-klein anm-leise">Für diese Rolle ist der zweite Faktor Pflicht; abschalten geht deshalb nicht.</p>
+                        <p class="anm-klein anm-leise">@T["Für diese Rolle ist der zweite Faktor Pflicht; abschalten geht deshalb nicht."]</p>
                     }
                 }
                 else if (einrichtung is not null)
                 {
-                    <p>QR-Code mit der Authenticator-App scannen, dann den angezeigten Code eingeben.</p>
+                    <p>@T["QR-Code mit der Authenticator-App scannen, dann den angezeigten Code eingeben."]</p>
                     <div class="anm-qr-zeile">
-                        <img class="anm-qr" src="@QrCode.SvgDatenUri(einrichtung.OtpauthUri)" alt="QR-Code für die Authenticator-App" width="200" height="200" />
-                        <div class="anm-klein"><p>Schlüssel zum Abtippen:</p><p class="anm-mono">@einrichtung.Schluessel</p></div>
+                        <img class="anm-qr" src="@QrCode.SvgDatenUri(einrichtung.OtpauthUri)" alt="@T["QR-Code für die Authenticator-App"]" width="200" height="200" />
+                        <div class="anm-klein"><p>@T["Schlüssel zum Abtippen:"]</p><p class="anm-mono" dir="ltr">@einrichtung.Schluessel</p></div>
                     </div>
                     <form method="post" @formname="einrichten" @onsubmit="EinrichtenAsync" class="anm-felder">
                         <AntiforgeryToken />
-                        <label class="anm-feld">Code aus der App
+                        <label class="anm-feld">@T["Code aus der App"]
                             <input name="Code" class="anm-eingabe" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,8}" maxlength="8" required /></label>
-                        <div><button type="submit" class="anm-knopf anm-haupt">Einrichten</button></div>
+                        <div><button type="submit" class="anm-knopf anm-haupt">@T["Einrichten"]</button></div>
                     </form>
                 }
                 else
                 {
-                    <p>Noch nicht eingerichtet@(fach.ZweiterFaktorPflicht ? " – für diese Rolle Pflicht" : "").</p>
+                    <p>@(fach.ZweiterFaktorPflicht ? T["Noch nicht eingerichtet – für diese Rolle Pflicht."] : T["Noch nicht eingerichtet."])</p>
                     <form method="post" @formname="vorbereiten" @onsubmit="VorbereitenAsync"><AntiforgeryToken />
-                        <button type="submit" class="anm-knopf anm-haupt">Einrichten</button></form>
+                        <button type="submit" class="anm-knopf anm-haupt">@T["Einrichten"]</button></form>
                 }
             </section>
 
             @if (Angebot.Hat(Anmeldeverfahren.Passkey))
             {
                 <section class="anm-kachel">
-                    <h2>Passkeys</h2>
+                    <h2>@T["Passkeys"]</h2>
                     @if (passkeys.Count == 0)
                     {
-                        <p class="anm-leise">Noch kein Passkey. Mit einem Passkey geht die Anmeldung ohne Passwort – per Fingerabdruck, Gesicht oder Geräte-PIN.</p>
+                        <p class="anm-leise">@T["Noch kein Passkey. Mit einem Passkey geht die Anmeldung ohne Passwort – per Fingerabdruck, Gesicht oder Geräte-PIN."]</p>
                     }
                     <div class="anm-liste">
                         @foreach (var p in passkeys)
                         {
                             <div>
-                                <span class="anm-wachsen"><b>@p.Name</b><br /><span class="anm-klein anm-leise">angelegt @p.Angelegt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span></span>
-                                <form method="post" @formname="@("passkey-" + p.Id)" data-rueckfrage="Diesen Passkey entfernen? Mit ihm ist dann keine Anmeldung mehr möglich." @onsubmit="() => PasskeyEntfernenAsync(p.Id)"><AntiforgeryToken />
-                                    <button type="submit" class="anm-knopf anm-gefahr">Entfernen</button></form>
+                                <span class="anm-wachsen"><b><bdi>@p.Name</bdi></b><br /><span class="anm-klein anm-leise">@T["angelegt {0:g}", p.Angelegt.ToLocalTime()]</span></span>
+                                <form method="post" @formname="@("passkey-" + p.Id)" data-rueckfrage="@T["Diesen Passkey entfernen? Mit ihm ist dann keine Anmeldung mehr möglich."]" @onsubmit="() => PasskeyEntfernenAsync(p.Id)"><AntiforgeryToken />
+                                    <button type="submit" class="anm-knopf anm-gefahr">@T["Entfernen"]</button></form>
                             </div>
                         }
                     </div>
-                    <form method="post" @formname="passkey" @onsubmit="PasskeyAsync" class="anm-felder">
+                    <form method="post" @formname="passkey" @onsubmit="PasskeyAsync" class="anm-felder" @attributes="Passkeytexte.Attribute(T)">
                         <AntiforgeryToken />
                         <input type="hidden" name="Anmeldedaten" />
-                        <label class="anm-feld">Bezeichnung (z. B. „Laptop“, „Telefon“)
+                        <label class="anm-feld">@T["Bezeichnung (z. B. „Laptop“, „Telefon“)"]
                             <input name="Bezeichnung" class="anm-eingabe" maxlength="60" /></label>
                         <p class="anm-klein anm-leise" data-passkey-status role="status"></p>
-                        <div><button type="button" class="anm-knopf anm-haupt" data-passkey="hinzufuegen" data-optionen="konto/sicherheit/passkey/optionen">Passkey hinzufügen</button></div>
+                        <div><button type="button" class="anm-knopf anm-haupt" data-passkey="hinzufuegen" data-optionen="konto/sicherheit/passkey/optionen">@T["Passkey hinzufügen"]</button></div>
                     </form>
                 </section>
             }
@@ -129,25 +129,25 @@
             @if (Angebot.Hat(Anmeldeverfahren.Saml) || Angebot.Hat(Anmeldeverfahren.Oidc) || verknuepfungen.Count > 0)
             {
                 <section class="anm-kachel">
-                    <h2>Verknüpfte Identitätsdienste</h2>
+                    <h2>@T["Verknüpfte Identitätsdienste"]</h2>
                     <div class="anm-liste">
                         @foreach (var v in verknuepfungen)
                         {
                             <div>
                                 <span class="anm-wachsen"><b>@(v.LoginProvider == ExterneIdentitaet.Saml ? Angebot.SamlName : Angebot.OidcName)</b><br />
-                                    <span class="anm-klein anm-leise">@v.ProviderDisplayName</span></span>
+                                    <span class="anm-klein anm-leise"><bdi>@v.ProviderDisplayName</bdi></span></span>
                                 <form method="post" @formname="@("trennen-" + v.LoginProvider + v.ProviderKey.GetHashCode())" @onsubmit="() => TrennenAsync(v.LoginProvider, v.ProviderKey)">
-                                    <AntiforgeryToken /><button type="submit" class="anm-knopf anm-gefahr">Trennen</button></form>
+                                    <AntiforgeryToken /><button type="submit" class="anm-knopf anm-gefahr">@T["Trennen"]</button></form>
                             </div>
                         }
                     </div>
                     @if (Angebot.Hat(Anmeldeverfahren.Saml) && verknuepfungen.All(v => v.LoginProvider != ExterneIdentitaet.Saml))
                     {
-                        <p><a class="anm-knopf" href="anmelden/extern/saml?zweck=verknuepfen">Mit @Angebot.SamlName verknüpfen</a></p>
+                        <p><a class="anm-knopf" href="anmelden/extern/saml?zweck=verknuepfen">@T["Mit {0} verknüpfen", Angebot.SamlName]</a></p>
                     }
                     @if (Angebot.Hat(Anmeldeverfahren.Oidc) && verknuepfungen.All(v => v.LoginProvider != ExterneIdentitaet.Oidc))
                     {
-                        <p><a class="anm-knopf" href="anmelden/extern/oidc?zweck=verknuepfen">Mit @Angebot.OidcName verknüpfen</a></p>
+                        <p><a class="anm-knopf" href="anmelden/extern/oidc?zweck=verknuepfen">@T["Mit {0} verknüpfen", Angebot.OidcName]</a></p>
                     }
                 </section>
             }
@@ -179,7 +179,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        meldung = Ok == "verknuepft" ? "Der Identitätsdienst ist verknüpft." : null;
+        meldung = Ok == "verknuepft" ? T["Der Identitätsdienst ist verknüpft."] : null;
         fehler = Anmeldefehler.Text(FehlerCode);
         await LadenAsync();
     }
@@ -219,7 +219,7 @@
 
         if (Neu != Neu2)
         {
-            fehler = "Die beiden neuen Passwörter stimmen nicht überein.";
+            fehler = T["Die beiden neuen Passwörter stimmen nicht überein."];
             return;
         }
 
@@ -230,7 +230,7 @@
             return;
         }
 
-        await FertigAsync("Das Passwort ist geändert.");
+        await FertigAsync(T["Das Passwort ist geändert."]);
     }
 
     private async Task VorbereitenAsync()
@@ -252,11 +252,11 @@
         codes = await Zugaenge.ZweitenFaktorAktivierenAsync(konto, Code);
         if (codes is null)
         {
-            fehler = "Der Code stimmt nicht. Bitte die Uhrzeit des Telefons prüfen und den aktuellen Code eingeben.";
+            fehler = T["Der Code stimmt nicht. Bitte die Uhrzeit des Telefons prüfen und den aktuellen Code eingeben."];
             return;
         }
 
-        await FertigAsync("Der zweite Faktor ist eingerichtet.");
+        await FertigAsync(T["Der zweite Faktor ist eingerichtet."]);
     }
 
     private async Task CodesAsync()
@@ -275,7 +275,7 @@
         }
 
         await Zugaenge.ZweitenFaktorZuruecksetzenAsync(konto, "zweiter Faktor selbst abgeschaltet");
-        await FertigAsync("Der zweite Faktor ist abgeschaltet.");
+        await FertigAsync(T["Der zweite Faktor ist abgeschaltet."]);
     }
 
     private async Task PasskeyAsync()
@@ -288,12 +288,12 @@
         var ergebnis = await Anmeldung.PerformPasskeyAttestationAsync(Anmeldedaten);
         if (!ergebnis.Succeeded)
         {
-            fehler = "Der Passkey ließ sich nicht anlegen: " + ergebnis.Failure?.Message;
+            fehler = T["Der Passkey ließ sich nicht anlegen: {0}", ergebnis.Failure?.Message];
             return;
         }
 
         await Zugaenge.PasskeyHinzufuegenAsync(konto, ergebnis.Passkey, Bezeichnung);
-        await FertigAsync("Der Passkey ist angelegt.");
+        await FertigAsync(T["Der Passkey ist angelegt."]);
     }
 
     private async Task PasskeyEntfernenAsync(string id)
@@ -301,7 +301,7 @@
         if (konto is not null)
         {
             await Zugaenge.PasskeyEntfernenAsync(konto, id);
-            await FertigAsync("Der Passkey ist entfernt.");
+            await FertigAsync(T["Der Passkey ist entfernt."]);
         }
     }
 
@@ -310,7 +310,7 @@
         if (konto is not null)
         {
             await Zugaenge.TrennenAsync(konto, anbieter, schluessel);
-            await FertigAsync("Die Verknüpfung ist getrennt.");
+            await FertigAsync(T["Die Verknüpfung ist getrennt."]);
         }
     }
 }

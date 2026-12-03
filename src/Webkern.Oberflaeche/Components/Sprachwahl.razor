@@ -4,7 +4,8 @@
     Ohne JavaScript erscheint ein Knopf, mit webkern.js schickt die Auswahl das Formular selbst ab.
 *@
 @using Microsoft.Extensions.Options
-@inject IOptions<SprachOptionen> Optionen
+@using Microsoft.Extensions.DependencyInjection
+@inject IServiceProvider Dienste
 @inject NavigationManager Nav
 
 @if (sprachen.Count > 1)
@@ -48,7 +49,8 @@
 
     protected override void OnInitialized()
     {
-        sprachen = Optionen.Value.AngeboteneSprachen();
+        // Nur mit AddWebkernSprachen (sonst gibt es den Endpunkt nicht): ohne Mehrsprachigkeit erscheint nichts.
+        sprachen = Dienste.GetService<SprachenAktiv>() is null ? [] : Dienste.GetRequiredService<IOptions<SprachOptionen>>().Value.AngeboteneSprachen();
         aktuell = Texte.Sprache;
     }
 }

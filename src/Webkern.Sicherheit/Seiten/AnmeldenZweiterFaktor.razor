@@ -15,10 +15,10 @@
 @* Zweite Stufe der Anmeldung: Code aus der Authenticator-App (oder Wiederherstellungscode). Wer den Pflicht-Faktor noch nicht hat, richtet
    ihn hier ein – mit QR-Code, ohne Inline-JavaScript. Grundlage ist das kurzlebige Zwischen-Cookie von Identity (5 Minuten). *@
 
-<PageTitle>Zweiter Faktor · @Bruecke.Produkt</PageTitle>
+<PageTitle>@T["Zweiter Faktor"] · @Bruecke.Produkt</PageTitle>
 
 <div class="anm-seite anm-schmal">
-    <AnmeldeKopfzeile Titel="@(codes is not null ? "Wiederherstellungscodes" : einrichten ? "Zweiten Faktor einrichten" : "Zweiter Faktor")" />
+    <AnmeldeKopfzeile Titel="@(codes is not null ? T["Wiederherstellungscodes"] : einrichten ? T["Zweiten Faktor einrichten"] : T["Zweiter Faktor"])" />
 
     @if (fehler is not null)
     {
@@ -27,58 +27,56 @@
 
     @if (codes is not null)
     {
-        <div class="anm-hinweis anm-gut">Der zweite Faktor ist eingerichtet, die Anmeldung ist erfolgt.</div>
-        <p>Diese <b>Wiederherstellungscodes</b> sicher aufbewahren (ausdrucken oder im Passwortsafe). Jeder Code gilt einmal, falls das Telefon
-            verloren geht; angezeigt werden sie nur jetzt.</p>
-        <ul class="anm-codes">
+        <div class="anm-hinweis anm-gut">@T["Der zweite Faktor ist eingerichtet, die Anmeldung ist erfolgt."]</div>
+        <p>@T["Diese Wiederherstellungscodes sicher aufbewahren (ausdrucken oder im Passwortsafe). Jeder Code gilt einmal, falls das Telefon verloren geht; angezeigt werden sie nur jetzt."]</p>
+        <ul class="anm-codes" dir="ltr">
             @foreach (var c in codes)
             {
                 <li>@c</li>
             }
         </ul>
-        <div><a class="anm-knopf anm-haupt" href="@ziel">Weiter</a></div>
+        <div><a class="anm-knopf anm-haupt" href="@ziel">@T["Weiter"]</a></div>
     }
     else if (konto is null)
     {
-        <p>Die Anmeldung ist abgelaufen (nach fünf Minuten). Bitte <a href="anmelden">erneut anmelden</a>.</p>
+        <p>@T["Die Anmeldung ist abgelaufen (nach fünf Minuten)."] <a href="anmelden">@T["Erneut anmelden"]</a></p>
     }
     else if (einrichten && einrichtung is not null)
     {
-        <p>Für diese Rolle ist ein zweiter Faktor Pflicht: den QR-Code mit einer Authenticator-App scannen (z. B. Microsoft Authenticator, FreeOTP,
-            Aegis, 2FAS oder ein Passwortmanager) und den angezeigten sechsstelligen Code eingeben.</p>
+        <p>@T["Für diese Rolle ist ein zweiter Faktor Pflicht: den QR-Code mit einer Authenticator-App scannen (z. B. Microsoft Authenticator, FreeOTP, Aegis, 2FAS oder ein Passwortmanager) und den angezeigten sechsstelligen Code eingeben."]</p>
         <div class="anm-qr-zeile">
-            <img class="anm-qr" src="@qr" alt="QR-Code für die Authenticator-App" width="200" height="200" />
+            <img class="anm-qr" src="@qr" alt="@T["QR-Code für die Authenticator-App"]" width="200" height="200" />
             <div class="anm-klein">
-                <p>QR-Code lässt sich nicht scannen? Schlüssel von Hand eingeben:</p>
-                <p class="anm-mono">@einrichtung.Schluessel</p>
-                <p class="anm-leise">Art: zeitbasiert (TOTP), 6 Stellen, 30 Sekunden.</p>
+                <p>@T["QR-Code lässt sich nicht scannen? Schlüssel von Hand eingeben:"]</p>
+                <p class="anm-mono" dir="ltr">@einrichtung.Schluessel</p>
+                <p class="anm-leise">@T["Art: zeitbasiert (TOTP), 6 Stellen, 30 Sekunden."]</p>
             </div>
         </div>
         <form method="post" @formname="einrichten" @onsubmit="EinrichtenAsync" class="anm-felder">
             <AntiforgeryToken />
-            <label class="anm-feld">Code aus der App
+            <label class="anm-feld">@T["Code aus der App"]
                 <input name="ECode" class="anm-eingabe" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,8}" maxlength="8" required /></label>
-            <div><button type="submit" class="anm-knopf anm-haupt">Einrichten und anmelden</button></div>
+            <div><button type="submit" class="anm-knopf anm-haupt">@T["Einrichten und anmelden"]</button></div>
         </form>
     }
     else
     {
-        <p>Bitte den sechsstelligen Code aus der Authenticator-App eingeben.</p>
+        <p>@T["Bitte den sechsstelligen Code aus der Authenticator-App eingeben."]</p>
         <form method="post" @formname="code" @onsubmit="CodeAsync" class="anm-felder">
             <AntiforgeryToken />
-            <label class="anm-feld">Code
+            <label class="anm-feld">@T["Code"]
                 <input name="Code" class="anm-eingabe" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,8}" maxlength="8" required autofocus /></label>
-            <div><button type="submit" class="anm-knopf anm-haupt">Anmelden</button></div>
+            <div><button type="submit" class="anm-knopf anm-haupt">@T["Anmelden"]</button></div>
         </form>
         <details>
-            <summary class="anm-klein">Telefon verloren? Mit Wiederherstellungscode anmelden</summary>
+            <summary class="anm-klein">@T["Telefon verloren? Mit Wiederherstellungscode anmelden"]</summary>
             <form method="post" @formname="wiederherstellung" @onsubmit="WiederherstellungAsync" class="anm-felder">
                 <AntiforgeryToken />
-                <label class="anm-feld">Wiederherstellungscode
-                    <input name="Wiederherstellungscode" class="anm-eingabe" autocomplete="off" required /></label>
-                <div><button type="submit" class="anm-knopf">Mit Wiederherstellungscode anmelden</button></div>
+                <label class="anm-feld">@T["Wiederherstellungscode"]
+                    <input name="Wiederherstellungscode" class="anm-eingabe" autocomplete="off" required dir="ltr" /></label>
+                <div><button type="submit" class="anm-knopf">@T["Mit Wiederherstellungscode anmelden"]</button></div>
             </form>
-            <p class="anm-klein anm-leise">Keine Codes mehr? Die Verwaltung kann den zweiten Faktor zurücksetzen.</p>
+            <p class="anm-klein anm-leise">@T["Keine Codes mehr? Die Verwaltung kann den zweiten Faktor zurücksetzen."]</p>
         </details>
     }
 </div>
@@ -168,7 +166,7 @@
 
         Log.LogWarning("Zweiter Faktor fehlgeschlagen ({Ergebnis})", ergebnis.IsLockedOut ? "gesperrt" : "falsch");
         await Bruecke.ProtokollierenAsync(ergebnis.IsLockedOut ? "Anmeldung.Sperre" : "Anmeldung.Fehlversuch", konto?.Id, "zweiter Faktor: Code falsch");
-        fehler = ergebnis.IsLockedOut ? "Zu viele Fehlversuche – die Anmeldung ist vorübergehend gesperrt." : "Der Code stimmt nicht. Bitte erneut versuchen.";
+        fehler = ergebnis.IsLockedOut ? T["Zu viele Fehlversuche – die Anmeldung ist vorübergehend gesperrt."] : T["Der Code stimmt nicht. Bitte erneut versuchen."];
     }
 
     private async Task EinrichtenAsync()
@@ -181,7 +179,7 @@
         var neu = await Zugaenge.ZweitenFaktorAktivierenAsync(konto, ECode);
         if (neu is null)
         {
-            fehler = "Der Code stimmt nicht. Bitte die Uhrzeit des Telefons prüfen und den aktuellen Code eingeben.";
+            fehler = T["Der Code stimmt nicht. Bitte die Uhrzeit des Telefons prüfen und den aktuellen Code eingeben."];
             return;
         }
 

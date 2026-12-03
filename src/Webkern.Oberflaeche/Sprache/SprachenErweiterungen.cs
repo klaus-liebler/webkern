@@ -17,6 +17,9 @@ using Webkern.Sprache;
 
 namespace Webkern.Oberflaeche.Sprache;
 
+/// <summary>Merkmal: das System hat <see cref="SprachenErweiterungen.AddWebkernSprachen"/> aufgerufen.</summary>
+public sealed class SprachenAktiv;
+
 /// <summary>Mehrsprachige Oberfläche einbinden (Konzept: docs/mehrsprachigkeit/konzept.md).</summary>
 public static class SprachenErweiterungen
 {
@@ -40,6 +43,7 @@ public static class SprachenErweiterungen
         }
 
         dienste.AddSprachquelle(typeof(SprachenErweiterungen).Assembly, Sprachquelle.RangWebkern);
+        dienste.TryAddSingleton<SprachenAktiv>();
         dienste.RemoveAll<Texte>();
         dienste.AddSingleton(sp =>
         {
