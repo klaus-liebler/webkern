@@ -1,9 +1,12 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Webkern.Oberflaeche/Webkern.Oberflaeche.csproj" />
+    <Project Path="src/Webkern.Sicherheit.Daten/Webkern.Sicherheit.Daten.csproj" />
+    <Project Path="src/Webkern.Sicherheit/Webkern.Sicherheit.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Webkern.Oberflaeche.Tests/Webkern.Oberflaeche.Tests.csproj" />
+    <Project Path="tests/Webkern.Sicherheit.Tests/Webkern.Sicherheit.Tests.csproj" />
   </Folder>
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />

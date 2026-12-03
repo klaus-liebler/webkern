@@ -1,0 +1,11 @@
+@inherits LayoutComponentBase
+@inject AnmeldeOberflaeche Oberflaeche
+@* Layout der Anmeldeseiten: das schlichte Layout der Anwendung (AnmeldeOberflaeche.Layout), sonst nur der Inhalt. *@
+@if (Oberflaeche.Layout is { } layout)
+{
+    <LayoutView Layout="layout">@Body</LayoutView>
+}
+else
+{
+    <main>@Body</main>
+}

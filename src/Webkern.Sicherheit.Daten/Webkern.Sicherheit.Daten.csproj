@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Datenteil des Bausteins „Anmeldung“: Anmeldekonto (ASP.NET Core Identity) und Tabellen. Eigenes Projekt, damit die
+       Datenbankschicht einer Anwendung es einbinden kann, ohne die Oberfläche der Anmeldung zu kennen. -->
+  <PropertyGroup>
+    <RootNamespace>Webkern.Sicherheit</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
+  </ItemGroup>
+
+</Project>

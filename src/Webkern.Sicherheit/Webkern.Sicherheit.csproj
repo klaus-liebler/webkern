@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <!-- Baustein „Anmeldung“ (ASP.NET Core Identity mit SAML, OIDC, Passwort + TOTP, Passkey) und Webschutz (Sicherheitsheader,
+       Rate-Limits). Systemeigen bleibt nur die Brücke zum Fachmodell (IAnmeldeBruecke) und der Kopf der Anmeldeseiten. -->
+  <PropertyGroup>
+    <RootNamespace>Webkern.Sicherheit</RootNamespace>
+    <AddRazorSupportForMvc>false</AddRazorSupportForMvc>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Sustainsys.Saml2.AspNetCore2" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" />
+    <PackageReference Include="QRCoder" />
+    <ProjectReference Include="..\Webkern.Sicherheit.Daten\Webkern.Sicherheit.Daten.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.AspNetCore.Builder" />
+    <Using Include="Microsoft.AspNetCore.Hosting" />
+    <Using Include="Microsoft.AspNetCore.Http" />
+    <Using Include="Microsoft.AspNetCore.Routing" />
+    <Using Include="Microsoft.Extensions.Configuration" />
+    <Using Include="Microsoft.Extensions.DependencyInjection" />
+    <Using Include="Microsoft.Extensions.Hosting" />
+    <Using Include="Microsoft.Extensions.Logging" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Webkern.Sicherheit.Tests" />
+  </ItemGroup>
+
+</Project>

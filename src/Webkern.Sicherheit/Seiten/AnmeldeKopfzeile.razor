@@ -1,0 +1,15 @@
+@inject AnmeldeOberflaeche Oberflaeche
+@* Kopf der Anmeldeseiten: Komponente der Anwendung (AnmeldeOberflaeche.Kopf, Parameter Titel), sonst nur die Überschrift. *@
+@if (Oberflaeche.Kopf is { } kopf)
+{
+    <DynamicComponent Type="kopf" Parameters="@(new Dictionary<string, object?> { ["Titel"] = Titel })" />
+}
+else
+{
+    <h1>@Titel</h1>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public string Titel { get; set; } = "";
+}
