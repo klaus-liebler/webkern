@@ -174,8 +174,10 @@ oeffentlich_pruefen() {
 # ---------- PostgreSQL-Container ----------
 pg() { docker exec -i "$DB_CONTAINER" "$@"; }
 # psql_admin <sql>: als Datenbank-Superuser (= $DIENST im eigenen Container) gegen „postgres“, eine Zeile Ergebnis ohne Rahmen
-psql_admin() { docker exec "$DB_CONTAINER" psql -U "$DIENST" -d postgres -v ON_ERROR_STOP=1 -tAc "$1"; }
-psql_in() { docker exec "$DB_CONTAINER" psql -U "$DIENST" -d "$1" -v ON_ERROR_STOP=1 -tAc "$2"; }
+# NOTICEs (z. B. „database … does not exist, skipping“ bei DROP … IF EXISTS) sind harmlos und bleiben aus der Ausgabe
+PSQL_LEISE=(-e "PGOPTIONS=-c client_min_messages=warning")
+psql_admin() { docker exec "${PSQL_LEISE[@]}" "$DB_CONTAINER" psql -U "$DIENST" -d postgres -v ON_ERROR_STOP=1 -tAc "$1"; }
+psql_in() { docker exec "${PSQL_LEISE[@]}" "$DB_CONTAINER" psql -U "$DIENST" -d "$1" -v ON_ERROR_STOP=1 -tAc "$2"; }
 db_container_bereit() { command -v docker >/dev/null 2>&1 && docker exec "$DB_CONTAINER" pg_isready -U "$DIENST" >/dev/null 2>&1; }
 db_vorhanden() { [[ "$(psql_admin "SELECT 1 FROM pg_database WHERE datname = '$1'")" == "1" ]]; }
 # Datenbanken der Anwendung im Container (ohne Systemdatenbanken, beiseitegelegte und Proben)

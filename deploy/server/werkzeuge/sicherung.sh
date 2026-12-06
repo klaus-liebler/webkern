@@ -49,7 +49,9 @@ ablegen() {          # $1 = Datei: Rechte, Prüfsumme, ggf. verschlüsseln (nach
         ausgaben+=("$datei")
     fi
 }
-psql_admin() { docker exec "$CONTAINER" psql -U "$DIENST" -d postgres -v ON_ERROR_STOP=1 -tAc "$1"; }
+# NOTICEs (z. B. „database …_probe does not exist, skipping“ beim Aufräumen der Rücksicherungsprobe) bleiben aus der Ausgabe
+PSQL_LEISE=(-e "PGOPTIONS=-c client_min_messages=warning")
+psql_admin() { docker exec "${PSQL_LEISE[@]}" "$CONTAINER" psql -U "$DIENST" -d postgres -v ON_ERROR_STOP=1 -tAc "$1"; }
 
 # 1. Datenbanken (ohne Systemdatenbanken, beiseitegelegte und Proben)
 if docker exec "$CONTAINER" pg_isready -U "$DIENST" >/dev/null 2>&1; then
@@ -62,7 +64,7 @@ if docker exec "$CONTAINER" pg_isready -U "$DIENST" >/dev/null 2>&1; then
         psql_admin "DROP DATABASE IF EXISTS \"$probe\" WITH (FORCE)" >/dev/null
         psql_admin "CREATE DATABASE \"$probe\"" >/dev/null
         if meldung=$(docker exec -i "$CONTAINER" pg_restore -U "$DIENST" -d "$probe" --no-owner --exit-on-error < "$datei" 2>&1); then
-            n=$(docker exec "$CONTAINER" psql -U "$DIENST" -d "$probe" -tAc "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'")
+            n=$(docker exec "${PSQL_LEISE[@]}" "$CONTAINER" psql -U "$DIENST" -d "$probe" -tAc "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'")
             psql_admin "DROP DATABASE IF EXISTS \"$probe\" WITH (FORCE)" >/dev/null
             proben+=("$db: $n Tabellen")
         else
