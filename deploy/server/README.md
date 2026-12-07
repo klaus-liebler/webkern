@@ -61,8 +61,10 @@ Schritte der Anwendung unter `schritte/` laufen mit `-Schritt <name>` wie die de
 | `systemd/`, `docker/`, `nginx/proxy.conf`, `werkzeuge/` | Kit | Vorlagen mit Platzhaltern `@DIENST@`, `@PORT@` … |
 | `../test/` | Kit | Simulation des ganzen Kits ohne Server |
 
-Der Server kommt immer per `deploy.ps1 -Server` (Pflicht). Vorgaben des eigenen Servers (SSH-Schlüssel, Hostname, ggf. nginx-Datei)
-stehen in `konfiguration.lokal.env` (nicht im Repository, Vorlage `konfiguration.lokal.env.beispiel`); sie überschreibt die
+Das Ziel steht als `SERVER="admin@host"` (oder Name aus `.ssh\config`) in `konfiguration.lokal.env`; dann lautet der Aufruf in
+jeder Anwendung gleich: `.\deploy\server\deploy.ps1 [Optionen]`. `-Server` überschreibt das Ziel für einen Lauf (z. B. Testserver).
+Ohne beides bricht `deploy.ps1` ab – wohin ausgerollt wird, steht nie im Repository. Weitere Vorgaben des eigenen Servers (SSH-Schlüssel, Hostname, ggf. nginx-Datei)
+stehen ebenfalls in `konfiguration.lokal.env` (nicht im Repository, Vorlage `konfiguration.lokal.env.beispiel`); sie überschreibt die
 gleichnamigen Werte aus `konfiguration.env`. Für jeden Lauf schreibt `deploy.ps1` `konfiguration.lauf.env` (z. B. `HOST`) in den hochgeladenen Ordner.
 Ohne `NGINX_SITE` sucht das Kit auf dem Server den TLS-Server-Block für `HOST` (sites-enabled, conf.d; `server_name` und `listen 443`);
 `NGINX_APPS_D` ergibt sich aus einer vorhandenen Zeile `include <ordner>/*.conf;` darin, sonst `/etc/nginx/apps.d`.
@@ -90,9 +92,11 @@ WebSockets), Docker, für `framework` die ASP.NET-Core-Runtime 11. Andere Revers
 WebSockets durchreichen, `X-Forwarded-*` setzen); dann die `location`-Blöcke aus `nginx/locations.conf` sinngemäß übertragen.
 
 ```powershell
-.\deploy\server\deploy.ps1 -Server admin@host -NurPruefen          # Vorabprüfung und Plan, nichts ändern
-.\deploy\server\deploy.ps1 -Server admin@host -HttpPasswort neu -ErsterZugang admin   # Erstinstallation
-.\deploy\server\deploy.ps1 -Server admin@host                      # Update
+# einmalig: deploy\server\konfiguration.lokal.env mit SERVER="admin@host" anlegen (Vorlage im Kit, nicht im Repository)
+.\deploy\server\deploy.ps1 -NurPruefen          # Vorabprüfung und Plan, nichts ändern
+.\deploy\server\deploy.ps1 -HttpPasswort neu -ErsterZugang admin   # Erstinstallation
+.\deploy\server\deploy.ps1                      # Update
+.\deploy\server\deploy.ps1 -Server admin@test.example.org -NurPruefen   # einmalig ein anderes Ziel
 ```
 
 `deploy.ps1` baut (`dotnet publish -r linux-x64`, mit `-Tests` vorher die Tests samt Prüfung der Test-Datenbank), legt SBOM und SHA-256
@@ -118,7 +122,7 @@ daneben, lädt Kit und Archiv **einmal** nach `/tmp` und ruft `schritte/gesamt.s
    oder einer Zeile auf `FEHLER_MUSTER` im Startlog. Erfolg = `/gesund` antwortet und bleibt `STABIL` Sekunden ohne Fehler.
 6. **Abschluss**: neuer Datenbankstand, Fehlerzeilen seit dem Start, alte Abbilder aufräumen.
 
-| Aufruf (immer mit `-Server`) | Wirkung |
+| Aufruf (`.\deploy\server\deploy.ps1 …`, Ziel aus `SERVER` bzw. `-Server`) | Wirkung |
 |---|---|
 | `-NurPruefen` | Vorabprüfung und Plan, nichts ändern |
 | `-DbNeu` | Hauptdatenbank beiseitelegen und neu aufbauen lassen (große rote Warnung, „ja“ eintippen) |
@@ -149,7 +153,8 @@ Rücksichern von Hand: `docker exec -i <dienst>-db pg_restore -U <dienst> -d <db
 2. `konfiguration.env`, `umgebung.kit`, `umgebung.beispiel`, `nginx/locations.conf` für das System anlegen (die erste Zeile von
    `locations.conf` beibehalten, wenn es auf dem Server schon ein Snippet gibt – daran erkennt das Kit seine eigene Datei).
 3. Vertrag erfüllen (`--datenbankstand`, `/gesund`, Migrationen beim Start).
-4. Simulation laufen lassen, dann `deploy.ps1 -Server … -NurPruefen` gegen den Server.
+4. `deploy/server/konfiguration.lokal.env` mit `SERVER=…` anlegen (steht in `.gitignore`), Simulation laufen lassen, dann
+   `.\deploy\server\deploy.ps1 -NurPruefen` gegen den Server.
 
 Änderungen am Kit nur hier in webkern: Simulation mit einer Anwendung laufen lassen, committen, dann in jeder Anwendung den
 Submodul-Stand nachziehen (`git -C extern/webkern pull` bzw. `checkout`, danach `git add extern/webkern`). `deploy.ps1` bricht ab,

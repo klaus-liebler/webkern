@@ -6,10 +6,13 @@
     Datenbank-Container nur, wenn sie fehlen; Zugangspasswort, Schalter; Ausrollen mit Sicherung, Beobachtung und automatischem Rückweg).
     Übertragen wird NUR das Programm – Datenbank, Schlüssel und Logs bleiben auf dem Server. Was nicht angegeben ist, bleibt unverändert.
     Werte der Anwendung aus konfiguration.env, Vorgaben des eigenen Servers aus konfiguration.lokal.env (nicht im Repository).
+    Das Ziel steht dort als SERVER="…" – dann reicht überall .\deploy\server\deploy.ps1; -Server überschreibt es für einen Lauf.
     Aufruf über die kleine deploy.ps1 im Ordner deploy\server der Anwendung; sie reicht -Anwendung (diesen Ordner) und alle Optionen
     durch. Hochgeladen werden die Kit-Dateien und darüber die Dateien der Anwendung (konfiguration.env, umgebung.kit, nginx/locations.conf …).
 .EXAMPLE
-    .\deploy\server\deploy.ps1 -Server admin@vhs.example.org -NurPruefen                     # nur Vorabprüfung und Plan, nichts ändern
+    .\deploy\server\deploy.ps1 -NurPruefen                     # Ziel aus SERVER in konfiguration.lokal.env; nur Vorabprüfung und Plan
+.EXAMPLE
+    .\deploy\server\deploy.ps1 -Server admin@vhs.example.org -NurPruefen                     # Ziel ausdrücklich angeben
 .EXAMPLE
     .\deploy\server\deploy.ps1 -Server admin@vhs.example.org -HttpPasswort neu -ErsterZugang admin   # Erstinstallation
 .EXAMPLE
@@ -20,7 +23,7 @@
     .\deploy\server\deploy.ps1 -Server admin@vhs.example.org -Zurueck                        # letzten Lauf zurücknehmen
 #>
 param(
-    # SSH-Ziel benutzer@host (bzw. Name aus .ssh\config) – Pflicht, außer bei -NurBauen
+    # SSH-Ziel benutzer@host (bzw. Name aus .ssh\config); Standard: SERVER aus konfiguration.lokal.env (nicht im Repository)
     [string] $Server = "",
     # öffentlicher Hostname (Links, nginx, Zertifikat); Standard: HOST aus der Konfiguration, sonst der Host aus -Server
     # (ein Kurzname wie -Server meinserver wird über HostName in .ssh\config aufgelöst)
@@ -96,7 +99,8 @@ $kitOrdner = "/tmp/$dienst-kit"
 $stapel = Join-Path $ausgabe "kit"
 
 if (-not $NurBauen) {
-    if (-not $Server) { throw "-Server fehlt: SSH-Ziel angeben, z. B. -Server admin@vhs.example.org (Pflicht – wohin ausgerollt wird, steht nie fest im Repository)." }
+    if (-not $Server) { $Server = $konfig["SERVER"] }
+    if (-not $Server) { throw "Ziel fehlt: SERVER=`"admin@host`" in deploy\server\konfiguration.lokal.env eintragen (nicht im Repository) oder -Server admin@host angeben." }
     if ($Server -notmatch '^([A-Za-z0-9._-]+@)?[A-Za-z0-9.-]+$') { throw "-Server: benutzer@host bzw. Name aus .ssh\config erwartet, nicht '$Server'." }
     if (-not $Hostname) { $Hostname = $konfig["HOST"] }
     if (-not $Hostname -and ($Server -replace '^.*@', '') -notmatch '\.') {
